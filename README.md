@@ -172,7 +172,8 @@ skill e não comandos do CLI.
 ## Uso com agentes
 
 As skills são instaladas no projeto, no diretório do agente escolhido:
-`.agents/skills/` para Codex e `.claude/skills/` para Claude. A instalação não
+`.agents/skills/` para Codex e `.claude/skills/` para Claude. O Antigravity
+(`agy`) lê a mesma pasta `.agents/skills/` do Codex. A instalação não
 escreve fora do site aberto.
 
 - `--agent` é obrigatório e aceita `codex` ou `claude`.
