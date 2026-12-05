@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.14.9] - 2026-12-05
+
 - Liga cada skill de `skills/` em `.agents/skills/` e `.claude/skills/` por links relativos, para que o repositório tenha as skills no Claude Code, no Codex e no Antigravity (`agy`).
 - As referências de `astrofy-design` descrevem a leitura de URL pela ferramenta de busca de páginas de cada agente, sem depender do WebFetch do Claude Code.
 - O README informa que o Antigravity lê as skills instaladas em `.agents/skills/`.
