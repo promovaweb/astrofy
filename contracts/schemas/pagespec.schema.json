@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/pagespec.schema.json",
+  "title": "PAGESPEC do Astrofy 1.0",
+  "description": "Memória permanente de uma rota do site, salva em specs/pages/<rota>.json (itens 2 e 8). Compõe o núcleo comum por allOf e fecha o documento com unevaluatedProperties: false. No tipo collection-template a rota é a rota dinâmica do Astro (como /blog/[...id]/), os arquivos de conteúdo e layout mantêm os colchetes e o SEO usa canonicalPattern; nos demais tipos valem a rota comum e canonical. Tipos esperados de JSON-LD ficam em seo.<idioma>.structuredDataTypes; regras por coleção e o bloco structuredData ficam no conteúdo (itens 163 e 166).",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/specCore"
+    },
+    {
+      "if": {
+        "properties": {
+          "pageType": {
+            "const": "collection-template"
+          }
+        },
+        "required": ["pageType"]
+      },
+      "then": {
+        "properties": {
+          "route": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dynamicRoute"
+          },
+          "seo": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "canonicalPattern": true
+              },
+              "required": ["canonicalPattern"]
+            }
+          },
+          "collection": true
+        },
+        "required": ["collection"]
+      },
+      "else": {
+        "properties": {
+          "route": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/route"
+          },
+          "seo": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "canonical": true
+              },
+              "required": ["canonical"]
+            }
+          },
+          "content": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[^\\[\\]]*$"
+                }
+              },
+              "layout": {
+                "type": "string",
+                "pattern": "^[^\\[\\]]*$"
+              }
+            }
+          }
+        },
+        "not": {
+          "properties": {
+            "collection": true
+          },
+          "required": ["collection"]
+        }
+      }
+    }
+  ],
+  "required": ["pageType", "templates", "expectedSections", "migration"],
+  "properties": {
+    "kind": {
+      "description": "Fixa o tipo da spec como page (PAGESPEC).",
+      "const": "page"
+    },
+    "content": {
+      "description": "Restringe os arquivos de conteúdo e layout da PAGESPEC à pasta src/content/pages/.",
+      "type": "object",
+      "properties": {
+        "files": {
+          "description": "Arquivos de conteúdo por idioma dentro de src/content/pages/.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^src/content/pages/"
+          }
+        },
+        "layout": {
+          "description": "Arquivo de layout da rota dentro de src/content/pages/.",
+          "type": "string",
+          "pattern": "^src/content/pages/"
+        }
+      }
+    },
+    "pageType": {
+      "$ref": "#/$defs/pageType"
+    },
+    "collection": {
+      "$ref": "#/$defs/collectionTarget"
+    },
+    "templates": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/routeTemplates"
+    },
+    "expectedSections": {
+      "description": "Seções semânticas esperadas na página, pelo tipo do container no layout (item 184). Não registra mapa de widgets nem componentes (item 185).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/expectedSection"
+      }
+    },
+    "migration": {
+      "$ref": "#/$defs/migrationState"
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "pageType": {
+      "description": "Tipo da página na arquitetura do site: standard (página comum), portal-home (home de portal) ou collection-template (modelo de coleção para posts, eventos, docs ou produtos, com rota dinâmica do Astro; itens 12 e 170).",
+      "enum": ["standard", "portal-home", "collection-template"]
+    },
+    "collectionKind": {
+      "description": "Categoria da coleção coberta pelo modelo: posts, events, docs, products ou custom (itens 12 e 170).",
+      "enum": ["posts", "events", "docs", "products", "custom"]
+    },
+    "collectionContentFormat": {
+      "description": "Formato dos itens da coleção: markdown, mdx ou json (item 12).",
+      "enum": ["markdown", "mdx", "json"]
+    },
+    "collectionTarget": {
+      "description": "Coleção atendida quando pageType é collection-template (itens 12 e 170). O padrão de rota do modelo é o próprio route da spec. Regras de JSON-LD por coleção e o bloco structuredData ficam no conteúdo, não aqui (itens 163 e 166).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "contentFormat"],
+      "properties": {
+        "name": {
+          "description": "Nome da Content Collection no Astro, em kebab-case.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "kind": {
+          "$ref": "#/$defs/collectionKind"
+        },
+        "contentFormat": {
+          "$ref": "#/$defs/collectionContentFormat"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "sectionType": {
+      "description": "Tipo semântico do container no layout, em kebab-case: vocabulário base do Astrofy (como hero, features, pricing, faq, testimonials, cta, content, comparison, stats, author, related, portal-grid, collection-list, article-body, form, video, logos) ou tipo próprio do site em src/content/sections/ (itens 17 e 184).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "expectedSection": {
+      "description": "Seção semântica esperada na página pelo tipo do container (item 184), sem mapa de widgets nem componentes (item 185).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sectionType", "required"],
+      "properties": {
+        "sectionType": {
+          "$ref": "#/$defs/sectionType"
+        },
+        "required": {
+          "description": "true quando o astrofy check deve acusar a ausência de um container com este tipo no layout; false quando a seção é opcional.",
+          "type": "boolean"
+        },
+        "purpose": {
+          "description": "Papel editorial ou comercial esperado para a seção nesta rota.",
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "migrationStatus": {
+      "description": "Estado de migração da página para o formato 1.0 (item 13): native (nascida no 1.0), pending (página .astro aguardando primeira tarefa), in-progress (conversão em andamento) ou migrated (convertida e conferida).",
+      "enum": ["native", "pending", "in-progress", "migrated"]
+    },
+    "migrationState": {
+      "description": "Estado de migração da página a partir de um arquivo .astro existente (itens 13 e 170).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/migrationStatus"
+        },
+        "legacySource": {
+          "description": "Caminho do arquivo .astro original no repositório, a partir da raiz do site, como src/pages/index.astro.",
+          "type": "string",
+          "minLength": 1
+        },
+        "taskId": {
+          "description": "Id da SITEPEC que conduziu ou conduz a migração da página.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/taskId"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "native"
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "not": {
+              "properties": {
+                "legacySource": true
+              },
+              "required": ["legacySource"]
+            }
+          },
+          "else": {
+            "properties": {
+              "legacySource": true
+            },
+            "required": ["legacySource"]
+          }
+        }
+      ]
+    }
+  }
+}

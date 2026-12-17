@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/pagespec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/herdrfy/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "pageType": "portal-home",
+  "templates": {
+    "headerId": "header-portal-herdrfy",
+    "footerId": "footer-site-principal",
+    "pageTemplateId": "template-portal-home",
+    "notes": "Cabeçalho específico do portal Herdrfy aplicado por condição de prefixo `/herdrfy/*`."
+  },
+  "expectedSections": [
+    {
+      "sectionType": "hero",
+      "required": true,
+      "purpose": "Apresentar o Herdrfy no padrão Tailscale com destinos reais do portal à direita."
+    },
+    {
+      "sectionType": "portal-grid",
+      "required": true,
+      "purpose": "Listar os hubs de uso do portal com acesso direto às subpáginas."
+    },
+    {
+      "sectionType": "features",
+      "required": true,
+      "purpose": "Explicar como o Herdrfy opera no Herdr Desktop e no Herdr TUI."
+    },
+    {
+      "sectionType": "faq",
+      "required": true,
+      "purpose": "Responder perguntas frequentes com dados estruturados FAQPage."
+    },
+    {
+      "sectionType": "cta",
+      "required": true,
+      "purpose": "Encaminhar para a documentação em /docs/herdrfy/ e para os planos."
+    }
+  ],
+  "migration": {
+    "status": "in-progress",
+    "legacySource": "src/pages/herdrfy/[...path].astro",
+    "taskId": "0147",
+    "notes": "Conversão iniciada na SITEPEC 0147; aguardando aprovação das capturas antes e depois."
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/herdrfy.pt-BR.json"
+    },
+    "layout": "src/content/pages/herdrfy.layout.json",
+    "sharedRefs": ["faq-herdrfy"],
+    "notes": "Origem: `website/src/pages/herdrfy/[...path].astro` na rota vazia, com title e description de `herdrfySeo['']` em `website/src/utils/herdrfy-seo.ts` e FAQ de `website/src/data/herdrfy-faq.json`."
+  },
+  "design": {
+    "rules": ["hero.tailscale", "hero.pixels", "portal.what-is-rich", "motion.full-page"],
+    "mood": "Técnico e direto, com o terminal do Herdr como prova visual.",
+    "motion": {
+      "level": "rich",
+      "reducedMotion": "static"
+    },
+    "references": [
+      {
+        "label": "Hero da home do site",
+        "path": "src/pages/index.astro"
+      }
+    ],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "herdrfy", "priority": "primary"},
+        {"query": "orquestrar agentes no herdr", "priority": "secondary"}
+      ],
+      "searchIntent": "navigational",
+      "canonical": "https://promovaweb.com/herdrfy/",
+      "indexable": true,
+      "structuredDataTypes": ["FAQPage", "BreadcrumbList"],
+      "internalLinks": [
+        {"route": "/herdrfy/abrir-agentes/", "direction": "outbound"},
+        {"route": "/herdr/", "direction": "inbound", "anchorHint": "Herdrfy"}
+      ],
+      "notes": "Portal vende e apresenta; a documentação fica em `/docs/herdrfy/`."
+    }
+  },
+  "publication": {
+    "status": "review",
+    "publishAt": "2026-12-20T09:00:00-03:00",
+    "notes": "Exemplo com publicação agendada: só entra no ar se estiver aprovado e na `main` na data."
+  },
+  "history": {
+    "createdAt": "2026-12-17T10:30:00-03:00",
+    "updatedAt": "2026-12-17T12:10:00-03:00",
+    "lastTaskId": "0147",
+    "lastCaptures": {
+      "tablet": {
+        "key": "captures/herdrfy/tablet/2026-12-17T11-00-00.png",
+        "capturedAt": "2026-12-17T11:00:00-03:00"
+      }
+    }
+  }
+}

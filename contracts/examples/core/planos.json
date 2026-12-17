@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schemas/core.schema.json#/$defs/specCore",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/planos/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR", "en"],
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/planos.pt-BR.json",
+      "en": "src/content/pages/planos.en.json"
+    },
+    "layout": "src/content/pages/planos.layout.json",
+    "sharedRefs": ["plano-martech", "plano-ia-makers", "plano-founders", "cta-comercial"]
+  },
+  "design": {
+    "rules": ["pricing.comparable-cards", "cta.whatsapp-commercial"],
+    "mood": "Claro e comparável, com os três planos lado a lado e a trilha DevOps à parte.",
+    "motion": {"level": "subtle", "reducedMotion": "static"},
+    "references": [],
+    "approved": [
+      {"scope": "content", "approvedAt": "2026-12-10T15:00:00-03:00", "approvedBy": "Luiz", "locale": "pt-BR", "taskId": "0139"},
+      {"scope": "layout", "approvedAt": "2026-12-10T15:05:00-03:00", "approvedBy": "Luiz", "taskId": "0139", "captureKey": "captures/planos/desktop/2026-12-10T15-00-00.png"}
+    ],
+    "notes": "Origem: `website/src/pages/planos/index.astro`. A versão `en` é hipotética e mostra o SEO por idioma."
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "planos promovaweb", "priority": "primary"},
+        {"query": "curso de automação e ia preço", "priority": "secondary"}
+      ],
+      "searchIntent": "transactional",
+      "canonical": "https://promovaweb.com/planos/",
+      "indexable": true,
+      "structuredDataTypes": ["ItemList", "Product", "Offer"],
+      "internalLinks": [
+        {"route": "/planos/martech/", "direction": "outbound"},
+        {"route": "/planos/ia-makers/", "direction": "outbound"},
+        {"route": "/planos/founders/", "direction": "outbound"},
+        {"route": "/", "direction": "inbound", "anchorHint": "Conheça os planos"}
+      ]
+    },
+    "en": {
+      "targetQueries": [{"query": "promovaweb plans", "priority": "primary"}],
+      "searchIntent": "transactional",
+      "canonical": "https://promovaweb.com/en/planos/",
+      "indexable": false,
+      "structuredDataTypes": [],
+      "internalLinks": [],
+      "notes": "Fica fora do índice até a tradução ser revisada."
+    }
+  },
+  "publication": {"status": "approved"},
+  "history": {
+    "createdAt": "2026-12-10T14:00:00-03:00",
+    "updatedAt": "2026-12-10T15:05:00-03:00",
+    "lastTaskId": "0139",
+    "migratedAt": "2026-12-10T14:00:00-03:00",
+    "lastCaptures": {
+      "desktop": {"key": "captures/planos/desktop/2026-12-10T15-00-00.png", "capturedAt": "2026-12-10T15:00:00-03:00"},
+      "tablet": {"key": "captures/planos/tablet/2026-12-10T15-00-00.png", "capturedAt": "2026-12-10T15:00:00-03:00"},
+      "mobile": {"key": "captures/planos/mobile/2026-12-10T15-00-00.png", "capturedAt": "2026-12-10T15:00:00-03:00"}
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "../../schemas/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0125",
+  "slug": "n8n-migracao-v3-quatro-guias",
+  "title": "Portal n8n: migração para a v3 em quatro guias",
+  "summary": "A série de migração do portal n8n passa de 18 tutoriais para quatro guias em checklist, com linha do tempo corrigida, página central redesenhada e 301 para as 17 páginas antigas.",
+  "status": "done",
+  "priority": "high",
+  "tags": ["n8n", "portal", "migracao-v3"],
+  "createdAt": "2026-12-08T09:11:00-03:00",
+  "updatedAt": "2026-12-26T10:00:00-03:00",
+  "completedAt": "2026-12-26T10:00:00-03:00",
+  "scope": {
+    "workTypes": ["page", "content", "site-seo", "design"],
+    "pageRoutes": ["/n8n/migracao-v3/"],
+    "files": [
+      "src/pages/n8n/[...path].astro",
+      "src/components/n8n/MigrationGuides.astro",
+      "src/components/n8n/MigrationCalendar.astro",
+      "src/components/n8n/Article.astro",
+      "src/styles/n8n/site.css",
+      "src/scripts/n8n-checklist.ts",
+      "src/data/n8n-migracao-pauta.json",
+      "src/config/redirects.mjs",
+      "src/content/n8n/o-que-muda-no-n8n-3.md",
+      "src/content/n8n/preparar-a-migracao.md",
+      "src/content/n8n/ajustar-os-workflows.md",
+      "src/content/n8n/migrar-para-o-n8n-3.md",
+      "src/content/n8n-areas/migracao-v3.md"
+    ]
+  },
+  "git": {
+    "branch": "task/0125-n8n-migracao-v3-quatro-guias",
+    "baseBranch": "main",
+    "commitSha": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+    "pullRequest": {
+      "provider": "github",
+      "number": 412,
+      "url": "https://github.com/promovaweb/website/pull/412",
+      "status": "merged",
+      "mergedAt": "2026-12-10T12:30:00-03:00"
+    }
+  },
+  "checklist": [
+    {
+      "id": "mg01",
+      "text": "Fatos conferidos no anúncio da versão estável, nos breaking changes, no Migration Report e nas releases em 08/12/2026",
+      "status": "done"
+    },
+    {
+      "id": "mg02",
+      "text": "Pauta n8n-migracao-pauta.json com situação, versões, quatro guias e marcos oficiais e recomendados",
+      "status": "done"
+    },
+    {
+      "id": "mg03",
+      "text": "Guias de preparação, workflows e migração escritos em checklist e guia de novidades atualizado",
+      "status": "done"
+    },
+    {
+      "id": "mg05",
+      "text": "17 páginas antigas removidas da fonte e do espelho, com 301 para a âncora do guia novo",
+      "status": "done"
+    },
+    {
+      "id": "mg08",
+      "text": "Página central e guia em checklist redesenhados com movimento e versão parada",
+      "status": "done"
+    },
+    {
+      "id": "mg09",
+      "text": "npm run test:n8n e npx astro check com 0 errors depois da integração",
+      "status": "done"
+    }
+  ],
+  "measurement": {
+    "status": "measured",
+    "metric": {
+      "name": "organic_clicks",
+      "source": "gsc",
+      "unit": "count"
+    },
+    "baseline": {
+      "start": "2026-11-24T00:00:00-03:00",
+      "end": "2026-12-09T23:59:59-03:00",
+      "value": 420
+    },
+    "window": {
+      "start": "2026-12-11T00:00:00-03:00",
+      "end": "2026-12-25T23:59:59-03:00",
+      "durationDays": 15
+    },
+    "expectedEffect": "Aumentar os cliques orgânicos na área /n8n/migracao-v3/ concentrando a autoridade das 17 páginas antigas nos quatro guias em checklist.",
+    "result": {
+      "measuredAt": "2026-12-26T09:30:00-03:00",
+      "value": 538,
+      "effect": "positive",
+      "summary": "Ilustrativo: os cliques orgânicos nos quatro guias e na página central subiram de 420 para 538 (+28%) nos 15 dias seguintes ao merge."
+    },
+    "notes": "Bloco measurement ilustrativo para exercitar o fechamento pós-medição (itens 10 e 114)."
+  },
+  "qualityGate": {
+    "status": "passed",
+    "checkedAt": "2026-12-10T12:15:00-03:00",
+    "checks": {
+      "astro-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "0 errors em todo o projeto Astro."
+      },
+      "astrofy-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "Specs e termos editoriais conferidos."
+      },
+      "build": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0
+      },
+      "internal-links": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "17 redirects 301 conferidos para as âncoras dos quatro guias."
+      },
+      "axe": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0
+      },
+      "visual-regression": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "Capturas conferidas em 1440 e 390 nos temas claro e escuro."
+      }
+    }
+  },
+  "timeSummary": {
+    "humanMinutes": 145,
+    "agentMinutes": 62,
+    "estimatedMinutes": 240,
+    "updatedAt": "2026-12-10T12:30:00-03:00",
+    "notes": "Valores ilustrativos; o detalhamento por sessão fica no D1 da suíte."
+  },
+  "externalRef": {
+    "provider": "clickup",
+    "id": "17tr6jhfh1y",
+    "url": "https://app.clickup.com/t/17tr6jhfh1y",
+    "label": "Registro 2026-12-08 · Portal n8n migração v3"
+  },
+  "notes": "Convertido de `website/.sitespec/0125-n8n-migracao-v3-quatro-guias/SITEPEC.md`. Dados de PR, commitSha, measurement e timeSummary são ilustrativos para o contrato 1.0."
+}

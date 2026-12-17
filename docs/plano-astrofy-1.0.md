@@ -183,23 +183,51 @@ Escolhas do debate de 16/12/2026, uma pergunta por vez:
     dono e o id da conexão Google (como secret no Cloudflare, ver item 33). O `astrofy setup` abre o
     link de conexão do Composio.
 
-26. **Formato dos dados no D1:** resolvido pelo item 200.
+26. **Formato dos dados no D1:** uma tabela de chamadas com a resposta bruta
+    (fonte, custo, data) e uma de métricas extraídas (data, rota, consulta,
+    fonte, métrica, valor). Painel, PAGESPEC e `measurement` leem as
+    métricas; o bruto permite reprocessar.
 
-27. **Fronteira Git × D1:** resolvido pelo item 201.
+27. **Fronteira Git × D1:** tudo que descreve o site (conteúdo JSON,
+    PAGESPEC, LANDINGSPEC, SITEPEC, `DESIGN.md`) fica no Git. O D1 guarda só
+    o que é gerado com o tempo: chamadas, métricas, capturas, execuções de
+    automações e estado do painel. O D1 nunca é fonte de uma spec.
 
-28. **Capturas no R2 do dono:** resolvido pelo item 202.
+28. **Capturas no R2 do dono:** PNG, HTML e DOM do Playwright vão para um
+    bucket R2 na conta Cloudflare do site, criado pelo `astrofy setup`. O D1
+    guarda o índice (rota, data, tarefa, chave no R2), e o painel local lê
+    as capturas do R2.
 
-29. **Escopo: o 1.0 sai completo** resolvido pelo item 203.
+29. **Escopo: o 1.0 sai completo**, com base, contratos, conteúdo JSON, D1,
+    R2, painel, automações e os módulos `design`, `seo` e `speed`. O
+    caminho passa por pré-releases `1.0.0-dev.N` e `1.0.0-rc.N`.
 
-30. **Schemas primeiro:** resolvido pelo item 204.
+30. **Schemas primeiro:** a primeira entrega depois do plano é o conjunto de
+    JSON Schemas (núcleo comum, PAGESPEC, LANDINGSPEC, SITEPEC, tipos de
+    seção, tabelas do D1), com exemplos reais do website, aprovado pelo Luiz
+    antes de qualquer CLI, painel ou skill.
 
-31. **Conta Cloudflare obrigatória para painel e dados.** resolvido pelo item 205.
+31. **Conta Cloudflare obrigatória para painel e dados.** D1 e R2 são
+    exigidos mesmo quando o site é hospedado em outro lugar. Specs, conteúdo
+    e check funcionam pelo Git, mas painel, histórico, capturas e automações
+    precisam da conta. O Astrofy tem suporte total ao `cf`, o CLI do
+    Cloudflare, e sempre o sugere para hospedagem e operação.
 
-32. **Custo só registrado:** resolvido pelo item 206.
+32. **Custo só registrado:** o custo de cada chamada fica no D1 e aparece no
+    painel, sem teto nem bloqueio. O controle de gasto fica na conta de cada
+    fornecedor.
 
-33. **Credenciais como secrets no Cloudflare:** resolvido pelo item 207.
+33. **Credenciais como secrets no Cloudflare:** as chaves do DataForSEO, do
+    Composio e do PageSpeed ficam como secrets na conta Cloudflare do site,
+    ao lado do D1, e o astrofy as lê pela API. A única credencial local é o
+    acesso ao Cloudflare (pelo login do `cf` ou token no cofre do Termfy),
+    necessário para chegar às outras.
 
-34. **Site de teste, website intocado.** resolvido pelo item 208.
+34. **Site de teste, website intocado.** As pré-releases rodam num site Astro
+    de teste (`astrofy-template/` ou outro). É proibido alterar o website
+    da Promovaweb no trabalho do Astrofy 1.0. O website pode ser lido como
+    fonte de exemplos, nunca escrito. A migração dele, e a do SEO do Hub, só
+    acontece com ordem explícita do Luiz depois do 1.0.
 
 35. **Cópias revistas a cada release:** `docs/origens.md` registra o commit
     de origem de cada cópia (Designfy, Seofy, Pagespeedfy). Cada release do
@@ -1384,24 +1412,14 @@ uso do aluno e operação da suíte.
 24. **IA dentro do construtor:** resolvido pelo item 198.
 25. **Vídeo:** resolvido pelo item 199.
 26. **Área do cliente, entrada:** resolvido pelo item 200.
-27. **Área do cliente, marca:** se a área do cliente leva a marca da agência
-    (domínio, logo, cores, e-mails) ou a do Astrofy Studio.
-28. **Área do cliente, pedidos:** se o cliente pode pedir mudanças e como o
-    pedido chega à equipe.
-29. **Primeiro uso, instalação:** como o aluno sai da compra para o Studio
-    rodando na VPS (serial, comando de instalação, SetupVibe, domínio,
-    Tunnel).
-30. **Primeiro uso, sem VPS:** o que o aluno faz antes de ter VPS, domínio
-    ou conta Cloudflare.
-31. **Primeiro uso, aprendizado:** como o Studio ensina o fluxo ao aluno
-    (site de exemplo, trilha guiada, ligação com as aulas).
-32. **Operação, quedas e reinício:** o que acontece quando a VPS reinicia ou
-    um serviço cai (Studio, `astro dev`, agentes, Tunnel) e o que o
-    cliente vê nesse tempo.
-33. **Operação, disco e memória:** limpeza de capturas locais, builds,
-    `node_modules` e logs, e avisos de falta de recursos.
-34. **Operação, diagnóstico e suporte:** logs, pacote de diagnóstico para
-    o suporte da Promovaweb e telemetria.
+27. **Área do cliente, marca:** resolvido pelo item 201.
+28. **Área do cliente, pedidos:** resolvido pelo item 202.
+29. **Primeiro uso, instalação:** resolvido pelo item 203.
+30. **Primeiro uso, sem VPS:** resolvido pelo item 204.
+31. **Primeiro uso, aprendizado:** resolvido pelo item 205.
+32. **Operação, quedas e reinício:** resolvido pelo item 206.
+33. **Operação, disco e memória:** resolvido pelo item 207.
+34. **Operação, diagnóstico e suporte:** resolvido pelo item 208.
 
 ## Perguntas respondidas (16/12/2026)
 

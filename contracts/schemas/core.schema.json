@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json",
+  "title": "Núcleo comum dos contratos do Astrofy 1.0",
+  "description": "Definições reutilizáveis que a PAGESPEC e a LANDINGSPEC compõem por allOf com unevaluatedProperties: false. Este schema não descreve um documento final: os contratos de página e de landing referenciam $defs/specCore, fixam o tipo e fecham a raiz.",
+  "$defs": {
+    "contractVersion": {
+      "description": "Versão do contrato que o documento segue. Na linha 1.0 o valor é sempre 1.0.0.",
+      "const": "1.0.0"
+    },
+    "specKind": {
+      "description": "Tipo da spec: page para páginas permanentes (PAGESPEC) e landing para destinos de campanha (LANDINGSPEC). Cada contrato final fixa um dos dois valores.",
+      "enum": ["page", "landing"]
+    },
+    "route": {
+      "description": "Rota pública da página, com barra no início e no fim, em letras minúsculas, números e hífens. A home é a rota /.",
+      "type": "string",
+      "pattern": "^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*$"
+    },
+    "dynamicRoute": {
+      "description": "Rota dinâmica do Astro atendida por um modelo de coleção, com barra no início e no fim: segmentos fixos em kebab-case e pelo menos um segmento [param] ou [...param], como /blog/[...id]/ ou /eventos/[slug]/. Só a PAGESPEC do tipo collection-template a aceita.",
+      "type": "string",
+      "pattern": "^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*\\[(?:\\.\\.\\.)?[a-zA-Z_][a-zA-Z0-9_]*\\]/(?:(?:[a-z0-9]+(?:-[a-z0-9]+)*|\\[(?:\\.\\.\\.)?[a-zA-Z_][a-zA-Z0-9_]*\\])/)*$"
+    },
+    "specRoute": {
+      "description": "Rota da spec: a rota comum ou, quando o contrato final permitir, a rota dinâmica de um modelo de coleção. Cada contrato final restringe qual das duas vale.",
+      "anyOf": [{"$ref": "#/$defs/route"}, {"$ref": "#/$defs/dynamicRoute"}]
+    },
+    "locale": {
+      "description": "Código de idioma no formato BCP 47 curto, como pt-BR ou en.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$"
+    },
+    "slugId": {
+      "description": "Identificador em kebab-case: letras minúsculas, números e hífens.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "dateTime": {
+      "description": "Data e hora no formato ISO 8601 com fuso, como 2026-12-17T09:00:00-03:00.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "markdownNotes": {
+      "description": "Observações livres em Markdown. O painel e a TUI mostram o texto formatado.",
+      "type": "string",
+      "minLength": 1
+    },
+    "contentFilePath": {
+      "description": "Caminho, a partir da raiz do site, de um arquivo de conteúdo de um idioma: src/content/pages/<rota>.<idioma>.json ou src/content/landings/<rota>.<idioma>.json. A rota perde as barras das pontas e a home usa index. Num modelo de coleção a rota dinâmica mantém os colchetes, como src/content/pages/blog/[...id].pt-BR.json.",
+      "type": "string",
+      "pattern": "^src/content/(?:pages|landings)/(?:(?:[a-z0-9]+(?:-[a-z0-9]+)*|\\[(?:\\.\\.\\.)?[a-zA-Z_][a-zA-Z0-9_]*\\])/)*(?:[a-z0-9]+(?:-[a-z0-9]+)*|\\[(?:\\.\\.\\.)?[a-zA-Z_][a-zA-Z0-9_]*\\])\\.[a-z]{2,3}(?:-[A-Z]{2})?\\.json$"
+    },
+    "layoutFilePath": {
+      "description": "Caminho, a partir da raiz do site, do layout da rota: src/content/pages/<rota>.layout.json ou src/content/landings/<rota>.layout.json. Um layout serve a todos os idiomas. Num modelo de coleção a rota dinâmica mantém os colchetes.",
+      "type": "string",
+      "pattern": "^src/content/(?:pages|landings)/(?:(?:[a-z0-9]+(?:-[a-z0-9]+)*|\\[(?:\\.\\.\\.)?[a-zA-Z_][a-zA-Z0-9_]*\\])/)*(?:[a-z0-9]+(?:-[a-z0-9]+)*|\\[(?:\\.\\.\\.)?[a-zA-Z_][a-zA-Z0-9_]*\\])\\.layout\\.json$"
+    },
+    "designRuleId": {
+      "description": "Id de uma regra do DESIGN.md do site, citado pela spec e conferido pelo astrofy check.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[-.][a-z0-9]+)*$"
+    },
+    "taskId": {
+      "description": "Id de quatro dígitos de uma SITEPEC em specs/tasks/.",
+      "type": "string",
+      "pattern": "^[0-9]{4}$"
+    },
+    "device": {
+      "description": "Aparelho de uma captura: desktop, tablet ou mobile.",
+      "enum": ["desktop", "tablet", "mobile"]
+    },
+    "routeTemplates": {
+      "description": "Ligação da rota com os modelos que valem por condição de rota (cabeçalho, rodapé e modelo de página, item 197), sempre por id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headerId", "footerId"],
+      "properties": {
+        "headerId": {"description": "Id do modelo de cabeçalho que vale para esta rota.", "$ref": "#/$defs/slugId"},
+        "footerId": {"description": "Id do modelo de rodapé que vale para esta rota.", "$ref": "#/$defs/slugId"},
+        "pageTemplateId": {"description": "Id do modelo de página aplicado por condição de rota, quando a rota usa um modelo compartilhado.", "$ref": "#/$defs/slugId"},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    },
+    "identity": {
+      "description": "Identificação da spec: versão do contrato, tipo, rota e idiomas. Os contratos finais espalham estes campos na raiz do documento.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contractVersion", "kind", "route", "defaultLocale", "locales"],
+      "properties": {
+        "contractVersion": {"$ref": "#/$defs/contractVersion"},
+        "kind": {"$ref": "#/$defs/specKind"},
+        "route": {"$ref": "#/$defs/specRoute"},
+        "defaultLocale": {"description": "Idioma original da página, de onde partem as traduções. Precisa constar em locales.", "$ref": "#/$defs/locale"},
+        "locales": {"description": "Idiomas em que a página existe, cada um com o seu arquivo de conteúdo.", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/locale"}}
+      }
+    },
+    "contentRefs": {
+      "description": "Referências aos arquivos de conteúdo e de layout da rota. A spec aponta para os arquivos e nunca copia texto nem layout (item 164).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "layout"],
+      "properties": {
+        "files": {
+          "description": "Arquivo de conteúdo de cada idioma, com o idioma como chave. Title e description da página moram nesses arquivos.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/locale"},
+          "additionalProperties": {"$ref": "#/$defs/contentFilePath"}
+        },
+        "layout": {"description": "Arquivo <rota>.layout.json com containers e widgets da página, comum a todos os idiomas.", "$ref": "#/$defs/layoutFilePath"},
+        "sharedRefs": {
+          "description": "Ids de itens de src/content/shared/ (planos, preços, depoimentos, FAQs, CTAs, autores) citados pelo conteúdo da página, para o check acusar referência quebrada (item 47).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/slugId"}
+        },
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    },
+    "designReference": {
+      "description": "Referência visual citada na intenção de design: um site, uma captura ou um arquivo do repositório.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "anyOf": [{"properties": {"url": true}, "required": ["url"]}, {"properties": {"path": true}, "required": ["path"]}],
+      "properties": {
+        "label": {"description": "Nome curto da referência.", "type": "string", "minLength": 1},
+        "url": {"description": "Endereço externo da referência.", "type": "string", "format": "uri"},
+        "path": {"description": "Caminho de um arquivo do repositório, a partir da raiz do site.", "type": "string", "minLength": 1},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    },
+    "motionIntent": {
+      "description": "Intenção de movimento da página. A implementação fica no layout e nos componentes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "reducedMotion"],
+      "properties": {
+        "level": {"description": "Quantidade de movimento pretendida: none (parada), subtle (discreto) ou rich (movimento em toda a rolagem).", "enum": ["none", "subtle", "rich"]},
+        "reducedMotion": {"description": "Comportamento com prefers-reduced-motion: static mostra a versão parada, reduced mantém só transições curtas.", "enum": ["static", "reduced"]},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    },
+    "reviewApproval": {
+      "description": "Registro de um item aprovado na revisão (item 165). Os comentários e as reprovações ficam no D1; aqui fica só o que foi aprovado.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "approvedAt", "approvedBy"],
+      "properties": {
+        "scope": {
+          "description": "O que foi aprovado: layout, theme (tema), content (texto), page (página inteira, pelas capturas) ou motion (movimento).",
+          "enum": ["layout", "theme", "content", "page", "motion"]
+        },
+        "approvedAt": {"description": "Momento da aprovação.", "$ref": "#/$defs/dateTime"},
+        "approvedBy": {"description": "Pessoa ou papel que aprovou, como aparece no painel.", "type": "string", "minLength": 1},
+        "locale": {"description": "Idioma aprovado, quando a aprovação vale só para um conteúdo.", "$ref": "#/$defs/locale"},
+        "taskId": {"description": "SITEPEC em que a revisão aconteceu.", "$ref": "#/$defs/taskId"},
+        "captureKey": {"description": "Chave, no R2 do site, da captura usada na aprovação.", "type": "string", "minLength": 1},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    },
+    "designIntent": {
+      "description": "Bloco design da spec, só com a intenção escrita à mão (item 185). O mapa de containers e widgets não entra aqui: a fonte é o <rota>.layout.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules", "mood", "motion", "references", "approved"],
+      "properties": {
+        "rules": {"description": "Ids das regras do DESIGN.md que a página segue.", "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/designRuleId"}},
+        "mood": {"description": "Clima da página em uma ou duas frases, como sóbrio e técnico ou vivo e comercial.", "type": "string", "minLength": 1},
+        "motion": {"$ref": "#/$defs/motionIntent"},
+        "references": {"description": "Referências visuais que orientam a página.", "type": "array", "items": {"$ref": "#/$defs/designReference"}},
+        "approved": {"description": "O que a revisão aprovou, em ordem cronológica.", "type": "array", "items": {"$ref": "#/$defs/reviewApproval"}},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    },
+    "targetQuery": {
+      "description": "Consulta de busca que a página quer atender num idioma.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["query", "priority"],
+      "properties": {
+        "query": {"description": "Texto da consulta, como as pessoas digitam.", "type": "string", "minLength": 1},
+        "priority": {"description": "primary para a consulta principal da página, secondary para as de apoio.", "enum": ["primary", "secondary"]}
+      }
+    },
+    "expectedInternalLink": {
+      "description": "Link interno esperado, que o check confere no HTML gerado.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["route", "direction"],
+      "properties": {
+        "route": {"description": "Rota da outra página.", "$ref": "#/$defs/route"},
+        "direction": {"description": "outbound quando esta página aponta para a outra; inbound quando a outra precisa apontar para esta.", "enum": ["outbound", "inbound"]},
+        "anchorHint": {"description": "Sugestão de texto âncora.", "type": "string", "minLength": 1}
+      }
+    },
+    "seoLocale": {
+      "description": "Intenção de SEO da página num idioma (item 9). Title e description ficam no arquivo de conteúdo; medições ficam no D1. Leva canonical (URL fixa) ou canonicalPattern (padrão de um modelo de coleção), nunca os dois.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetQueries", "searchIntent", "indexable", "structuredDataTypes", "internalLinks"],
+      "properties": {
+        "targetQueries": {"description": "Consultas-alvo do idioma. Uma delas pode ser primary.", "type": "array", "items": {"$ref": "#/$defs/targetQuery"}},
+        "searchIntent": {"description": "Intenção de busca dominante: informational, navigational, commercial ou transactional.", "enum": ["informational", "navigational", "commercial", "transactional"]},
+        "canonical": {"description": "URL canônica absoluta da página neste idioma.", "type": "string", "format": "uri"},
+        "canonicalPattern": {
+          "description": "Padrão da URL canônica de um modelo de coleção, com o domínio e a rota dinâmica, como https://promovaweb.com/blog/[...id]/. O build troca os parâmetros pelos de cada item. Só a PAGESPEC do tipo collection-template usa este campo.",
+          "type": "string",
+          "pattern": "^https?://[a-z0-9.-]+(?::[0-9]+)?/(?:(?:[a-z0-9]+(?:-[a-z0-9]+)*|\\[(?:\\.\\.\\.)?[a-zA-Z_][a-zA-Z0-9_]*\\])/)*$"
+        },
+        "indexable": {"description": "true quando a página deve ser indexada pelos buscadores.", "type": "boolean"},
+        "structuredDataTypes": {
+          "description": "Tipos do schema.org que o JSON-LD da página precisa ter, conferidos pelo check (item 166).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Z][A-Za-z]+$"}
+        },
+        "internalLinks": {"description": "Links internos esperados de e para esta página.", "type": "array", "items": {"$ref": "#/$defs/expectedInternalLink"}},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      },
+      "oneOf": [{"properties": {"canonical": true}, "required": ["canonical"]}, {"properties": {"canonicalPattern": true}, "required": ["canonicalPattern"]}]
+    },
+    "seo": {
+      "description": "SEO da página por idioma, com o idioma como chave.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/locale"},
+      "additionalProperties": {"$ref": "#/$defs/seoLocale"}
+    },
+    "publicationStatus": {
+      "description": "Estado da página no fluxo de conteúdo (item 46): draft (rascunho), review (em revisão), approved (aprovada) ou published (publicada).",
+      "enum": ["draft", "review", "approved", "published"]
+    },
+    "publication": {
+      "description": "Publicação da página. O build só gera o que está aprovado ou publicado, com publishAt vencido, e só o que já está na main (item 180).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"$ref": "#/$defs/publicationStatus"},
+        "publishAt": {"description": "Data e hora agendadas para a publicação. Ausente, a página publica no próximo deploy depois de aprovada.", "$ref": "#/$defs/dateTime"},
+        "publishedAt": {"description": "Momento em que a versão atual entrou no ar.", "$ref": "#/$defs/dateTime"},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "published"}}}, "then": {"properties": {"publishedAt": true}, "required": ["publishedAt"]}},
+        {"if": {"properties": {"status": {"enum": ["draft", "review"]}}}, "then": {"not": {"properties": {"publishedAt": true}, "required": ["publishedAt"]}}}
+      ]
+    },
+    "captureSummary": {
+      "description": "Última captura de um aparelho. A série completa fica no D1 e as imagens no R2 do site.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "capturedAt"],
+      "properties": {
+        "key": {"description": "Chave da captura no R2 do site.", "type": "string", "minLength": 1},
+        "capturedAt": {"description": "Momento da captura.", "$ref": "#/$defs/dateTime"}
+      }
+    },
+    "historySummary": {
+      "description": "Resumo do histórico e das capturas. Séries de medição, comentários e capturas antigas ficam no D1.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["createdAt", "updatedAt"],
+      "properties": {
+        "createdAt": {"description": "Criação da spec.", "$ref": "#/$defs/dateTime"},
+        "updatedAt": {"description": "Última alteração da spec.", "$ref": "#/$defs/dateTime"},
+        "lastTaskId": {"description": "Última SITEPEC que mexeu na página.", "$ref": "#/$defs/taskId"},
+        "migratedAt": {"description": "Momento em que a página existente ganhou conteúdo em JSON e spec (item 13).", "$ref": "#/$defs/dateTime"},
+        "lastCaptures": {
+          "description": "Última captura de cada aparelho, com o aparelho como chave.",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/device"},
+          "additionalProperties": {"$ref": "#/$defs/captureSummary"}
+        },
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    },
+    "specCore": {
+      "description": "Bloco componível com todos os campos do núcleo. Fica aberto na raiz para que PAGESPEC e LANDINGSPEC o componham com allOf, fixem kind, acrescentem os seus campos e fechem o documento com unevaluatedProperties: false; os objetos internos continuam fechados.",
+      "type": "object",
+      "required": ["contractVersion", "kind", "route", "defaultLocale", "locales", "content", "design", "seo", "publication", "history"],
+      "properties": {
+        "$schema": {"description": "Endereço do schema usado pelo editor, opcional.", "type": "string"},
+        "contractVersion": {"$ref": "#/$defs/contractVersion"},
+        "kind": {"$ref": "#/$defs/specKind"},
+        "route": {"$ref": "#/$defs/specRoute"},
+        "defaultLocale": {"description": "Idioma original da página. Precisa constar em locales.", "$ref": "#/$defs/locale"},
+        "locales": {"description": "Idiomas em que a página existe.", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/locale"}},
+        "content": {"$ref": "#/$defs/contentRefs"},
+        "design": {"$ref": "#/$defs/designIntent"},
+        "seo": {"$ref": "#/$defs/seo"},
+        "publication": {"$ref": "#/$defs/publication"},
+        "history": {"$ref": "#/$defs/historySummary"},
+        "notes": {"$ref": "#/$defs/markdownNotes"}
+      }
+    }
+  }
+}

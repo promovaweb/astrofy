@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/pagespec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/blog/[...id]/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "pageType": "collection-template",
+  "collection": {
+    "name": "blog",
+    "kind": "posts",
+    "contentFormat": "markdown",
+    "notes": "Cada artigo vive em Markdown na coleção `blog`; o corpo entra como widget no layout do modelo (itens 12 e 170)."
+  },
+  "templates": {
+    "headerId": "header-site-principal",
+    "footerId": "footer-site-principal",
+    "pageTemplateId": "template-blog-post",
+    "notes": "Aplicado por condição de coleção `blog`, correspondente ao `PostLayout.astro`."
+  },
+  "expectedSections": [
+    {
+      "sectionType": "hero",
+      "required": true,
+      "purpose": "Topo em duas colunas com título, autoria, data, tempo de leitura e capa do artigo."
+    },
+    {
+      "sectionType": "article-body",
+      "required": true,
+      "purpose": "Índice fixo à esquerda e corpo em Markdown do artigo à direita."
+    },
+    {
+      "sectionType": "author",
+      "required": true,
+      "purpose": "Apresentar o perfil público do autor do artigo."
+    },
+    {
+      "sectionType": "related",
+      "required": true,
+      "purpose": "Exibir seis artigos relacionados na seção Veja também."
+    },
+    {
+      "sectionType": "pricing",
+      "required": false,
+      "purpose": "Mostrar os planos da Promovaweb ao fim da leitura."
+    },
+    {
+      "sectionType": "cta",
+      "required": true,
+      "purpose": "Convidar para os canais da comunidade em vez de comentários (item 147)."
+    }
+  ],
+  "migration": {
+    "status": "pending",
+    "legacySource": "src/pages/blog/[...id].astro",
+    "notes": "Aguardando a primeira SITEPEC para converter `PostLayout.astro` em layout por dados."
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/blog/[...id].pt-BR.json"
+    },
+    "layout": "src/content/pages/blog/[...id].layout.json",
+    "sharedRefs": ["plano-martech", "plano-ia-makers", "plano-founders", "autor-luiz-eduardo"],
+    "notes": "Origem: `website/src/pages/blog/[...id].astro` e `website/src/layouts/PostLayout.astro`. Os artigos continuam em Markdown; o JSON de conteúdo guarda só os textos fixos do modelo."
+  },
+  "design": {
+    "rules": ["blog.hero-two-columns", "blog.sticky-toc", "motion.full-page"],
+    "mood": "Editorial e legível, com leitura longa confortável e conversão discreta ao final.",
+    "motion": {
+      "level": "subtle",
+      "reducedMotion": "static",
+      "notes": "Entradas suaves nos blocos de apoio sem distrair a leitura do artigo."
+    },
+    "references": [
+      {
+        "label": "PostLayout atual do website",
+        "path": "src/layouts/PostLayout.astro"
+      }
+    ],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "blog promovaweb automação e ia", "priority": "primary"}
+      ],
+      "searchIntent": "informational",
+      "canonicalPattern": "https://promovaweb.com/blog/[...id]/",
+      "indexable": true,
+      "structuredDataTypes": ["BlogPosting", "Person", "BreadcrumbList"],
+      "internalLinks": [
+        {"route": "/blog/", "direction": "outbound", "anchorHint": "Voltar ao blog"},
+        {"route": "/planos/", "direction": "outbound"}
+      ],
+      "notes": "O build troca `[...id]` pelo id de cada artigo para gerar a canonical do item. As regras de JSON-LD da coleção e o bloco `structuredData` ficam no conteúdo (itens 163 e 166)."
+    }
+  },
+  "publication": {
+    "status": "approved"
+  },
+  "history": {
+    "createdAt": "2026-12-17T12:15:00-03:00",
+    "updatedAt": "2026-12-17T12:15:00-03:00",
+    "lastCaptures": {
+      "desktop": {
+        "key": "captures/blog-post/desktop/2026-12-17T12-15-00.png",
+        "capturedAt": "2026-12-17T12:15:00-03:00"
+      }
+    }
+  }
+}

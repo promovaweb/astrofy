@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/pagespec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "pageType": "standard",
+  "templates": {
+    "headerId": "header-site-principal",
+    "footerId": "footer-site-principal",
+    "notes": "Usa o cabeçalho e o rodapé globais do site (Layout.astro)."
+  },
+  "expectedSections": [
+    {
+      "sectionType": "hero",
+      "required": true,
+      "purpose": "Apresentar a proposta de aprender ao vivo com quadro de destinos à direita."
+    },
+    {
+      "sectionType": "pricing",
+      "required": true,
+      "purpose": "Comparar e vender os planos IA Makers e Founders."
+    },
+    {
+      "sectionType": "features",
+      "required": true,
+      "purpose": "Mostrar como funcionam os encontros ao vivo, o Discord e as ferramentas da Promovaweb."
+    },
+    {
+      "sectionType": "author",
+      "required": true,
+      "purpose": "Apresentar o mentor Luiz Eduardo."
+    },
+    {
+      "sectionType": "testimonials",
+      "required": true,
+      "purpose": "Reunir depoimentos de alunos."
+    },
+    {
+      "sectionType": "collection-list",
+      "required": false,
+      "purpose": "Exibir os artigos recentes do blog."
+    },
+    {
+      "sectionType": "faq",
+      "required": true,
+      "purpose": "Responder dúvidas frequentes sobre os planos e a metodologia."
+    },
+    {
+      "sectionType": "cta",
+      "required": true,
+      "purpose": "Fechar a página levando à assinatura."
+    }
+  ],
+  "migration": {
+    "status": "migrated",
+    "legacySource": "src/pages/index.astro",
+    "taskId": "0038",
+    "notes": "Migrada a partir da Home redesenhada em 20/11/2026."
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/index.pt-BR.json"
+    },
+    "layout": "src/content/pages/index.layout.json",
+    "sharedRefs": ["plano-ia-makers", "plano-founders", "faq-home"],
+    "notes": "Origem: `website/src/pages/index.astro`. Title e description saem da constante `SEO` da página para o arquivo de conteúdo."
+  },
+  "design": {
+    "rules": ["hero.tailscale", "motion.full-page", "cta.primary-single"],
+    "mood": "Vivo e comercial, com o encontro ao vivo no centro da mensagem.",
+    "motion": {
+      "level": "rich",
+      "reducedMotion": "static",
+      "notes": "Movimento do hero ao rodapé; os loops pausam e a versão parada vale em `prefers-reduced-motion`."
+    },
+    "references": [
+      {
+        "label": "Hero do Tailscale",
+        "url": "https://tailscale.com/",
+        "notes": "Composição com texto e ações à esquerda e quadro útil à direita."
+      }
+    ],
+    "approved": [
+      {
+        "scope": "page",
+        "approvedAt": "2026-11-19T18:00:00-03:00",
+        "approvedBy": "Luiz",
+        "taskId": "0038",
+        "notes": "Hero com a direção \"Aprenda vendo ser feito ao vivo\"."
+      }
+    ]
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "aprender vibe coding", "priority": "primary"},
+        {"query": "curso de ia ao vivo", "priority": "secondary"}
+      ],
+      "searchIntent": "commercial",
+      "canonical": "https://promovaweb.com/",
+      "indexable": true,
+      "structuredDataTypes": ["ItemList", "Product", "Offer", "FAQPage"],
+      "internalLinks": [
+        {"route": "/planos/", "direction": "outbound", "anchorHint": "Conheça os planos"},
+        {"route": "/planos/ia-makers/", "direction": "outbound"},
+        {"route": "/planos/founders/", "direction": "outbound"}
+      ]
+    }
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-11-19T20:00:00-03:00"
+  },
+  "history": {
+    "createdAt": "2026-12-17T10:00:00-03:00",
+    "updatedAt": "2026-12-17T12:00:00-03:00",
+    "lastTaskId": "0038",
+    "migratedAt": "2026-12-17T10:00:00-03:00",
+    "lastCaptures": {
+      "desktop": {
+        "key": "captures/index/desktop/2026-12-17T10-00-00.png",
+        "capturedAt": "2026-12-17T10:00:00-03:00"
+      },
+      "mobile": {
+        "key": "captures/index/mobile/2026-12-17T10-00-00.png",
+        "capturedAt": "2026-12-17T10:00:00-03:00"
+      }
+    }
+  }
+}

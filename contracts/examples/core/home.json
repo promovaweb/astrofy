@@ -1,0 +1,55 @@
+{
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "content": {
+    "files": {"pt-BR": "src/content/pages/index.pt-BR.json"},
+    "layout": "src/content/pages/index.layout.json",
+    "sharedRefs": ["plano-ia-makers", "plano-founders", "faq-home"],
+    "notes": "Origem: `website/src/pages/index.astro`. Title e description saem da constante `SEO` da página para o arquivo de conteúdo."
+  },
+  "design": {
+    "rules": ["hero.tailscale", "motion.full-page", "cta.primary-single"],
+    "mood": "Vivo e comercial, com o encontro ao vivo no centro da mensagem.",
+    "motion": {
+      "level": "rich",
+      "reducedMotion": "static",
+      "notes": "Movimento do hero ao rodapé; os loops pausam e a versão parada vale em `prefers-reduced-motion`."
+    },
+    "references": [
+      {"label": "Hero do Tailscale", "url": "https://tailscale.com/", "notes": "Composição com texto e ações à esquerda e quadro útil à direita."}
+    ],
+    "approved": [
+      {"scope": "page", "approvedAt": "2026-11-19T18:00:00-03:00", "approvedBy": "Luiz", "notes": "Hero com a direção \"Aprenda vendo ser feito ao vivo\"."}
+    ]
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "aprender vibe coding", "priority": "primary"},
+        {"query": "curso de ia ao vivo", "priority": "secondary"}
+      ],
+      "searchIntent": "commercial",
+      "canonical": "https://promovaweb.com/",
+      "indexable": true,
+      "structuredDataTypes": ["ItemList", "Product", "Offer", "FAQPage"],
+      "internalLinks": [
+        {"route": "/planos/", "direction": "outbound", "anchorHint": "Conheça os planos"},
+        {"route": "/planos/ia-makers/", "direction": "outbound"},
+        {"route": "/planos/founders/", "direction": "outbound"}
+      ]
+    }
+  },
+  "publication": {"status": "published", "publishedAt": "2026-11-19T20:00:00-03:00"},
+  "history": {
+    "createdAt": "2026-12-17T10:00:00-03:00",
+    "updatedAt": "2026-12-17T10:00:00-03:00",
+    "migratedAt": "2026-12-17T10:00:00-03:00",
+    "lastCaptures": {
+      "desktop": {"key": "captures/index/desktop/2026-12-17T10-00-00.png", "capturedAt": "2026-12-17T10:00:00-03:00"},
+      "mobile": {"key": "captures/index/mobile/2026-12-17T10-00-00.png", "capturedAt": "2026-12-17T10:00:00-03:00"}
+    }
+  }
+}

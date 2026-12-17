@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/landingspec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "landing",
+  "route": "/aula-aberta/founders/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "offer": {
+    "source": "copy/formacoes/founders.md",
+    "extraSources": ["copy/ofertas/planos.md"],
+    "summary": "Aula aberta ao vivo que apresenta o Plano Founders: acompanhamento de um projeto de tecnologia da ideia à publicação, com a Formação Vibe Coding inclusa na assinatura anual.",
+    "sharedRef": "plano-founders",
+    "pricing": {
+      "model": "paid",
+      "amount": 2190,
+      "currency": "BRL",
+      "billingPeriod": "year",
+      "condition": "Parcelamento em até 10 vezes sem juros no cartão."
+    },
+    "notes": "Exemplo hipotético para exercitar o fim em 410 e a navegação completa. Preço e parcelamento conforme `copy/formacoes/founders.md` e `copy/ofertas/planos.md`."
+  },
+  "traffic": {
+    "campaign": "founders_aula_aberta",
+    "sources": [
+      {
+        "id": "discord-comunidade",
+        "channel": "post",
+        "platform": "Discord",
+        "utm": {"source": "discord", "medium": "social", "content": "anuncios"}
+      },
+      {
+        "id": "email-alunos",
+        "channel": "email",
+        "platform": "Mautic",
+        "utm": {"source": "newsletter", "medium": "email", "content": "alunos-martech"}
+      }
+    ],
+    "notes": "Campanha para quem já está na comunidade ou nos planos Martech e IA Makers."
+  },
+  "conversion": {
+    "action": "outbound-click",
+    "label": "Falar com o Luiz sobre o Founders",
+    "eventName": "contato_founders",
+    "destination": {
+      "kind": "messaging",
+      "service": "WhatsApp",
+      "url": "https://go.promovaweb.com/contato-founders"
+    }
+  },
+  "argument": {
+    "pain": "Quem tem um projeto de tecnologia parado não sabe se o Founders acompanha o caso dele nem como funciona o ano de mentoria.",
+    "promise": "Entender na aula como o Founders conduz um projeto da ideia à publicação e decidir com o Luiz se faz sentido.",
+    "proof": [
+      "Linha do tempo do ano de acompanhamento.",
+      "Depoimentos de quem passou pela mentoria."
+    ],
+    "objections": [
+      {"objection": "R$ 2.190 é muito para pagar de uma vez.", "answer": "O pagamento parcela em até 10 vezes sem juros no cartão."},
+      {"objection": "Já assino o Martech.", "answer": "O Founders é um plano independente; a aula mostra a diferença."}
+    ],
+    "notes": "A aula vem antes da oferta: primeiro o que acontece no encontro, depois o ano de acompanhamento e só então o preço. O contato direto com o Luiz substitui o checkout porque a entrada no Founders passa por conversa."
+  },
+  "experiments": [
+    {
+      "id": "preco-depois-da-linha-do-tempo",
+      "hypothesis": "Mostrar o preço só depois da linha do tempo aumenta os cliques no contato.",
+      "change": "O bloco de preço desce para depois da linha do tempo.",
+      "changedAt": "2027-02-10T09:00:00-03:00",
+      "before": {"start": "2027-02-01T00:00:00-03:00", "end": "2027-02-09T23:59:59-03:00"},
+      "after": {"start": "2027-02-10T09:00:00-03:00", "end": "2027-02-19T23:59:59-03:00"},
+      "status": "planned",
+      "taskId": "0161"
+    }
+  ],
+  "lifecycle": {
+    "startsAt": "2027-02-01T09:00:00-03:00",
+    "endsAt": "2027-02-20T22:00:00-03:00",
+    "onEnd": {
+      "httpStatus": 410,
+      "notes": "A página promete uma aula ao vivo com data marcada e não guarda a gravação. Depois dela não há página equivalente: a oferta permanente do Founders já tem página própria, com outra promessa, e quem chega depois não deve cair nela como se fosse a aula."
+    }
+  },
+  "navigation": {
+    "mode": "full",
+    "notes": "O público vem da comunidade e dos planos atuais e costuma comparar o Founders com o plano que já tem. O menu completo deixa chegar a `/planos/` e aos portais sem sair da campanha pelo botão voltar."
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/landings/aula-aberta/founders.pt-BR.json"
+    },
+    "layout": "src/content/landings/aula-aberta/founders.layout.json",
+    "sharedRefs": ["plano-founders", "autor-luiz-eduardo"]
+  },
+  "design": {
+    "rules": ["motion.full-page"],
+    "mood": "Vivo e comercial, com a linha do tempo do ano como peça central.",
+    "motion": {
+      "level": "rich",
+      "reducedMotion": "static"
+    },
+    "references": [
+      {"label": "Página atual do Plano Founders", "path": "src/pages/planos/founders.astro"}
+    ],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "aula aberta plano founders", "priority": "primary"}
+      ],
+      "searchIntent": "commercial",
+      "canonical": "https://promovaweb.com/aula-aberta/founders/",
+      "indexable": true,
+      "structuredDataTypes": ["Event"],
+      "internalLinks": [
+        {"route": "/planos/", "direction": "outbound", "anchorHint": "Comparar os planos"},
+        {"route": "/planos/founders/", "direction": "outbound"}
+      ]
+    }
+  },
+  "publication": {
+    "status": "review",
+    "publishAt": "2027-02-01T09:00:00-03:00",
+    "notes": "Aguardando aprovação do layout antes da data de início."
+  },
+  "history": {
+    "createdAt": "2026-12-17T14:00:00-03:00",
+    "updatedAt": "2026-12-17T14:00:00-03:00",
+    "lastTaskId": "0160"
+  }
+}

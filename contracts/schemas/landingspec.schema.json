@@ -1,0 +1,718 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/landingspec.schema.json",
+  "title": "LANDINGSPEC do Astrofy 1.0",
+  "description": "Destino de campanha (anúncio, email, post, parceiro) com uma ação de conversão medida e prazo, salvo em specs/landings/<rota>.json (itens 3 e 8). Compõe o núcleo comum por allOf, fixa kind em landing, restringe conteúdo e layout a src/content/landings/ e fecha o documento com unevaluatedProperties: false. Acrescenta oferta, tráfego, conversão, argumento, experimentos, ciclo de vida e navegação (itens 4, 14, 15, 50, 51, 114 e 120). A spec não guarda lead nem copy final.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/specCore"
+    }
+  ],
+  "required": ["offer", "traffic", "conversion", "argument", "experiments", "lifecycle", "navigation"],
+  "properties": {
+    "kind": {
+      "description": "Fixa o tipo da spec como landing (LANDINGSPEC).",
+      "const": "landing"
+    },
+    "route": {
+      "description": "Rota pública da landing. Só a rota comum: landing nunca usa rota dinâmica.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/route"
+    },
+    "content": {
+      "description": "Restringe os arquivos de conteúdo e layout da LANDINGSPEC à pasta src/content/landings/, sem colchetes de rota dinâmica.",
+      "type": "object",
+      "properties": {
+        "files": {
+          "description": "Arquivos de conteúdo por idioma dentro de src/content/landings/.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^src/content/landings/[^\\[\\]]+$"
+          }
+        },
+        "layout": {
+          "description": "Arquivo de layout da rota dentro de src/content/landings/.",
+          "type": "string",
+          "pattern": "^src/content/landings/[^\\[\\]]+$"
+        }
+      }
+    },
+    "offer": {
+      "$ref": "#/$defs/offer"
+    },
+    "traffic": {
+      "$ref": "#/$defs/traffic"
+    },
+    "conversion": {
+      "$ref": "#/$defs/conversion"
+    },
+    "argument": {
+      "$ref": "#/$defs/argument"
+    },
+    "experiments": {
+      "description": "Experimentos registrados como antes e depois por período (item 114), em ordem cronológica. Lista vazia quando a landing ainda não teve mudança medida.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experiment"
+      }
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/lifecycle"
+    },
+    "navigation": {
+      "$ref": "#/$defs/navigation"
+    },
+    "templates": {
+      "description": "Ligação opcional da landing com modelos por condição de rota (cabeçalho reduzido, rodapé próprio e modelo de página de campanha reaproveitável, item 197), sempre por id.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/routeTemplates"
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "copySourcePath": {
+      "description": "Caminho de um arquivo Markdown da base de copy, a partir da raiz do repositório, como copy/ofertas/planos.md. Preço e condições valem como estão lá.",
+      "type": "string",
+      "pattern": "^copy/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*[a-z0-9]+(?:-[a-z0-9]+)*\\.md(?:#[a-z0-9-]+)?$"
+    },
+    "offerPricing": {
+      "description": "Preço ou condição da oferta. free para oferta gratuita, paid com valor, moeda e período, conditional quando a condição não é um valor fixo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model"],
+      "properties": {
+        "model": {
+          "description": "free (gratuita), paid (valor fixo) ou conditional (condição descrita em condition, como vagas por lote).",
+          "enum": ["free", "paid", "conditional"]
+        },
+        "amount": {
+          "description": "Valor cobrado, copiado da fonte em copy/.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "description": "Moeda no padrão ISO 4217, como BRL.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "billingPeriod": {
+          "description": "Período da cobrança: once (pagamento único), month (mensal) ou year (anual).",
+          "enum": ["once", "month", "year"]
+        },
+        "condition": {
+          "description": "Condição da oferta em uma frase, como vagas limitadas ou inscrição até a data do evento.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "validUntil": {
+          "description": "Fim da validade do preço ou da condição, quando é anterior ao fim da campanha.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "const": "free"
+              }
+            },
+            "required": ["model"]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "amount": true
+                  },
+                  "required": ["amount"]
+                },
+                {
+                  "properties": {
+                    "billingPeriod": true
+                  },
+                  "required": ["billingPeriod"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "const": "paid"
+              }
+            },
+            "required": ["model"]
+          },
+          "then": {
+            "properties": {
+              "amount": true,
+              "currency": true,
+              "billingPeriod": true
+            },
+            "required": ["amount", "currency", "billingPeriod"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "const": "conditional"
+              }
+            },
+            "required": ["model"]
+          },
+          "then": {
+            "properties": {
+              "condition": true
+            },
+            "required": ["condition"]
+          }
+        }
+      ]
+    },
+    "offer": {
+      "description": "O que a landing oferece, com a fonte na base de copy (item 4). A spec resume a oferta; o texto da página fica no conteúdo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "summary", "pricing"],
+      "properties": {
+        "source": {
+          "description": "Arquivo da base em copy/ que sustenta a oferta.",
+          "$ref": "#/$defs/copySourcePath"
+        },
+        "extraSources": {
+          "description": "Outros arquivos de copy/ consultados para a oferta.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/copySourcePath"
+          }
+        },
+        "summary": {
+          "description": "O que é oferecido, em uma ou duas frases: produto, evento, material ou plano.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "sharedRef": {
+          "description": "Id do item de src/content/shared/ que guarda o plano ou o preço exibido, quando existe.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "pricing": {
+          "$ref": "#/$defs/offerPricing"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "utmValue": {
+      "description": "Valor de parâmetro UTM em minúsculas, com números, hífen, sublinhado ou ponto, como instagram ou lancamento_2026.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "trafficUtm": {
+      "description": "Parâmetros UTM esperados numa origem. utm_campaign é comum à campanha e fica em traffic.campaign.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "medium"],
+      "properties": {
+        "source": {
+          "description": "Valor de utm_source, como instagram, newsletter ou parceiro.",
+          "$ref": "#/$defs/utmValue"
+        },
+        "medium": {
+          "description": "Valor de utm_medium, como cpc, email, social ou referral.",
+          "$ref": "#/$defs/utmValue"
+        },
+        "content": {
+          "description": "Valor de utm_content, para diferenciar peças da mesma origem.",
+          "$ref": "#/$defs/utmValue"
+        },
+        "term": {
+          "description": "Valor de utm_term, para palavras-chave de anúncio de busca.",
+          "$ref": "#/$defs/utmValue"
+        }
+      }
+    },
+    "trafficSource": {
+      "description": "Uma origem de tráfego da campanha (item 3).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "channel", "utm"],
+      "properties": {
+        "id": {
+          "description": "Id da origem dentro da spec, em kebab-case.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "channel": {
+          "description": "Canal da origem: ad (anúncio), email, post (publicação orgânica) ou partner (parceiro).",
+          "enum": ["ad", "email", "post", "partner"]
+        },
+        "platform": {
+          "description": "Plataforma ou veículo da origem, como Instagram, LinkedIn, Mautic ou o nome do parceiro.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "utm": {
+          "$ref": "#/$defs/trafficUtm"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "traffic": {
+      "description": "Tráfego esperado da campanha: o valor de utm_campaign e as origens com os seus parâmetros (itens 3 e 4).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["campaign", "sources"],
+      "properties": {
+        "campaign": {
+          "description": "Valor de utm_campaign comum a todas as origens da landing.",
+          "$ref": "#/$defs/utmValue"
+        },
+        "sources": {
+          "description": "Origens da campanha, uma por canal e plataforma.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/trafficSource"
+          }
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "eventName": {
+      "description": "Nome padronizado do evento de conversão na camada de eventos (item 51), em snake_case com até 40 caracteres, como inscricao_webinar. Vai ao GA4 só depois do consentimento.",
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+    },
+    "conversionDestination": {
+      "description": "Destino do formulário ou do clique (item 50). O envio vai direto ao serviço; o Astrofy registra o destino e mede a ação, sem guardar o lead.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "service"],
+      "properties": {
+        "kind": {
+          "description": "Tipo do serviço: event-platform (como Luma), form-service (como Typeform), crm, marketing-automation (como Mautic), automation (como n8n), messaging (como WhatsApp) ou other.",
+          "enum": ["event-platform", "form-service", "crm", "marketing-automation", "automation", "messaging", "other"]
+        },
+        "service": {
+          "description": "Nome do serviço de destino, como Luma, Typeform, Mautic ou n8n.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "url": {
+          "description": "Endereço público do destino: a página do evento, o link do clique ou a base do serviço. Nunca uma chave ou um token.",
+          "type": "string",
+          "format": "uri"
+        },
+        "thankYouRoute": {
+          "description": "Rota interna de agradecimento para onde o formulário redireciona depois do envio, quando existe.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/route"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "leadInbox": {
+      "description": "Caixa de leads opcional no D1 do dono (item 120): um Worker do site grava uma cópia do envio, com consentimento LGPD. A spec só declara a caixa; os leads ficam no D1.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {
+          "description": "true quando o formulário grava uma cópia no D1 além do destino externo.",
+          "type": "boolean"
+        },
+        "retentionDays": {
+          "description": "Prazo de retenção dos leads em dias.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "forwardWebhook": {
+          "description": "true quando a caixa reenvia cada lead por webhook (n8n, CRM) configurado no painel. O endereço do webhook fica no D1, não na spec.",
+          "type": "boolean"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            },
+            "required": ["enabled"]
+          },
+          "then": {
+            "properties": {
+              "retentionDays": true
+            },
+            "required": ["retentionDays"]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "retentionDays": true
+                  },
+                  "required": ["retentionDays"]
+                },
+                {
+                  "properties": {
+                    "forwardWebhook": true
+                  },
+                  "required": ["forwardWebhook"]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "conversion": {
+      "description": "A ação de conversão principal da landing, medida por evento (itens 3, 50, 51 e 194). Uma por landing.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "label", "eventName", "destination"],
+      "properties": {
+        "action": {
+          "description": "form-submit quando a conversão é o envio de um formulário da página; outbound-click quando é o clique que leva ao serviço externo.",
+          "enum": ["form-submit", "outbound-click"]
+        },
+        "label": {
+          "description": "O que a pessoa faz para converter, em poucas palavras, como inscrever-se no webinar.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "eventName": {
+          "$ref": "#/$defs/eventName"
+        },
+        "destination": {
+          "$ref": "#/$defs/conversionDestination"
+        },
+        "leadInbox": {
+          "$ref": "#/$defs/leadInbox"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "outbound-click"
+              }
+            },
+            "required": ["action"]
+          },
+          "then": {
+            "properties": {
+              "destination": {
+                "type": "object",
+                "properties": {
+                  "url": true
+                },
+                "required": ["url"]
+              },
+              "leadInbox": false
+            }
+          }
+        }
+      ]
+    },
+    "argument": {
+      "description": "Linha de argumentação da página (item 4): campos curtos para dor, promessa, prova e objeções, e o raciocínio em notes. Não guarda copy final, que fica no conteúdo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pain", "promise", "proof", "objections", "notes"],
+      "properties": {
+        "pain": {
+          "description": "Dor ou situação de quem chega pela campanha, em uma frase.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "promise": {
+          "description": "O que a pessoa ganha ao converter, em uma frase.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "proof": {
+          "description": "Provas que a página usa, em frases curtas: números, depoimentos, autoridade, demonstração.",
+          "type": "array",
+          "items": {
+            "description": "Uma prova, em uma frase curta.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          }
+        },
+        "objections": {
+          "description": "Objeções que a página responde, cada uma com a resposta curta.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/objection"
+          }
+        },
+        "notes": {
+          "description": "Linha de argumentação da página em Markdown: a ordem dos blocos e por que cada um vem ali.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "objection": {
+      "description": "Uma objeção e a resposta curta que a página dá.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objection", "answer"],
+      "properties": {
+        "objection": {
+          "description": "A objeção, como a pessoa pensaria.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "answer": {
+          "description": "A resposta curta que a página dá.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        }
+      }
+    },
+    "period": {
+      "description": "Intervalo de medição com início e fim.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "description": "Início do intervalo.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        },
+        "end": {
+          "description": "Fim do intervalo.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        }
+      }
+    },
+    "experimentResult": {
+      "description": "Resultado medido de um experimento.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effect", "summary"],
+      "properties": {
+        "effect": {
+          "description": "Efeito observado na conversão: positive, neutral ou negative.",
+          "enum": ["positive", "neutral", "negative"]
+        },
+        "summary": {
+          "description": "Resumo do resultado em uma ou duas frases, com os números do resumo da medição.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        }
+      }
+    },
+    "experiment": {
+      "description": "Mudança na landing medida como antes e depois por período (item 114). Sem variantes e sem divisão de tráfego: a página inteira muda numa data. A série de medições fica no D1 e o bloco measurement da SITEPEC conduz a medição (item 10).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "hypothesis", "change", "changedAt", "before", "after", "status"],
+      "properties": {
+        "id": {
+          "description": "Id do experimento dentro da spec, em kebab-case.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "hypothesis": {
+          "description": "Hipótese em uma frase: o que deve mudar na conversão e por quê.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "change": {
+          "description": "O que mudou na página na data da troca.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "changedAt": {
+          "description": "Momento em que a mudança entrou no ar.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        },
+        "before": {
+          "description": "Período de linha de base, antes da mudança.",
+          "$ref": "#/$defs/period"
+        },
+        "after": {
+          "description": "Período medido depois da mudança.",
+          "$ref": "#/$defs/period"
+        },
+        "status": {
+          "description": "planned (registrado, sem mudança no ar), running (medindo o período depois) ou measured (medição concluída).",
+          "enum": ["planned", "running", "measured"]
+        },
+        "taskId": {
+          "description": "SITEPEC cujo bloco measurement conduz a medição.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/taskId"
+        },
+        "result": {
+          "$ref": "#/$defs/experimentResult"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "measured"
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "result": true
+            },
+            "required": ["result"]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "result": true
+              },
+              "required": ["result"]
+            }
+          }
+        }
+      ]
+    },
+    "campaignEnd": {
+      "description": "Destino da rota no fim da campanha (item 14): 301 para a página equivalente, com a rota de destino, ou 410 quando não há equivalente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["httpStatus"],
+      "properties": {
+        "httpStatus": {
+          "description": "301 (movida para a página equivalente) ou 410 (removida sem equivalente).",
+          "enum": [301, 410]
+        },
+        "targetRoute": {
+          "description": "Rota da página equivalente que recebe o 301. Proibida no 410.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/route"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "httpStatus": {
+                "const": 301
+              }
+            },
+            "required": ["httpStatus"]
+          },
+          "then": {
+            "properties": {
+              "targetRoute": true
+            },
+            "required": ["targetRoute"]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "targetRoute": true
+              },
+              "required": ["targetRoute"]
+            }
+          }
+        }
+      ]
+    },
+    "lifecycle": {
+      "description": "Prazo da campanha e o que acontece no fim (item 14). A automação aplica o redirect ou o 410 no fim, e o check acusa landing vencida no ar.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startsAt", "endsAt", "onEnd"],
+      "properties": {
+        "startsAt": {
+          "description": "Início da campanha.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        },
+        "endsAt": {
+          "description": "Fim da campanha. Depois desta data a rota deixa de servir a landing.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        },
+        "onEnd": {
+          "$ref": "#/$defs/campaignEnd"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "navigation": {
+      "description": "Navegação da landing (item 15). focus é o padrão: marca sem menu e rodapé com termos, privacidade e contato, pelo cabeçalho reduzido das landings (item 197). full mostra o menu do site e exige a justificativa em notes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "description": "focus (navegação reduzida, padrão) ou full (menu completo do site).",
+          "enum": ["focus", "full"],
+          "default": "focus"
+        },
+        "notes": {
+          "description": "Justificativa da navegação, obrigatória em full.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "full"
+              }
+            },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "notes": true
+            },
+            "required": ["notes"]
+          }
+        }
+      ]
+    }
+  }
+}

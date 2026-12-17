@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schemas/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0124",
+  "slug": "blog-mcp-antigravity",
+  "title": "Artigos do blog sobre MCP no Antigravity CLI",
+  "summary": "Publicar dois artigos em rascunho no blog sobre a configuração de servidores MCP no Antigravity CLI 1.5.25 e a comparação com Claude Code e Codex.",
+  "status": "queued",
+  "priority": "medium",
+  "tags": ["blog", "mcp", "antigravity"],
+  "dependsOn": ["0125"],
+  "createdAt": "2026-12-05T17:22:00Z",
+  "updatedAt": "2026-12-08T09:15:00Z",
+  "queue": {
+    "queuedAt": "2026-12-08T09:15:00Z",
+    "position": 1,
+    "waitingOnTaskId": "0125",
+    "notes": "Aguardando o encerramento da tarefa ativa 0125 na fila única do site (item 176)."
+  },
+  "scope": {
+    "workTypes": ["content"],
+    "pageRoutes": ["/blog/[...id]/"],
+    "files": [
+      "src/content/blog/antigravity-cli-mcp-projeto.md",
+      "src/content/blog/mcp-claude-code-codex-antigravity.md"
+    ]
+  },
+  "checklist": [
+    {
+      "id": "bm01",
+      "text": "Fonte dos dois posts em content/canais/blog-article/ com frontmatter, capa e créditos",
+      "status": "pending"
+    },
+    {
+      "id": "bm02",
+      "text": "Revisão de texto genérico e conferência dos números com o .mcp.json",
+      "status": "pending"
+    },
+    {
+      "id": "bm03",
+      "text": "validar-seo-blog, validar-termos-editoriais, validar-voz-autoral-blog e markdownlint sem erros",
+      "status": "pending"
+    },
+    {
+      "id": "bm04",
+      "text": "npm run sync:blog com a consulta final sem diferenças",
+      "status": "pending"
+    },
+    {
+      "id": "bm05",
+      "text": "npx astro check com 0 errors",
+      "status": "pending"
+    },
+    {
+      "id": "bm06",
+      "text": "Publicar os dois posts em rascunho no website",
+      "status": "pending"
+    }
+  ],
+  "externalRef": {
+    "provider": "clickup",
+    "id": "17tr6jhezx5",
+    "url": "https://app.clickup.com/t/17tr6jhezx5",
+    "label": "Registro 2026-12-05 · artigos de MCP no Antigravity CLI"
+  },
+  "notes": "Convertido de `website/.sitespec/0124-blog-mcp-antigravity/SITEPEC.md`. A sitespec real foi entregue em 05/12/2026; neste exemplo foi colocada em status queued para exercitar a fila por site (item 176)."
+}

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.14.11] - 2026-12-17
+
+- Inicia a fase 1 do Astrofy Studio 1.0 com os contratos em `contracts/`: JSON Schemas do núcleo comum, da PAGESPEC, da LANDINGSPEC e da SITEPEC, exemplos tirados de páginas e sitespecs reais do website e o teste `tests/contracts-1.0.test.mjs`. O núcleo é composto por `allOf`, a rota dinâmica do Astro vale só nos modelos de coleção e a LANDINGSPEC registra oferta, tráfego, conversão, experimentos sem A/B e fim de campanha.
+- Restaura o texto dos itens 26 a 34 do plano, sobrescrito por engano na revisão de 17/12, e marca como resolvidos os pontos em aberto 27 a 34.
+
 ## [0.14.10] - 2026-12-17
 
 - Registra o plano aprovado do Astrofy Studio 1.0 em `docs/plano-astrofy-1.0.md`: suíte completa para sites Astro em VPS, distribuída como binário com serial, com 208 escolhas e 18 fases. O código começa na fase 1, pelos JSON Schemas.

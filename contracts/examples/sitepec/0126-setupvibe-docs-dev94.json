@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0126",
+  "slug": "setupvibe-docs-dev94",
+  "title": "Guia da v2 do SetupVibe alinhado à dev.94",
+  "summary": "Sincronizar as 14 páginas de /docs/setupvibe/ com o guia da branch v2 na versão 2.0.0-dev.94, incluindo o capítulo do serviço web, família Arch, LMDE e imagens Universal Blue.",
+  "status": "done",
+  "priority": "medium",
+  "tags": ["setupvibe", "docs"],
+  "createdAt": "2026-12-14T20:10:00Z",
+  "updatedAt": "2026-12-14T20:40:00Z",
+  "completedAt": "2026-12-14T20:40:00Z",
+  "scope": {
+    "workTypes": ["content", "code"],
+    "pageRoutes": ["/docs/setupvibe/"],
+    "files": [
+      "src/content/opensource-docs/setupvibe/",
+      "../scripts/sincronizar-documentacao-projetos.mjs"
+    ]
+  },
+  "git": {
+    "branch": "task/0126-setupvibe-docs-dev94",
+    "baseBranch": "main",
+    "pullRequest": {
+      "provider": "github",
+      "number": 425,
+      "url": "https://github.com/promovaweb/website/pull/425",
+      "status": "merged",
+      "mergedAt": "2026-12-14T20:38:00Z"
+    }
+  },
+  "checklist": [
+    {
+      "id": "catl",
+      "text": "Capítulo 12 (serviço, web, API e MCP) no catálogo do sincronizador, com as ordens 11 a 13 dos capítulos seguintes",
+      "status": "done"
+    },
+    {
+      "id": "linx",
+      "text": "Linha da edição linux na fonte com LMDE, família Arch e Bluefin, Aurora e Bazzite, sem marcador pendente",
+      "status": "done"
+    },
+    {
+      "id": "sync",
+      "text": "Sincronização com node scripts/sincronizar-documentacao-projetos.mjs --project setupvibe e conferência com --check",
+      "status": "done"
+    },
+    {
+      "id": "vali",
+      "text": "npx astro check com 0 errors",
+      "status": "done"
+    }
+  ],
+  "qualityGate": {
+    "status": "passed",
+    "checkedAt": "2026-12-14T20:35:00Z",
+    "checks": {
+      "astro-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0
+      },
+      "astrofy-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "externalRef": {
+    "provider": "clickup",
+    "id": "17tr6jhhyhh",
+    "url": "https://app.clickup.com/t/17tr6jhhyhh",
+    "label": "Registro 2026-12-14 · /docs/setupvibe alinhado ao SetupVibe 2 atual"
+  },
+  "notes": "Convertido de `website/.sitespec/0126-setupvibe-docs-dev94/SITEPEC.md`. Só as 14 páginas do guia entram neste trabalho; a tarefa fecha na entrega sem bloco measurement. Dados de PR são ilustrativos."
+}

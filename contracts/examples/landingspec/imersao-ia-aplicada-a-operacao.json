@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/landingspec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "landing",
+  "route": "/imersoes/ia-aplicada-a-operacao/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "offer": {
+    "source": "copy/formacoes/ia-makers.md",
+    "summary": "Imersão gratuita de cinco encontros ao vivo, de 3 a 7 de agosto de 2026, para escolher um problema operacional, desenhar uma solução com IA e apresentar uma primeira versão.",
+    "pricing": {
+      "model": "free",
+      "condition": "Inscrição gratuita por encontro, no Lu.ma de cada dia."
+    },
+    "notes": "A imersão ainda não tem base própria em `copy/`; a oferta parte da base do Plano IA Makers, que é o passo seguinte de quem participa. Origem: `website/src/pages/imersoes/[...rota].astro` (rota `ia-aplicada-a-operacao`)."
+  },
+  "traffic": {
+    "campaign": "imersao_ia_operacao_2026",
+    "sources": [
+      {
+        "id": "instagram-carrossel",
+        "channel": "post",
+        "platform": "Instagram",
+        "utm": {"source": "instagram", "medium": "social", "content": "carrossel-agenda"}
+      },
+      {
+        "id": "linkedin-post",
+        "channel": "post",
+        "platform": "LinkedIn",
+        "utm": {"source": "linkedin", "medium": "social"}
+      },
+      {
+        "id": "newsletter",
+        "channel": "email",
+        "platform": "Mautic",
+        "utm": {"source": "newsletter", "medium": "email", "content": "convite-imersao"}
+      }
+    ]
+  },
+  "conversion": {
+    "action": "outbound-click",
+    "label": "Inscrever-se num encontro no Lu.ma",
+    "eventName": "inscricao_imersao_luma",
+    "destination": {
+      "kind": "event-platform",
+      "service": "Luma",
+      "url": "https://lu.ma/luizeof",
+      "notes": "Destino provisório do calendário público até cada encontro ter página própria no Lu.ma (`website/src/config/immersions.ts`)."
+    },
+    "notes": "O clique em qualquer botão de inscrição, do hero ou da agenda, dispara o mesmo evento."
+  },
+  "argument": {
+    "pain": "Quem já usa IA no dia a dia ainda não sabe qual processo da própria operação vale automatizar nem como revisar o resultado.",
+    "promise": "Sair da semana com um problema operacional delimitado, uma solução desenhada e uma primeira versão apresentada.",
+    "proof": [
+      "Agenda de cinco encontros com tema, horário e apresentador de cada dia.",
+      "Apresentação conduzida pelo Luiz Eduardo, com os perfis públicos ligados."
+    ],
+    "objections": [
+      {"objection": "Não tenho tempo para cinco noites seguidas.", "answer": "Cada encontro tem inscrição própria e trabalha uma etapa; dá para escolher os dias."},
+      {"objection": "Preciso saber programar?", "answer": "Não: o ponto de partida é um processo que você já usa na rotina."}
+    ],
+    "notes": "A página abre pela capa e pelo resultado da semana, mostra o escopo e o que levar, detalha a agenda dia a dia com o botão de inscrição em cada encontro e fecha com o calendário do Lu.ma. A prova vem da agenda concreta, não de números."
+  },
+  "experiments": [],
+  "lifecycle": {
+    "startsAt": "2026-07-13T09:00:00-03:00",
+    "endsAt": "2026-08-07T20:30:00-03:00",
+    "onEnd": {
+      "httpStatus": 301,
+      "targetRoute": "/imersoes/",
+      "notes": "O hub de imersões lista as edições e o calendário das próximas, que é o equivalente para quem chega depois."
+    }
+  },
+  "navigation": {
+    "mode": "focus"
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/landings/imersoes/ia-aplicada-a-operacao.pt-BR.json"
+    },
+    "layout": "src/content/landings/imersoes/ia-aplicada-a-operacao.layout.json",
+    "sharedRefs": ["autor-luiz-eduardo"]
+  },
+  "design": {
+    "rules": ["hero.cover-full-width", "motion.full-page"],
+    "mood": "Escuro e editorial, com a capa da coleção visual da imersão e a agenda como peça central.",
+    "motion": {
+      "level": "rich",
+      "reducedMotion": "static",
+      "notes": "Revelação dos cartões de cada dia na rolagem; versão parada com prefers-reduced-motion."
+    },
+    "references": [
+      {"label": "Página atual da imersão", "path": "src/pages/imersoes/[...rota].astro"}
+    ],
+    "approved": [
+      {"scope": "page", "approvedAt": "2026-07-10T16:00:00-03:00", "approvedBy": "Luiz Eduardo", "taskId": "0152"}
+    ]
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "imersão ia aplicada à operação", "priority": "primary"},
+        {"query": "imersão online ia gratuita", "priority": "secondary"}
+      ],
+      "searchIntent": "transactional",
+      "canonical": "https://promovaweb.com/imersoes/ia-aplicada-a-operacao/",
+      "indexable": true,
+      "structuredDataTypes": [],
+      "internalLinks": [
+        {"route": "/imersoes/", "direction": "inbound", "anchorHint": "IA aplicada à operação"},
+        {"route": "/imersoes/", "direction": "outbound", "anchorHint": "Imersões"}
+      ],
+      "notes": "A página atual não gera JSON-LD próprio; a marcação de evento entra quando cada encontro tiver página no Lu.ma."
+    }
+  },
+  "publication": {
+    "status": "published",
+    "publishAt": "2026-07-13T09:00:00-03:00",
+    "publishedAt": "2026-07-13T09:00:00-03:00"
+  },
+  "history": {
+    "createdAt": "2026-07-08T10:00:00-03:00",
+    "updatedAt": "2026-07-13T09:00:00-03:00",
+    "lastTaskId": "0152",
+    "lastCaptures": {
+      "desktop": {"key": "captures/imersoes-ia-aplicada-a-operacao/desktop/2026-07-13T09-05-00.png", "capturedAt": "2026-07-13T09:05:00-03:00"},
+      "mobile": {"key": "captures/imersoes-ia-aplicada-a-operacao/mobile/2026-07-13T09-05-00.png", "capturedAt": "2026-07-13T09:05:00-03:00"}
+    }
+  }
+}
