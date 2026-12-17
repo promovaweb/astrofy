@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.14.10] - 2026-12-17
+
+- Registra o plano aprovado do Astrofy Studio 1.0 em `docs/plano-astrofy-1.0.md`: suíte completa para sites Astro em VPS, distribuída como binário com serial, com 208 escolhas e 18 fases. O código começa na fase 1, pelos JSON Schemas.
+- Mantém no pacote só a edição vigente do guia, retirando as edições 0.14.8 e 0.14.9 que estouravam o limite de tamanho e impediram a release da 0.14.9.
+
 ## [0.14.9] - 2026-12-05
 
 - Liga cada skill de `skills/` em `.agents/skills/` e `.claude/skills/` por links relativos, para que o repositório tenha as skills no Claude Code, no Codex e no Antigravity (`agy`).
