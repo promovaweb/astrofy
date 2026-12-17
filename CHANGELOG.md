@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.14.14] - 2026-12-17
+
+- Corrige o teste do SQL dos D1 no Windows, que comparava o arquivo versionado sem normalizar as quebras de linha CRLF do checkout e impediu a release da 0.14.13.
+- Abre a fase 2 do Astrofy Studio 1.0 com `docs/fase-2-skills.md`: mapa final da orquestradora `astrofy` e das 20 skills por área, regras comuns e os lotes da fase.
+
 ## [0.14.13] - 2026-12-17
 
 - Fecha a fase 1 do Astrofy Studio 1.0 com os contratos de conteúdo compartilhado, JSON-LD (regra por coleção e bloco por página), imagem com `alt` obrigatório e manifesto de variantes, catálogo de eventos com consentimento LGPD e `astrofy.toml`, que recusa qualquer campo de segredo.

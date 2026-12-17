@@ -1810,7 +1810,8 @@ test('exemplos de astrofy.toml, manifestos D1, SQL gerado e execução em node:s
     assert.equal(validator(d1Manifest), true, `d1/${kind}.tables.json inválido: ${JSON.stringify(validator.errors)}`);
     assert.deepEqual(d1ManifestCrossCheck(d1Manifest), []);
     const expectedSql = generateSql(d1Manifest);
-    const versionedSql = await readFile(path.join(contracts, `d1/${kind}.sql`), 'utf8');
+    // O checkout do Windows pode trocar LF por CRLF; a comparação ignora a quebra de linha.
+    const versionedSql = (await readFile(path.join(contracts, `d1/${kind}.sql`), 'utf8')).replace(/\r\n/g, '\n');
     assert.equal(versionedSql, expectedSql, `d1/${kind}.sql diverge do SQL gerado a partir de ${kind}.tables.json`);
     if (sqliteModule?.DatabaseSync) {
       const db = new sqliteModule.DatabaseSync(':memory:');
