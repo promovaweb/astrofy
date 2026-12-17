@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "form",
+  "name": "Formulário",
+  "description": "Widget especial de formulário completo com validação, Turnstile, campo isca e evento de conversão (item 194), baseado em LeadCaptureForm.astro.",
+  "icon": "file-input",
+  "category": "form",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/blocks/forms/LeadCaptureForm.astro",
+    "runtime": "react-island",
+    "hydration": "visible"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "form",
+    "interactiveIsland": true
+  },
+  "suggestedSectionType": "form",
+  "props": {
+    "content": {},
+    "style": {
+      "layout": {
+        "type": "keyword",
+        "label": "Disposição dos campos",
+        "required": false,
+        "default": "stacked",
+        "options": [
+          "stacked",
+          "inline",
+          "two-columns"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "form-webinar-desktop",
+      "name": "Formulário empilhado de webinar",
+      "variant": "stacked",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "layout": "stacked"
+      },
+      "content": {}
+    },
+    {
+      "id": "form-webinar-erro",
+      "name": "Formulário em estado de erro",
+      "variant": "stacked",
+      "state": "error",
+      "device": "mobile",
+      "props": {
+        "layout": "stacked"
+      },
+      "content": {}
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "destination-board",
+  "name": "Quadro de destinos do Hero",
+  "description": "Quadro lateral do Hero com atalhos reais para áreas do site, baseado em HomeHeroQuadro.astro.",
+  "icon": "layout-grid",
+  "category": "marketing",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/blocks/hero/HomeHeroQuadro.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "lead": {
+        "type": "short-text",
+        "label": "Cabeçalho do quadro",
+        "required": true
+      },
+      "entries": {
+        "type": "list",
+        "label": "Destinos exibidos",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "quadro-home",
+      "name": "Quadro de destinos da Home",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "lead": "Por onde começar na Promovaweb",
+        "entries": [
+          {
+            "title": "Formações",
+            "href": "/formacoes/"
+          },
+          {
+            "title": "Comunidade no Discord",
+            "href": "/discord/"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "theme-switcher",
+  "name": "Alternador de tema",
+  "description": "Controle interativo de modo claro e escuro baseado em ModeSwitcher.astro.",
+  "icon": "sun-moon",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/ModeSwitcher.astro",
+    "runtime": "react-island",
+    "hydration": "idle"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": true
+  },
+  "props": {
+    "content": {
+      "label": {
+        "type": "short-text",
+        "label": "Rótulo acessível",
+        "required": true
+      }
+    },
+    "style": {
+      "size": {
+        "type": "keyword",
+        "label": "Tamanho",
+        "required": false,
+        "default": "md",
+        "options": [
+          "sm",
+          "md"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "alternador-padrao",
+      "name": "Alternador claro e escuro",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "size": "md"
+      },
+      "content": {
+        "label": "Alternar tema claro e escuro"
+      }
+    }
+  ]
+}

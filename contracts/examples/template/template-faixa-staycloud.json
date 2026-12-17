@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "template-faixa-staycloud",
+  "name": "Faixa parceira StayCloud",
+  "description": "Faixa institucional global apresentando a StayCloud como parceira oficial de VPS.",
+  "category": "cta",
+  "origin": {
+    "source": "site"
+  },
+  "kind": "block",
+  "global": true,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "faixa-staycloud-raiz",
+      "layout": {
+        "kind": "row",
+        "contentWidth": "boxed",
+        "htmlTag": "aside",
+        "desktop": {
+          "justify": "between",
+          "align": "center",
+          "gap": {
+            "token": "--spacing-6"
+          }
+        },
+        "mobile": {
+          "wrap": true
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-8"
+            },
+            "right": {
+              "token": "--spacing-8"
+            },
+            "bottom": {
+              "token": "--spacing-8"
+            },
+            "left": {
+              "token": "--spacing-8"
+            }
+          },
+          "borderRadius": {
+            "token": "--radius-2xl"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "faixa-staycloud-texto",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "props": {
+            "size": "lg"
+          },
+          "bindings": {
+            "text": {
+              "source": "shared",
+              "ref": "parceiro-staycloud",
+              "path": "pitch"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "faixa-staycloud-cta",
+          "widget": {
+            "id": "button",
+            "version": "1.0.0"
+          },
+          "props": {
+            "variant": "primary",
+            "size": "lg"
+          },
+          "bindings": {
+            "label": {
+              "source": "shared",
+              "ref": "parceiro-staycloud",
+              "path": "cta.label"
+            },
+            "href": {
+              "source": "shared",
+              "ref": "parceiro-staycloud",
+              "path": "cta.href"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/components/staycloud/`."
+}

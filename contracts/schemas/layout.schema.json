@@ -1,0 +1,2084 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json",
+  "title": "Layout de página ou landing do Astrofy 1.0",
+  "description": "Arquivo <rota>.layout.json ao lado do conteúdo (item 164), gravado pelo construtor no estilo Elementor (itens 156 e 167) e lido pelo renderizador <AstrofyLayout> no build (item 181). Guarda a árvore de containers, widgets e templates (item 184), o estilo livre por aparelho (item 168) e o movimento (item 195). O texto fica no arquivo de conteúdo de cada idioma e entra pelas ligações (itens 1 e 164); o CSS é gerado no build, nunca guardado aqui. Um layout serve a todos os idiomas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "kind",
+    "route",
+    "tree"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Endereço do schema usado pelo editor, opcional.",
+      "type": "string"
+    },
+    "contractVersion": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+    },
+    "kind": {
+      "description": "Tipo da rota dona do layout: page (PAGESPEC) ou landing (LANDINGSPEC).",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/specKind"
+    },
+    "route": {
+      "description": "Rota da spec dona do layout. Página comum, home de portal e landing usam a rota comum; o modelo de coleção usa a rota dinâmica do Astro, como /blog/[...id]/.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/specRoute"
+    },
+    "tree": {
+      "description": "Árvore da página em ordem de exibição. O primeiro nível só aceita containers e instâncias de template; widgets ficam dentro de containers.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rootNode"
+      }
+    },
+    "notes": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "landing"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "route": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/route"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nodeId": {
+      "description": "Id estável do nó, único no arquivo. Serve à trava por página, ao histórico de revisões, aos comentários e às capturas por elemento (itens 191 e 192). Não muda quando o nó é movido ou editado.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,47}$"
+    },
+    "htmlId": {
+      "description": "Âncora HTML do nó (atributo id), usada em links como #pricing. Aba Avançado do construtor.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "identifier": {
+      "description": "Nome de prop, de campo ou de etapa em camelCase, como declarado no registro do widget (item 169).",
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9]*$"
+    },
+    "dataPath": {
+      "description": "Caminho dentro de um JSON em notação de pontos, com índices numéricos para listas, como hero.title, faq.items ou data.youtube_url.",
+      "type": "string",
+      "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*(?:\\.(?:[a-zA-Z_][a-zA-Z0-9_]*|[0-9]+))*$"
+    },
+    "semver": {
+      "description": "Versão semântica MAJOR.MINOR.PATCH.",
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+    },
+    "secretRef": {
+      "description": "Nome de um segredo guardado cifrado no D1 da suíte (item 177), em maiúsculas com sublinhado. Nunca o valor.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "eventName": {
+      "description": "Nome do evento de conversão em snake_case, igual ao conversion.eventName da spec (item 51).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+      "maxLength": 40
+    },
+    "device": {
+      "description": "Aparelho: desktop, tablet ou mobile.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/device"
+    },
+    "hiddenOn": {
+      "description": "Aparelhos em que o nó fica escondido (aba Avançado, como no Elementor).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/device"
+      }
+    },
+    "binding": {
+      "description": "Ligação de uma prop ao conteúdo: content (JSON de conteúdo da rota no idioma do build), shared (item da biblioteca src/content/shared/, item 47), item (campo do item atual dentro do cartão de um Loop, item 193) ou entry (campo da entrada atual num modelo de coleção, item 170). O texto nunca fica no layout.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/contentBinding"
+        },
+        {
+          "$ref": "#/$defs/sharedBinding"
+        },
+        {
+          "$ref": "#/$defs/itemBinding"
+        },
+        {
+          "$ref": "#/$defs/entryBinding"
+        }
+      ]
+    },
+    "contentBinding": {
+      "description": "Ligação a um caminho do arquivo de conteúdo da rota, por idioma.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "path"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem no conteúdo da rota.",
+          "const": "content"
+        },
+        "path": {
+          "description": "Caminho no JSON de conteúdo, como hero.title. O check confere que o caminho existe em todos os idiomas.",
+          "$ref": "#/$defs/dataPath"
+        }
+      }
+    },
+    "sharedBinding": {
+      "description": "Ligação a um item da biblioteca compartilhada (item 47), por id, sem copiar o conteúdo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "ref"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem na biblioteca compartilhada.",
+          "const": "shared"
+        },
+        "ref": {
+          "description": "Id do item em src/content/shared/, citado também em content.sharedRefs da spec.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "path": {
+          "description": "Caminho dentro do item, quando a prop usa só uma parte dele. Ausente, a prop recebe o item inteiro.",
+          "$ref": "#/$defs/dataPath"
+        }
+      }
+    },
+    "itemBinding": {
+      "description": "Ligação a um campo do item atual do Loop (item 193). Só vale dentro do cartão de um widget loop.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "field"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem no item atual do Loop.",
+          "const": "item"
+        },
+        "field": {
+          "description": "Campo do item da coleção, como data.title ou id.",
+          "$ref": "#/$defs/dataPath"
+        }
+      }
+    },
+    "entryBinding": {
+      "description": "Ligação a um campo da entrada atual num modelo de coleção (item 170), como o título ou o corpo em Markdown do post. Só vale em layout de rota dinâmica.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "field"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem na entrada atual do modelo de coleção.",
+          "const": "entry"
+        },
+        "field": {
+          "description": "Campo da entrada, como data.title, data.pubDate ou body.",
+          "$ref": "#/$defs/dataPath"
+        }
+      }
+    },
+    "bindings": {
+      "description": "Ligações das props do widget ao conteúdo, com o nome da prop como chave. Uma prop fica em props ou em bindings, nunca nos dois.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/binding"
+      }
+    },
+    "propScalar": {
+      "description": "Valor de configuração de uma prop: booleano, número ou palavra-chave em minúsculas (variante, tamanho, nome de ícone). Frase, link e caminho de mídia são conteúdo e entram por ligação.",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$",
+          "maxLength": 64
+        }
+      ]
+    },
+    "propValue": {
+      "description": "Valor de uma prop: um valor simples ou uma lista deles.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/propScalar"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propScalar"
+          }
+        }
+      ]
+    },
+    "props": {
+      "description": "Props de configuração do widget, com o nome da prop como chave, conferidas contra o schema de props do registro (item 169).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/propValue"
+      }
+    },
+    "widgetRef": {
+      "description": "Referência ao widget no registro de props (item 169), por id e versão. O registro em si é outro contrato.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "description": "Id do widget no registro, como heading, button, faq-list, loop, form, video ou markdown-body.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "version": {
+          "description": "Versão do schema de props do widget com que o nó foi gravado.",
+          "$ref": "#/$defs/semver"
+        }
+      }
+    },
+    "templateRef": {
+      "description": "Referência a um template salvo, por id e versão opcional.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "Id do template, de fábrica ou do site.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "version": {
+          "description": "Versão fixada do template. Ausente, vale a versão atual.",
+          "$ref": "#/$defs/semver"
+        }
+      }
+    },
+    "themeToken": {
+      "description": "Variável do tema Tailwind 4 declarada no @theme do site (item 154), como --color-primary-600, --spacing-8 ou --radius-xl.",
+      "type": "string",
+      "pattern": "^--[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "styleValue": {
+      "description": "Valor de um campo de estilo: um token do tema ou um valor livre (px, rem, %, hex e outros, item 168). O build gera a classe com hash (item 181).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "token"
+          ],
+          "properties": {
+            "token": {
+              "description": "Token do tema usado no campo.",
+              "$ref": "#/$defs/themeToken"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "description": "Valor livre de uma única propriedade CSS, como 24px, #0f766e ou clamp(2rem, 5vw, 4rem). Sem ponto e vírgula, chaves, url() nem declarações: CSS bruto não é guardado.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^(?![\\s\\S]*url\\()[^;{}<>:]+$"
+            }
+          }
+        }
+      ]
+    },
+    "boxValue": {
+      "description": "Valor por lado (padding, margin, borda), como na caixa de quatro lados do Elementor.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "top": {
+          "description": "Lado de cima.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "right": {
+          "description": "Lado direito.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "bottom": {
+          "description": "Lado de baixo.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "left": {
+          "description": "Lado esquerdo.",
+          "$ref": "#/$defs/styleValue"
+        }
+      }
+    },
+    "styleProps": {
+      "description": "Campos da aba Estilo de um nó num aparelho. Lista fechada de campos; o valor de cada um é livre ou token.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "width": {
+          "description": "Largura.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "minWidth": {
+          "description": "Largura mínima.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "maxWidth": {
+          "description": "Largura máxima.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "height": {
+          "description": "Altura.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "minHeight": {
+          "description": "Altura mínima.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "background": {
+          "description": "Cor ou gradiente de fundo.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "color": {
+          "description": "Cor do texto.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "borderColor": {
+          "description": "Cor da borda.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "borderRadius": {
+          "description": "Raio dos cantos.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "boxShadow": {
+          "description": "Sombra.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "opacity": {
+          "description": "Opacidade, de 0 a 1.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "fontFamily": {
+          "description": "Família tipográfica.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "fontSize": {
+          "description": "Tamanho do texto.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "fontWeight": {
+          "description": "Peso do texto.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "lineHeight": {
+          "description": "Altura da linha.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "letterSpacing": {
+          "description": "Espaçamento entre letras.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "gridColumn": {
+          "description": "Posição ou extensão do nó na grade do container pai, como span 2.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "aspectRatio": {
+          "description": "Proporção, como 16 / 9.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "padding": {
+          "description": "Espaço interno por lado.",
+          "$ref": "#/$defs/boxValue"
+        },
+        "margin": {
+          "description": "Espaço externo por lado.",
+          "$ref": "#/$defs/boxValue"
+        },
+        "borderWidth": {
+          "description": "Espessura da borda por lado.",
+          "$ref": "#/$defs/boxValue"
+        },
+        "borderStyle": {
+          "description": "Estilo da borda.",
+          "enum": [
+            "none",
+            "solid",
+            "dashed",
+            "dotted"
+          ]
+        },
+        "textAlign": {
+          "description": "Alinhamento do texto.",
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "justify"
+          ]
+        },
+        "textTransform": {
+          "description": "Caixa do texto.",
+          "enum": [
+            "none",
+            "uppercase",
+            "lowercase",
+            "capitalize"
+          ]
+        },
+        "alignSelf": {
+          "description": "Alinhamento do nó dentro do container pai.",
+          "enum": [
+            "auto",
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ]
+        },
+        "overflow": {
+          "description": "Tratamento do que passa da caixa.",
+          "enum": [
+            "visible",
+            "hidden",
+            "clip",
+            "auto"
+          ]
+        },
+        "zIndex": {
+          "description": "Ordem de empilhamento.",
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 100
+        },
+        "order": {
+          "description": "Ordem do nó dentro do container pai, por aparelho.",
+          "type": "integer",
+          "minimum": -20,
+          "maximum": 20
+        }
+      }
+    },
+    "responsiveStyle": {
+      "description": "Estilo livre do nó por aparelho (item 168). desktop é a base; tablet e mobile só guardam o que muda e viram media queries no build (item 181). hover vale para todos os aparelhos. O construtor avisa contraste e texto pequeno sem impedir (item 182).",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "desktop": {
+          "description": "Estilo base, no desktop.",
+          "$ref": "#/$defs/styleProps"
+        },
+        "tablet": {
+          "description": "Ajustes no tablet.",
+          "$ref": "#/$defs/styleProps"
+        },
+        "mobile": {
+          "description": "Ajustes no celular.",
+          "$ref": "#/$defs/styleProps"
+        },
+        "hover": {
+          "description": "Estilo com o ponteiro sobre o nó.",
+          "$ref": "#/$defs/styleProps"
+        }
+      }
+    },
+    "containerLayoutProps": {
+      "description": "Propriedades de layout de um container num aparelho.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "direction": {
+          "description": "Direção do flex. Só no container flex; row e column já fixam a direção.",
+          "enum": [
+            "row",
+            "row-reverse",
+            "column",
+            "column-reverse"
+          ]
+        },
+        "wrap": {
+          "description": "true quando os filhos quebram linha.",
+          "type": "boolean"
+        },
+        "gap": {
+          "description": "Espaço entre os filhos.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "columnGap": {
+          "description": "Espaço entre colunas.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "rowGap": {
+          "description": "Espaço entre linhas.",
+          "$ref": "#/$defs/styleValue"
+        },
+        "justify": {
+          "description": "Distribuição dos filhos no eixo principal.",
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "between",
+            "around",
+            "evenly"
+          ]
+        },
+        "align": {
+          "description": "Alinhamento dos filhos no eixo cruzado.",
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch",
+            "baseline"
+          ]
+        },
+        "columns": {
+          "description": "Número de colunas da grade. Só no container grid.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "rows": {
+          "description": "Número de linhas da grade. Só no container grid.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "autoFlow": {
+          "description": "Preenchimento automático da grade. Só no container grid.",
+          "enum": [
+            "row",
+            "column",
+            "dense"
+          ]
+        }
+      }
+    },
+    "noGridProps": {
+      "description": "Recusa colunas, linhas e preenchimento de grade fora do container grid.",
+      "type": "object",
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "columns": true
+            },
+            "required": [
+              "columns"
+            ]
+          },
+          {
+            "properties": {
+              "rows": true
+            },
+            "required": [
+              "rows"
+            ]
+          },
+          {
+            "properties": {
+              "autoFlow": true
+            },
+            "required": [
+              "autoFlow"
+            ]
+          }
+        ]
+      }
+    },
+    "noDirectionProps": {
+      "description": "Recusa direction nos containers row e column, que já fixam a direção.",
+      "type": "object",
+      "not": {
+        "properties": {
+          "direction": true
+        },
+        "required": [
+          "direction"
+        ]
+      }
+    },
+    "containerLayout": {
+      "description": "Layout do container: tipo (row, column, flex ou grid), largura do conteúdo, tag HTML e propriedades por aparelho.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "desktop"
+      ],
+      "properties": {
+        "kind": {
+          "description": "row (flex em linha), column (flex em coluna), flex (direção livre) ou grid (grade com colunas).",
+          "enum": [
+            "row",
+            "column",
+            "flex",
+            "grid"
+          ]
+        },
+        "contentWidth": {
+          "description": "boxed limita o conteúdo à largura do tema; full ocupa a largura toda.",
+          "enum": [
+            "boxed",
+            "full"
+          ]
+        },
+        "htmlTag": {
+          "description": "Tag HTML do container, para a semântica da página.",
+          "enum": [
+            "div",
+            "section",
+            "header",
+            "footer",
+            "aside",
+            "nav",
+            "article",
+            "main"
+          ]
+        },
+        "desktop": {
+          "description": "Layout base, no desktop.",
+          "$ref": "#/$defs/containerLayoutProps"
+        },
+        "tablet": {
+          "description": "Ajustes no tablet.",
+          "$ref": "#/$defs/containerLayoutProps"
+        },
+        "mobile": {
+          "description": "Ajustes no celular.",
+          "$ref": "#/$defs/containerLayoutProps"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "grid"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": true,
+          "else": {
+            "properties": {
+              "desktop": {
+                "$ref": "#/$defs/noGridProps"
+              },
+              "tablet": {
+                "$ref": "#/$defs/noGridProps"
+              },
+              "mobile": {
+                "$ref": "#/$defs/noGridProps"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "row",
+                  "column"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "desktop": {
+                "$ref": "#/$defs/noDirectionProps"
+              },
+              "tablet": {
+                "$ref": "#/$defs/noDirectionProps"
+              },
+              "mobile": {
+                "$ref": "#/$defs/noDirectionProps"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sectionType": {
+      "description": "Tipo semântico opcional do container (item 184), como hero, pricing, faq, testimonials ou cta, ou tipo próprio do site. Liga a página às expectedSections da PAGESPEC e é lido pelo SEO.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "container": {
+      "description": "Caixa de layout aninhável (item 184): linha, coluna, flex ou grade, com filhos.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeType",
+        "id",
+        "layout",
+        "children"
+      ],
+      "properties": {
+        "nodeType": {
+          "description": "Fixa o nó como container.",
+          "const": "container"
+        },
+        "id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "name": {
+          "description": "Nome do nó no navegador em árvore do construtor. Não aparece na página e não é texto de conteúdo.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "htmlId": {
+          "$ref": "#/$defs/htmlId"
+        },
+        "hiddenOn": {
+          "$ref": "#/$defs/hiddenOn"
+        },
+        "style": {
+          "$ref": "#/$defs/responsiveStyle"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "sectionType": {
+          "$ref": "#/$defs/sectionType"
+        },
+        "layout": {
+          "$ref": "#/$defs/containerLayout"
+        },
+        "children": {
+          "description": "Filhos do container em ordem: containers, widgets e instâncias de template.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        }
+      }
+    },
+    "widget": {
+      "description": "Elemento arrastável ligado a um componente pelo registro (itens 169 e 184). Props como valores e texto por ligação. Os widgets loop, form e video levam o seu bloco próprio, obrigatório neles e proibido nos demais.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeType",
+        "id",
+        "widget"
+      ],
+      "properties": {
+        "nodeType": {
+          "description": "Fixa o nó como widget.",
+          "const": "widget"
+        },
+        "id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "name": {
+          "description": "Nome do nó no navegador em árvore do construtor. Não aparece na página e não é texto de conteúdo.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "htmlId": {
+          "$ref": "#/$defs/htmlId"
+        },
+        "hiddenOn": {
+          "$ref": "#/$defs/hiddenOn"
+        },
+        "style": {
+          "$ref": "#/$defs/responsiveStyle"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "widget": {
+          "$ref": "#/$defs/widgetRef"
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "bindings": {
+          "$ref": "#/$defs/bindings"
+        },
+        "loop": {
+          "$ref": "#/$defs/loop"
+        },
+        "form": {
+          "$ref": "#/$defs/form"
+        },
+        "video": {
+          "$ref": "#/$defs/video"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "widget": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "loop"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            },
+            "required": [
+              "widget"
+            ]
+          },
+          "then": {
+            "properties": {
+              "loop": true
+            },
+            "required": [
+              "loop"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "loop": true
+              },
+              "required": [
+                "loop"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "widget": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "form"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            },
+            "required": [
+              "widget"
+            ]
+          },
+          "then": {
+            "properties": {
+              "form": true
+            },
+            "required": [
+              "form"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "form": true
+              },
+              "required": [
+                "form"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "widget": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "video"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            },
+            "required": [
+              "widget"
+            ]
+          },
+          "then": {
+            "properties": {
+              "video": true
+            },
+            "required": [
+              "video"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "video": true
+              },
+              "required": [
+                "video"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "templateInstance": {
+      "description": "Instância de um template global por referência (item 196): a página guarda só o id, sem copiar a árvore. Desligar o vínculo troca este nó por uma cópia local em containers e widgets.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeType",
+        "id",
+        "template"
+      ],
+      "properties": {
+        "nodeType": {
+          "description": "Fixa o nó como instância de template.",
+          "const": "template"
+        },
+        "id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "name": {
+          "description": "Nome do nó no navegador em árvore do construtor. Não aparece na página e não é texto de conteúdo.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "htmlId": {
+          "$ref": "#/$defs/htmlId"
+        },
+        "hiddenOn": {
+          "$ref": "#/$defs/hiddenOn"
+        },
+        "template": {
+          "$ref": "#/$defs/templateRef"
+        },
+        "contentBase": {
+          "description": "Prefixo no conteúdo da rota onde as ligações content do template se resolvem, quando o template lê texto da página e não da biblioteca compartilhada.",
+          "$ref": "#/$defs/dataPath"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "node": {
+      "description": "Nó da árvore: container, widget ou instância de template.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/container"
+        },
+        {
+          "$ref": "#/$defs/widget"
+        },
+        {
+          "$ref": "#/$defs/templateInstance"
+        }
+      ]
+    },
+    "rootNode": {
+      "description": "Nó do primeiro nível da árvore: container ou instância de template.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/container"
+        },
+        {
+          "$ref": "#/$defs/templateInstance"
+        }
+      ]
+    },
+    "loopFilter": {
+      "description": "Condição de filtro sobre um campo dos itens da coleção.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "operator"
+      ],
+      "properties": {
+        "field": {
+          "description": "Campo do item, como data.tags ou data.status.",
+          "$ref": "#/$defs/dataPath"
+        },
+        "operator": {
+          "description": "Operador: eq, ne, in, nin, gt, gte, lt, lte, contains ou exists.",
+          "enum": [
+            "eq",
+            "ne",
+            "in",
+            "nin",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "contains",
+            "exists"
+          ]
+        },
+        "value": {
+          "description": "Valor comparado. Lista nos operadores in e nin; ausente em exists.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/filterScalar"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/filterScalar"
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operator": {
+                "const": "exists"
+              }
+            },
+            "required": [
+              "operator"
+            ]
+          },
+          "then": {
+            "not": {
+              "properties": {
+                "value": true
+              },
+              "required": [
+                "value"
+              ]
+            }
+          },
+          "else": {
+            "properties": {
+              "value": true
+            },
+            "required": [
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    "filterScalar": {
+      "description": "Valor simples de filtro: texto, número ou booleano.",
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 200
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "loopSource": {
+      "description": "Consulta resolvida no build (item 193): coleção, filtro, ordem, quantidade e paginação.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "collection"
+      ],
+      "properties": {
+        "collection": {
+          "description": "Nome da Content Collection consultada, como blog ou depoimentos.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "filter": {
+          "description": "Condições combinadas por E.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/loopFilter"
+          }
+        },
+        "sort": {
+          "description": "Ordenação em ordem de prioridade.",
+          "type": "array",
+          "items": {
+            "description": "Uma chave de ordenação.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "direction"
+            ],
+            "properties": {
+              "field": {
+                "description": "Campo ordenado, como data.pubDate.",
+                "$ref": "#/$defs/dataPath"
+              },
+              "direction": {
+                "description": "asc (crescente) ou desc (decrescente).",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              }
+            }
+          }
+        },
+        "limit": {
+          "description": "Quantidade máxima de itens.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "description": "Itens pulados no início.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "excludeCurrent": {
+          "description": "true para tirar a entrada atual do resultado, como nos relacionados de um modelo de coleção.",
+          "type": "boolean"
+        },
+        "relatedBy": {
+          "description": "Campo usado para relacionar com a entrada atual num modelo de coleção, como data.tags.",
+          "$ref": "#/$defs/dataPath"
+        },
+        "pagination": {
+          "description": "Paginação estática gerada no build.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pageSize"
+          ],
+          "properties": {
+            "pageSize": {
+              "description": "Itens por página.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        }
+      }
+    },
+    "loopCard": {
+      "description": "Template de cartão repetido para cada item: um template salvo, por id, ou um container desenhado no próprio construtor. As props do cartão usam ligações item.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "template"
+          ],
+          "properties": {
+            "template": {
+              "description": "Template de cartão salvo.",
+              "$ref": "#/$defs/templateRef"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root"
+          ],
+          "properties": {
+            "root": {
+              "description": "Container do cartão desenhado no construtor.",
+              "$ref": "#/$defs/container"
+            }
+          }
+        }
+      ]
+    },
+    "loop": {
+      "description": "Bloco do widget loop (item 193): fonte e template de cartão, obrigatórios.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "card"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/loopSource"
+        },
+        "card": {
+          "$ref": "#/$defs/loopCard"
+        },
+        "empty": {
+          "description": "Texto mostrado quando a consulta não traz itens, ligado ao conteúdo.",
+          "$ref": "#/$defs/binding"
+        }
+      }
+    },
+    "formField": {
+      "description": "Campo do formulário. Rótulo, ajuda, placeholder e opções vêm do conteúdo por ligação.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "required"
+      ],
+      "properties": {
+        "name": {
+          "description": "Nome do campo no envio, como name, email ou phone.",
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "description": "Tipo do campo: text, email, tel (com máscara), textarea, select, radio, checkbox, date, consent (consentimento LGPD) ou hidden.",
+          "enum": [
+            "text",
+            "email",
+            "tel",
+            "textarea",
+            "select",
+            "radio",
+            "checkbox",
+            "date",
+            "consent",
+            "hidden"
+          ]
+        },
+        "label": {
+          "description": "Rótulo do campo, ligado ao conteúdo.",
+          "$ref": "#/$defs/binding"
+        },
+        "placeholder": {
+          "description": "Texto de exemplo dentro do campo, ligado ao conteúdo.",
+          "$ref": "#/$defs/binding"
+        },
+        "help": {
+          "description": "Texto de ajuda abaixo do campo, ligado ao conteúdo.",
+          "$ref": "#/$defs/binding"
+        },
+        "options": {
+          "description": "Lista de opções ({ value, label }) de select e radio, ligada ao conteúdo.",
+          "$ref": "#/$defs/binding"
+        },
+        "value": {
+          "description": "Valor fixo de um campo hidden, como a origem do formulário.",
+          "$ref": "#/$defs/propScalar"
+        },
+        "required": {
+          "description": "true quando o campo é obrigatório.",
+          "type": "boolean"
+        },
+        "validation": {
+          "description": "Validação do campo no navegador e no envio.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "minLength": {
+              "description": "Tamanho mínimo.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxLength": {
+              "description": "Tamanho máximo.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "pattern": {
+              "description": "Expressão regular que o valor precisa atender.",
+              "type": "string",
+              "minLength": 1
+            },
+            "mask": {
+              "description": "Máscara de digitação do telefone, como (99) 99999-9999.",
+              "type": "string",
+              "pattern": "^[9a*() +.-]+$"
+            },
+            "message": {
+              "description": "Mensagem de erro do campo, ligada ao conteúdo.",
+              "$ref": "#/$defs/binding"
+            }
+          }
+        },
+        "showIf": {
+          "description": "Condição para mostrar o campo: outro campo com um valor.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "equals"
+          ],
+          "properties": {
+            "field": {
+              "description": "Nome do campo observado.",
+              "$ref": "#/$defs/identifier"
+            },
+            "equals": {
+              "description": "Valor (ou lista de valores) que mostra o campo.",
+              "$ref": "#/$defs/propValue"
+            }
+          }
+        },
+        "step": {
+          "description": "Id da etapa em que o campo aparece, quando o formulário tem etapas.",
+          "$ref": "#/$defs/identifier"
+        },
+        "width": {
+          "description": "Largura do campo na linha: full ou half.",
+          "enum": [
+            "full",
+            "half"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "select",
+                  "radio"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "options": true
+            },
+            "required": [
+              "options"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "options": true
+              },
+              "required": [
+                "options"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "hidden"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": true
+            },
+            "required": [
+              "value"
+            ],
+            "not": {
+              "properties": {
+                "label": true
+              },
+              "required": [
+                "label"
+              ]
+            }
+          },
+          "else": {
+            "properties": {
+              "label": true
+            },
+            "required": [
+              "label"
+            ],
+            "not": {
+              "properties": {
+                "value": true
+              },
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "consent"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "form": {
+      "description": "Bloco do widget form (item 194): campos, etapas, mensagens, proteção contra spam e a referência à ação de conversão da spec. O destino do envio fica na spec (itens 50 e 120).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conversion",
+        "fields",
+        "submitLabel",
+        "messages",
+        "spam"
+      ],
+      "properties": {
+        "conversion": {
+          "description": "Referência à ação de conversão declarada na spec. O evento é criado sozinho (item 51).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "eventName"
+          ],
+          "properties": {
+            "eventName": {
+              "$ref": "#/$defs/eventName"
+            }
+          }
+        },
+        "fields": {
+          "description": "Campos em ordem de exibição.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/formField"
+          }
+        },
+        "steps": {
+          "description": "Etapas do formulário, quando há mais de uma.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "description": "Uma etapa.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id da etapa, citado em field.step.",
+                "$ref": "#/$defs/identifier"
+              },
+              "title": {
+                "description": "Título da etapa, ligado ao conteúdo.",
+                "$ref": "#/$defs/binding"
+              }
+            }
+          }
+        },
+        "submitLabel": {
+          "description": "Texto do botão de envio, ligado ao conteúdo.",
+          "$ref": "#/$defs/binding"
+        },
+        "messages": {
+          "description": "Mensagens depois do envio, ligadas ao conteúdo.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "success",
+            "error"
+          ],
+          "properties": {
+            "success": {
+              "description": "Mensagem de envio confirmado.",
+              "$ref": "#/$defs/binding"
+            },
+            "error": {
+              "description": "Mensagem de falha no envio.",
+              "$ref": "#/$defs/binding"
+            }
+          }
+        },
+        "spam": {
+          "description": "Proteção contra spam: Cloudflare Turnstile e campo isca.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "turnstile",
+            "honeypot"
+          ],
+          "properties": {
+            "turnstile": {
+              "description": "Cloudflare Turnstile, com as chaves por referência ao segredo.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "siteKeyRef",
+                "secretKeyRef"
+              ],
+              "properties": {
+                "siteKeyRef": {
+                  "description": "Nome do segredo com a chave do site.",
+                  "$ref": "#/$defs/secretRef"
+                },
+                "secretKeyRef": {
+                  "description": "Nome do segredo com a chave secreta.",
+                  "$ref": "#/$defs/secretRef"
+                },
+                "appearance": {
+                  "description": "Aparência do widget: managed, non-interactive ou invisible.",
+                  "enum": [
+                    "managed",
+                    "non-interactive",
+                    "invisible"
+                  ]
+                }
+              }
+            },
+            "honeypot": {
+              "description": "Campo isca escondido; envio com ele preenchido é descartado.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fieldName"
+              ],
+              "properties": {
+                "fieldName": {
+                  "description": "Nome do campo isca.",
+                  "$ref": "#/$defs/identifier"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "video": {
+      "description": "Bloco do widget video (item 199): só incorporação do YouTube ou do Vimeo, com capa leve que carrega o player no clique e dados estruturados de vídeo. Sem arquivo próprio na 1.0.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "description": "Provedor da incorporação: youtube ou vimeo.",
+          "enum": [
+            "youtube",
+            "vimeo"
+          ]
+        },
+        "videoId": {
+          "description": "Id do vídeo no provedor, como dQw4w9WgXcQ.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{4,32}$"
+        },
+        "videoFrom": {
+          "description": "Ligação ao campo com o id ou o endereço do vídeo, como data.youtube_url num modelo de coleção.",
+          "$ref": "#/$defs/binding"
+        },
+        "startSeconds": {
+          "description": "Segundo em que o vídeo começa.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "structuredData": {
+          "description": "true para gravar o VideoObject no JSON-LD da página.",
+          "type": "boolean"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "videoId": true
+          },
+          "required": [
+            "videoId"
+          ]
+        },
+        {
+          "properties": {
+            "videoFrom": true
+          },
+          "required": [
+            "videoFrom"
+          ]
+        }
+      ]
+    },
+    "easing": {
+      "description": "Curva do movimento: nome padrão ou cubic-bezier.",
+      "anyOf": [
+        {
+          "enum": [
+            "linear",
+            "ease",
+            "ease-in",
+            "ease-out",
+            "ease-in-out"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^cubic-bezier\\(\\s*-?[0-9.]+\\s*,\\s*-?[0-9.]+\\s*,\\s*-?[0-9.]+\\s*,\\s*-?[0-9.]+\\s*\\)$"
+        }
+      ]
+    },
+    "motionEntrance": {
+      "description": "Entrada ao rolar até o nó.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "description": "Id de um preset de movimento da casa ou do tema.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "effect": {
+          "description": "Efeito com valores próprios: fade, fade-up, fade-down, fade-left, fade-right, zoom-in, zoom-out, reveal.",
+          "enum": [
+            "fade",
+            "fade-up",
+            "fade-down",
+            "fade-left",
+            "fade-right",
+            "zoom-in",
+            "zoom-out",
+            "reveal"
+          ]
+        },
+        "durationMs": {
+          "description": "Duração em milissegundos; num loop, a duração de um ciclo.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120000
+        },
+        "delayMs": {
+          "description": "Atraso em milissegundos.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "easing": {
+          "$ref": "#/$defs/easing"
+        },
+        "staggerMs": {
+          "description": "Intervalo entre os filhos de um container, em milissegundos, para entrada escalonada.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "preset": true
+          },
+          "required": [
+            "preset"
+          ]
+        },
+        {
+          "properties": {
+            "effect": true
+          },
+          "required": [
+            "effect"
+          ]
+        }
+      ]
+    },
+    "motionHover": {
+      "description": "Movimento com o ponteiro sobre o nó.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "description": "Id de um preset de movimento da casa ou do tema.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "effect": {
+          "description": "Efeito com valores próprios: lift, grow, shrink, glow, tilt.",
+          "enum": [
+            "lift",
+            "grow",
+            "shrink",
+            "glow",
+            "tilt"
+          ]
+        },
+        "durationMs": {
+          "description": "Duração em milissegundos; num loop, a duração de um ciclo.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120000
+        },
+        "delayMs": {
+          "description": "Atraso em milissegundos.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "easing": {
+          "$ref": "#/$defs/easing"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "preset": true
+          },
+          "required": [
+            "preset"
+          ]
+        },
+        {
+          "properties": {
+            "effect": true
+          },
+          "required": [
+            "effect"
+          ]
+        }
+      ]
+    },
+    "motionScroll": {
+      "description": "Efeito ligado à rolagem.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "description": "Id de um preset de movimento da casa ou do tema.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "effect": {
+          "description": "Efeito com valores próprios: parallax, sticky, fade-on-scroll, scale-on-scroll.",
+          "enum": [
+            "parallax",
+            "sticky",
+            "fade-on-scroll",
+            "scale-on-scroll"
+          ]
+        },
+        "durationMs": {
+          "description": "Duração em milissegundos; num loop, a duração de um ciclo.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120000
+        },
+        "delayMs": {
+          "description": "Atraso em milissegundos.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "easing": {
+          "$ref": "#/$defs/easing"
+        },
+        "speed": {
+          "description": "Velocidade do parallax, de -1 a 1.",
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "offset": {
+          "description": "Distância do topo no efeito sticky.",
+          "$ref": "#/$defs/styleValue"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "preset": true
+          },
+          "required": [
+            "preset"
+          ]
+        },
+        {
+          "properties": {
+            "effect": true
+          },
+          "required": [
+            "effect"
+          ]
+        }
+      ]
+    },
+    "motionLoop": {
+      "description": "Movimento contínuo, como faixas e letreiros. Todo loop tem controle de pausa.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "description": "Id de um preset de movimento da casa ou do tema.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "effect": {
+          "description": "Efeito com valores próprios: marquee, pulse, float, spin.",
+          "enum": [
+            "marquee",
+            "pulse",
+            "float",
+            "spin"
+          ]
+        },
+        "durationMs": {
+          "description": "Duração em milissegundos; num loop, a duração de um ciclo.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120000
+        },
+        "delayMs": {
+          "description": "Atraso em milissegundos.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "easing": {
+          "$ref": "#/$defs/easing"
+        },
+        "direction": {
+          "description": "Direção do loop.",
+          "enum": [
+            "left",
+            "right",
+            "up",
+            "down"
+          ]
+        },
+        "pauseOnHover": {
+          "description": "true para pausar com o ponteiro sobre o nó.",
+          "type": "boolean"
+        },
+        "pauseControl": {
+          "description": "Botão de pausa acessível, sempre presente nos loops.",
+          "const": true
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "preset": true
+          },
+          "required": [
+            "preset"
+          ]
+        },
+        {
+          "properties": {
+            "effect": true
+          },
+          "required": [
+            "effect"
+          ]
+        }
+      ],
+      "required": [
+        "pauseControl"
+      ]
+    },
+    "motionCounter": {
+      "description": "Contador numérico que anima até o valor do conteúdo.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "description": "Id de um preset de movimento da casa ou do tema.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "effect": {
+          "description": "Efeito com valores próprios: count-up.",
+          "enum": [
+            "count-up"
+          ]
+        },
+        "durationMs": {
+          "description": "Duração em milissegundos; num loop, a duração de um ciclo.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120000
+        },
+        "delayMs": {
+          "description": "Atraso em milissegundos.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "easing": {
+          "$ref": "#/$defs/easing"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "preset": true
+          },
+          "required": [
+            "preset"
+          ]
+        },
+        {
+          "properties": {
+            "effect": true
+          },
+          "required": [
+            "effect"
+          ]
+        }
+      ]
+    },
+    "motion": {
+      "description": "Aba Movimento do nó (item 195): entrada, hover, rolagem, loop e contador, cada um por preset ou valores, e a versão para prefers-reduced-motion, obrigatória. A saída é CSS e um script pequeno compartilhado.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reducedMotion"
+      ],
+      "properties": {
+        "entrance": {
+          "$ref": "#/$defs/motionEntrance"
+        },
+        "hover": {
+          "$ref": "#/$defs/motionHover"
+        },
+        "scroll": {
+          "$ref": "#/$defs/motionScroll"
+        },
+        "loop": {
+          "$ref": "#/$defs/motionLoop"
+        },
+        "counter": {
+          "$ref": "#/$defs/motionCounter"
+        },
+        "reducedMotion": {
+          "description": "Versão com prefers-reduced-motion: static (parada, conteúdo visível) ou reduced (só transições curtas de opacidade). Loops param nos dois.",
+          "enum": [
+            "static",
+            "reduced"
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "entrance": true
+          },
+          "required": [
+            "entrance"
+          ]
+        },
+        {
+          "properties": {
+            "hover": true
+          },
+          "required": [
+            "hover"
+          ]
+        },
+        {
+          "properties": {
+            "scroll": true
+          },
+          "required": [
+            "scroll"
+          ]
+        },
+        {
+          "properties": {
+            "loop": true
+          },
+          "required": [
+            "loop"
+          ]
+        },
+        {
+          "properties": {
+            "counter": true
+          },
+          "required": [
+            "counter"
+          ]
+        }
+      ]
+    }
+  }
+}

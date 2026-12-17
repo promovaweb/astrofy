@@ -1,0 +1,289 @@
+{
+  "title": "Aprenda Vibe Coding e IA em Encontros ao Vivo - Promovaweb",
+  "description": "Aprenda vendo sistemas reais serem construídos ao vivo, pergunte na hora e estude na base de aulas gravadas. Conheça os planos IA Makers e Founders.",
+  "hero": {
+    "title": "Aprenda vendo ser feito **ao vivo**",
+    "text": "Você acompanha a construção de sistemas reais, pergunta na hora e sai do encontro com a dúvida resolvida.",
+    "primaryButton": {
+      "label": "Ver os planos",
+      "href": "#pricing"
+    },
+    "secondaryButton": {
+      "label": "Entrar no Discord",
+      "href": "https://go.promovaweb.com/discord"
+    },
+    "note": "Os planos IA Makers e Founders dão acesso aos encontros.",
+    "board": {
+      "lead": "Por onde começar:",
+      "entries": [
+        {
+          "title": "Plano IA Makers",
+          "text": "Co-work ao vivo e aulas gravadas.",
+          "href": "/planos/ia-makers/"
+        },
+        {
+          "title": "Plano Founders",
+          "text": "Um encontro por dia útil, durante os 12 meses.",
+          "href": "/planos/founders/"
+        },
+        {
+          "title": "Projetos da Promovaweb",
+          "text": "Ferramentas feitas pela Promovaweb para o seu projeto.",
+          "href": "#ferramentas"
+        },
+        {
+          "title": "Blog",
+          "text": "Artigos sobre automação, IA e infraestrutura.",
+          "href": "/blog/"
+        },
+        {
+          "title": "Eventos ao vivo",
+          "text": "Gratuitos e abertos, no calendário do Luma.",
+          "href": "https://luma.com/promovaweb"
+        }
+      ]
+    }
+  },
+  "plans": {
+    "title": "Dois planos para aprender **ao vivo**",
+    "text": "Nos dois você tem encontro ao vivo, vê o trabalho acontecer e pergunta o que quiser. Escolha pelo que quer fazer agora.",
+    "compare": {
+      "label": "Comparar os planos",
+      "href": "/planos/"
+    },
+    "offers": [
+      {
+        "audience": "Para quem quer criar",
+        "promise": "Saia do tutorial e crie o seu SaaS, sistema ou agente de IA, vendo cada etapa ser feita ao vivo.",
+        "gains": [
+          {
+            "title": "Pergunte e saia com a resposta",
+            "text": "Travou num erro? Compartilhe a tela e resolva na hora, com o mentor e a turma."
+          },
+          {
+            "title": "Seu projeto revisado",
+            "text": "No Hotseat você apresenta o que construiu e recebe a revisão técnica."
+          }
+        ],
+        "payment": "Pagamento anual, em até 12x no cartão.",
+        "action": "Assinar o IA Makers"
+      },
+      {
+        "audience": "Para quem quer fazer o negócio avançar",
+        "promise": "Faça o seu projeto de tecnologia avançar, com um encontro ao vivo em todo dia útil.",
+        "gains": [
+          {
+            "title": "Encontro ao vivo todo dia útil",
+            "text": "Durante os 12 meses do plano, a mentoria trabalha o seu projeto real."
+          },
+          {
+            "title": "Continue acompanhado",
+            "text": "As etapas 1, 2 e 3 organizam o trabalho, e o encontro diário segue até o fim do plano."
+          }
+        ],
+        "payment": "R$ 2.190, em até 10x de R$ 219 sem juros no cartão.",
+        "action": "Falar com o Luiz"
+      }
+    ],
+    "more": "Procura só automação e atendimento? [Compare os três planos](/planos/), com o Plano Martech."
+  },
+  "areas": {
+    "label": "Outras áreas do site",
+    "items": [
+      {
+        "name": "Ferramentas",
+        "href": "/ferramentas/",
+        "icon": "squares-plus"
+      },
+      {
+        "name": "Documentação",
+        "href": "/docs/",
+        "icon": "book"
+      },
+      {
+        "name": "Skills",
+        "href": "/skills/",
+        "icon": "sparkles"
+      },
+      {
+        "name": "Changelog",
+        "href": "/changelog/",
+        "icon": "clock"
+      },
+      {
+        "name": "Vulnerabilidades",
+        "href": "/vulnerabilidades/",
+        "icon": "shield-check"
+      },
+      {
+        "name": "Comunidade",
+        "href": "/comunidade/",
+        "icon": "user-group"
+      }
+    ]
+  },
+  "live": {
+    "title": "Aprenda assistindo **na prática**",
+    "text": "Você vê cada passo da construção, pergunta na hora e revê depois na base de aulas gravadas.",
+    "action": {
+      "label": "Ver os planos",
+      "href": "#pricing"
+    },
+    "items": [
+      {
+        "title": "Você entende o porquê de cada escolha",
+        "text": "Em vez de receber o código pronto, você acompanha a especificação, o código, o erro e a correção. A sua pergunta é respondida na hora."
+      },
+      {
+        "title": "Estude no seu ritmo",
+        "text": "Uma base grande de aulas gravadas de automação, DevOps, Vibe Coding e negócios, para você consultar quando o projeto pedir."
+      },
+      {
+        "title": "Acompanhe os cursos novos",
+        "text": "A Formação Vibe Coding e o curso de Astro são gravados ao vivo. Você aprende junto e pergunta antes de a aula entrar na base."
+      }
+    ]
+  },
+  "community": {
+    "title": "Sua dúvida não espera **o próximo encontro**",
+    "text": "No Discord você mostra o erro, recebe ajuda de quem já passou por ele e acompanha os avisos das aulas.",
+    "primary": {
+      "label": "Entrar no Discord",
+      "href": "https://go.promovaweb.com/discord"
+    },
+    "secondary": {
+      "label": "Conhecer a comunidade",
+      "href": "/comunidade/"
+    },
+    "capture": {
+      "src": "/discord/discord.png",
+      "alt": "Canal de bate-papo do IA Makers no Discord da Promovaweb, com perguntas sobre Docker, Redis e Mautic respondidas por membros",
+      "width": 3678,
+      "height": 2088
+    },
+    "facts": [
+      {
+        "title": "Mais de 2.000 membros",
+        "text": "Gente que já montou o que você está montando, para trocar erro e solução."
+      },
+      {
+        "title": "Área pública aberta",
+        "text": "O convite já libera os comunicados e a conversa com a comunidade."
+      },
+      {
+        "title": "Canais do seu plano",
+        "text": "IA Makers e Founders têm espaços próprios, liberados conforme o acesso."
+      }
+    ],
+    "marquee": {
+      "label": "Canais do Discord da Promovaweb",
+      "items": [
+        {
+          "name": "# mostre-seu-projeto",
+          "use": "Coworking"
+        },
+        {
+          "name": "# coworking-vip",
+          "use": "Coworking"
+        },
+        {
+          "name": "# bate-papo-ia-makers",
+          "use": "IA Makers"
+        },
+        {
+          "name": "# ia-agentes",
+          "use": "IA Makers"
+        },
+        {
+          "name": "# dev-vibecoding",
+          "use": "IA Makers"
+        },
+        {
+          "name": "# bate-papo-martech",
+          "use": "Martech"
+        },
+        {
+          "name": "# n8n-automacao",
+          "use": "Martech"
+        },
+        {
+          "name": "# api-whatsapp",
+          "use": "Martech"
+        },
+        {
+          "name": "# infra-devops",
+          "use": "Martech"
+        },
+        {
+          "name": "# marketing-digital",
+          "use": "Martech"
+        },
+        {
+          "name": "# forum",
+          "use": "Founders"
+        },
+        {
+          "name": "# trabalhe-junto",
+          "use": "Founders"
+        }
+      ]
+    }
+  },
+  "tools": {
+    "title": "Ferramentas prontas **para o seu projeto**",
+    "text": "Você prepara a máquina, especifica, organiza as tarefas e publica com ferramentas feitas pela Promovaweb.",
+    "action": {
+      "label": "Ver a stack completa",
+      "href": "/ferramentas/"
+    }
+  },
+  "mentor": {
+    "title": "Você aprende com quem **constrói todo dia**",
+    "text": "Nos encontros, Luiz Eduardo abre os sistemas que ele mesmo desenvolve e opera. Você vê o trabalho como ele é feito, com os erros e as correções.",
+    "photo": {
+      "src": "/luizeof2.jpg",
+      "alt": "Luiz Eduardo, fundador e mentor da Promovaweb",
+      "width": 1760,
+      "height": 1765
+    },
+    "facts": [
+      "Mais de 20 anos programando",
+      "Embaixador do n8n no Brasil",
+      "Membro do Product Team do Mautic"
+    ],
+    "action": {
+      "label": "Conhecer a trajetória",
+      "href": "/luizeof"
+    }
+  },
+  "testimonials": {
+    "title": "O que mudou para **quem entrou**",
+    "text": "Relatos de alunos sobre o que passaram a fazer depois dos planos."
+  },
+  "articles": {
+    "title": "Artigos recentes",
+    "text": "O que saiu no blog sobre automação, IA e infraestrutura.",
+    "empty": "Nenhum artigo publicado ainda."
+  },
+  "events": {
+    "title": "Eventos ao vivo",
+    "text": "Gratuitos e abertos, no calendário do Luma.",
+    "href": "https://luma.com/promovaweb"
+  },
+  "faq": {
+    "title": "Dúvidas **frequentes**",
+    "text": "Formato, agenda, suporte e acesso, respondidos antes de você escolher o plano."
+  },
+  "close": {
+    "title": "Seu próximo encontro é ao vivo",
+    "text": "Escolha o plano, veja como se faz e leve a sua pergunta. Para comparar com o Plano Martech, veja os três lado a lado.",
+    "primary": {
+      "label": "Ver os planos",
+      "href": "#pricing"
+    },
+    "secondary": {
+      "label": "Comparar os planos",
+      "href": "/planos/"
+    }
+  }
+}

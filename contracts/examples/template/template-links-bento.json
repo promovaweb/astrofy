@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "template-links-bento",
+  "name": "Bento de canais da comunidade",
+  "description": "Bloco global com atalhos para Discord, YouTube e planos da Promovaweb.",
+  "category": "cta",
+  "origin": {
+    "source": "site"
+  },
+  "kind": "block",
+  "global": true,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "links-bento-raiz",
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-6"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "links-bento-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 2
+          },
+          "bindings": {
+            "text": {
+              "source": "shared",
+              "ref": "links-comunidade",
+              "path": "title"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "links-bento-itens",
+          "widget": {
+            "id": "icon-link-list",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "label": {
+              "source": "shared",
+              "ref": "links-comunidade",
+              "path": "label"
+            },
+            "items": {
+              "source": "shared",
+              "ref": "links-comunidade",
+              "path": "items"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/components/blocks/links/LinksBento.astro`."
+}

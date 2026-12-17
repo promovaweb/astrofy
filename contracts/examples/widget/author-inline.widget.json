@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "author-inline",
+  "name": "Autoria em linha",
+  "description": "Linha compacta de autoria no topo do artigo baseada em AuthorWidget.astro.",
+  "icon": "user",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/blog/AuthorWidget.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "author": {
+        "type": "object",
+        "label": "Autor",
+        "required": true
+      },
+      "linksLabel": {
+        "type": "short-text",
+        "label": "Rótulo dos links",
+        "required": false
+      }
+    },
+    "style": {
+      "showLinks": {
+        "type": "boolean",
+        "label": "Mostrar links sociais",
+        "required": false,
+        "default": true
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "autoria-topo",
+      "name": "Autoria no topo do post",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "showLinks": true
+      },
+      "content": {
+        "author": {
+          "name": "Luiz Eduardo"
+        },
+        "linksLabel": "Perfis do autor"
+      }
+    }
+  ]
+}

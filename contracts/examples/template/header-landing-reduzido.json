@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "header-landing-reduzido",
+  "name": "Cabeçalho reduzido das landings",
+  "description": "Cabeçalho focado para campanhas e webinars, sem menu completo para manter a atenção na conversão.",
+  "category": "header",
+  "origin": {
+    "source": "site"
+  },
+  "thumbnail": {
+    "path": "src/content/templates/thumbs/header-landing-reduzido.png",
+    "alt": "Cabeçalho limpo com apenas o logo da marca e um botão de ação"
+  },
+  "kind": "header",
+  "global": true,
+  "displayConditions": {
+    "priority": 20,
+    "include": [
+      {
+        "type": "landings"
+      }
+    ]
+  },
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "header-landing-bar",
+      "name": "Barra reduzida de landing",
+      "layout": {
+        "kind": "row",
+        "contentWidth": "boxed",
+        "htmlTag": "header",
+        "desktop": {
+          "justify": "between",
+          "align": "center",
+          "gap": {
+            "token": "--spacing-4"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-4"
+            },
+            "bottom": {
+              "token": "--spacing-4"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "landing-logo",
+          "widget": {
+            "id": "site-logo",
+            "version": "1.0.0"
+          },
+          "props": {
+            "variant": "compact"
+          },
+          "bindings": {
+            "href": {
+              "source": "shared",
+              "ref": "navegacao-principal",
+              "path": "logo.href"
+            },
+            "label": {
+              "source": "shared",
+              "ref": "navegacao-principal",
+              "path": "logo.label"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "landing-cta",
+          "widget": {
+            "id": "button",
+            "version": "1.0.0"
+          },
+          "props": {
+            "variant": "primary",
+            "size": "sm"
+          },
+          "bindings": {
+            "label": {
+              "source": "content",
+              "path": "header.cta.label"
+            },
+            "href": {
+              "source": "content",
+              "path": "header.cta.href"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Atende o item 15 e o item 197 do plano para landings com navegação em foco."
+}

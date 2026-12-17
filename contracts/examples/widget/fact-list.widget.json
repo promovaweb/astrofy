@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "fact-list",
+  "name": "Grade de números e fatos",
+  "description": "Grade de fatos curtos e indicadores baseada em FeatureGrid.astro.",
+  "icon": "bar-chart-3",
+  "category": "marketing",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/FeatureGrid.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Fatos exibidos",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {
+      "columns": {
+        "type": "number",
+        "label": "Colunas",
+        "required": false,
+        "default": 3,
+        "minimum": 1,
+        "maximum": 4,
+        "step": 1
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "fatos-tres-colunas",
+      "name": "Três colunas de indicadores",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "columns": 3
+      },
+      "content": {
+        "items": [
+          {
+            "value": "100%",
+            "label": "Aulas práticas"
+          },
+          {
+            "value": "Semanal",
+            "label": "Encontros ao vivo"
+          }
+        ]
+      }
+    }
+  ]
+}

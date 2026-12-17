@@ -1,0 +1,32 @@
+{
+  "title": "{title} | Blog Promovaweb",
+  "description": "{description}",
+  "breadcrumb": [
+    {
+      "label": "Recursos"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    }
+  ],
+  "author": {
+    "linksLabel": "Redes do autor"
+  },
+  "video": {
+    "titlePrefix": "Vídeo do artigo"
+  },
+  "meta": {
+    "readingTimeSuffix": "min de leitura"
+  },
+  "toc": {
+    "title": "Neste artigo"
+  },
+  "plans": {
+    "title": "Compare os **Planos**",
+    "text": "Escolha o plano adequado ao seu objetivo e consulte tudo o que está incluído."
+  },
+  "related": {
+    "title": "Veja também"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "image",
+  "name": "Imagem",
+  "description": "Imagem responsiva com proporção fixa, texto alternativo obrigatório e controle de carregamento.",
+  "icon": "image",
+  "category": "media",
+  "origin": {
+    "source": "builtin"
+  },
+  "component": {
+    "path": "@promovaweb/astrofy-widgets/Image.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "src": {
+        "type": "media",
+        "label": "Arquivo de imagem",
+        "help": "Caminho da imagem no conteúdo ou mídia do R2.",
+        "required": true,
+        "requireAlt": true
+      },
+      "alt": {
+        "type": "short-text",
+        "label": "Texto alternativo",
+        "help": "Descrição acessível obrigatória da imagem.",
+        "required": true
+      },
+      "width": {
+        "type": "number",
+        "label": "Largura intrínseca",
+        "required": false
+      },
+      "height": {
+        "type": "number",
+        "label": "Altura intrínseca",
+        "required": false
+      }
+    },
+    "style": {
+      "ratio": {
+        "type": "keyword",
+        "label": "Proporção",
+        "required": false,
+        "default": "16-9",
+        "options": [
+          "16-9",
+          "4-3",
+          "1-1",
+          "4-5",
+          "auto"
+        ]
+      },
+      "rounded": {
+        "type": "keyword",
+        "label": "Arredondamento",
+        "required": false,
+        "default": "xl",
+        "options": [
+          "none",
+          "md",
+          "xl",
+          "2xl",
+          "3xl"
+        ]
+      },
+      "loading": {
+        "type": "keyword",
+        "label": "Carregamento",
+        "required": false,
+        "default": "lazy",
+        "options": [
+          "lazy",
+          "eager"
+        ]
+      },
+      "priority": {
+        "type": "keyword",
+        "label": "Prioridade de busca",
+        "required": false,
+        "default": "auto",
+        "options": [
+          "auto",
+          "high",
+          "low"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "capa-artigo",
+      "name": "Capa de artigo 16:9",
+      "variant": "16-9",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "ratio": "16-9",
+        "loading": "eager",
+        "priority": "high"
+      },
+      "content": {
+        "src": "/thumbs/2026/12/exemplo-capa.jpg",
+        "alt": "Tela de terminal com servidor MCP conectado",
+        "width": 1200,
+        "height": 675
+      }
+    }
+  ]
+}

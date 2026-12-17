@@ -1,0 +1,727 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/widget.schema.json",
+  "title": "Registro de widget do Astrofy 1.0",
+  "description": "Arquivo <Componente>.widget.json ao lado do componente que vira widget no construtor (itens 169 e 184). Declara identificação, origem, componente que renderiza, props separadas nas abas Conteúdo e Estilo, capacidades e exemplos (stories) para o catálogo pela Container API do Astro (item 175).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "id",
+    "version",
+    "name",
+    "description",
+    "icon",
+    "category",
+    "origin",
+    "component",
+    "capabilities",
+    "props",
+    "examples"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Endereço do schema usado pelo editor, opcional.",
+      "type": "string"
+    },
+    "contractVersion": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+    },
+    "id": {
+      "description": "Id único do widget no registro, o mesmo citado em widget.id no layout.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+    },
+    "version": {
+      "description": "Versão semântica do schema de props do widget, comparada com widget.version no layout.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/semver"
+    },
+    "name": {
+      "description": "Nome do widget exibido na gaveta do construtor e no catálogo.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "description": "Descrição curta do papel do widget na página.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "icon": {
+      "description": "Nome do ícone exibido na gaveta do construtor (em kebab-case).",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+    },
+    "category": {
+      "description": "Categoria do widget na gaveta do construtor (item 157).",
+      "enum": [
+        "layout",
+        "typography",
+        "media",
+        "navigation",
+        "marketing",
+        "data",
+        "form",
+        "content",
+        "social",
+        "other"
+      ]
+    },
+    "origin": {
+      "$ref": "#/$defs/origin"
+    },
+    "component": {
+      "$ref": "#/$defs/componentRef"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/capabilities"
+    },
+    "suggestedSectionType": {
+      "description": "Tipo semântico de seção sugerido quando o widget representa um bloco inteiro (item 184).",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/sectionType"
+    },
+    "props": {
+      "$ref": "#/$defs/widgetProps"
+    },
+    "examples": {
+      "description": "Um ou mais exemplos (stories) para o catálogo pela Container API do Astro (item 175). O astrofy check acusa widget sem exemplo.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/widgetExample"
+      }
+    },
+    "notes": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "special": {
+                "const": "loop"
+              }
+            },
+            "required": [
+              "special"
+            ]
+          }
+        },
+        "required": [
+          "capabilities"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "const": "loop"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "special": {
+                "const": "form"
+              }
+            },
+            "required": [
+              "special"
+            ]
+          }
+        },
+        "required": [
+          "capabilities"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "const": "form"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "special": {
+                "const": "video"
+              }
+            },
+            "required": [
+              "special"
+            ]
+          }
+        },
+        "required": [
+          "capabilities"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "const": "video"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "type": "object",
+            "properties": {
+              "runtime": {
+                "const": "react-island"
+              }
+            },
+            "required": [
+              "runtime"
+            ]
+          }
+        },
+        "required": [
+          "component"
+        ]
+      },
+      "then": {
+        "properties": {
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "interactiveIsland": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "keywordValue": {
+      "description": "Palavra-chave curta em minúsculas, sem espaços nem barras, como variante, tamanho ou nome de ícone.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "origin": {
+      "description": "Origem do widget: de fábrica do Astrofy (builtin), de um kit (kit) ou do próprio site (site).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "description": "builtin para widgets de fábrica do Astrofy, kit para widgets de um kit e site para widgets próprios do site.",
+          "enum": [
+            "builtin",
+            "kit",
+            "site"
+          ]
+        },
+        "kitId": {
+          "description": "Id do kit de origem. Obrigatório quando source é kit e proibido nos demais.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "kit"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kitId": true
+            },
+            "required": [
+              "kitId"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "kitId": true
+              },
+              "required": [
+                "kitId"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "componentRef": {
+      "description": "Componente .astro ou ilha React que renderiza o widget no build (itens 169 e 181).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "runtime"
+      ],
+      "properties": {
+        "path": {
+          "description": "Caminho do componente a partir da raiz do site ou especificador de pacote, terminando em .astro, .tsx ou .jsx.",
+          "type": "string",
+          "pattern": "^(?:src/|@[a-z0-9-]+/[a-z0-9-]+/).+\\.(?:astro|tsx|jsx)$"
+        },
+        "runtime": {
+          "description": "astro para componente estático Astro ou react-island para ilha interativa React.",
+          "enum": [
+            "astro",
+            "react-island"
+          ]
+        },
+        "hydration": {
+          "description": "Diretiva de hidratação da ilha React: load, idle, visible, media ou only. Obrigatória em react-island e proibida em astro.",
+          "enum": [
+            "load",
+            "idle",
+            "visible",
+            "media",
+            "only"
+          ]
+        },
+        "exportName": {
+          "description": "Nome do export quando o componente não usa export default.",
+          "type": "string",
+          "pattern": "^[A-Z][a-zA-Z0-9]*$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "runtime": {
+                "const": "react-island"
+              }
+            },
+            "required": [
+              "runtime"
+            ]
+          },
+          "then": {
+            "properties": {
+              "hydration": true
+            },
+            "required": [
+              "hydration"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "hydration": true
+              },
+              "required": [
+                "hydration"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "capabilities": {
+      "description": "Capacidades declaradas do widget no construtor e no renderizador.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acceptsChildren",
+        "loopCard",
+        "special",
+        "interactiveIsland"
+      ],
+      "properties": {
+        "acceptsChildren": {
+          "description": "true quando o widget aceita nós filhos internos.",
+          "type": "boolean"
+        },
+        "loopCard": {
+          "description": "true quando o widget pode ser usado dentro de um cartão de Loop.",
+          "type": "boolean"
+        },
+        "special": {
+          "description": "Marca um dos três widgets especiais do layout (loop, form ou video), ou none para widgets comuns.",
+          "enum": [
+            "none",
+            "loop",
+            "form",
+            "video"
+          ]
+        },
+        "interactiveIsland": {
+          "description": "true quando o widget carrega JavaScript no cliente como ilha interativa.",
+          "type": "boolean"
+        }
+      }
+    },
+    "contentPropDef": {
+      "description": "Definição de uma prop da aba Conteúdo, preenchida no layout por ligação ao conteúdo (content, shared, item ou entry).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "label",
+        "required"
+      ],
+      "properties": {
+        "type": {
+          "description": "Tipo esperado do valor vindo do conteúdo: short-text, rich-text, link, media (com alt), list, object, date ou number.",
+          "enum": [
+            "short-text",
+            "rich-text",
+            "link",
+            "media",
+            "list",
+            "object",
+            "date",
+            "number"
+          ]
+        },
+        "label": {
+          "description": "Rótulo do campo na aba Conteúdo do construtor.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "help": {
+          "description": "Texto de ajuda exibido abaixo do campo no construtor.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "required": {
+          "description": "true quando a ligação é obrigatória para renderizar o widget.",
+          "type": "boolean"
+        },
+        "default": {
+          "description": "Valor padrão de referência quando a prop é opcional."
+        },
+        "requireAlt": {
+          "description": "Obrigatório e fixo em true quando type é media, garantindo texto alternativo acessível.",
+          "const": true
+        },
+        "itemType": {
+          "description": "Tipo dos itens quando type é list.",
+          "enum": [
+            "short-text",
+            "rich-text",
+            "link",
+            "media",
+            "object"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "media"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "requireAlt": true
+            },
+            "required": [
+              "requireAlt"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "requireAlt": true
+              },
+              "required": [
+                "requireAlt"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "list"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": true,
+          "else": {
+            "not": {
+              "properties": {
+                "itemType": true
+              },
+              "required": [
+                "itemType"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "stylePropBoolean": {
+      "description": "Prop de configuração booleana da aba Estilo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "label",
+        "required"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa o tipo da prop como booleano.",
+          "const": "boolean"
+        },
+        "label": {
+          "description": "Rótulo do controle na aba Estilo.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "help": {
+          "description": "Texto de ajuda exibido abaixo do controle.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "required": {
+          "description": "true quando a prop precisa ser informada no layout.",
+          "type": "boolean"
+        },
+        "default": {
+          "description": "Valor padrão booleano.",
+          "type": "boolean"
+        }
+      }
+    },
+    "stylePropNumber": {
+      "description": "Prop de configuração numérica da aba Estilo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "label",
+        "required"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa o tipo da prop como número.",
+          "const": "number"
+        },
+        "label": {
+          "description": "Rótulo do controle na aba Estilo.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "help": {
+          "description": "Texto de ajuda exibido abaixo do controle.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "required": {
+          "description": "true quando a prop precisa ser informada no layout.",
+          "type": "boolean"
+        },
+        "default": {
+          "description": "Valor padrão numérico.",
+          "type": "number"
+        },
+        "minimum": {
+          "description": "Valor mínimo aceito.",
+          "type": "number"
+        },
+        "maximum": {
+          "description": "Valor máximo aceito.",
+          "type": "number"
+        },
+        "step": {
+          "description": "Incremento do controle numérico.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "stylePropKeyword": {
+      "description": "Prop de configuração por palavra-chave da aba Estilo, sempre com lista fechada de valores permitidos. Texto livre nunca entra na aba Estilo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "label",
+        "required",
+        "options"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa o tipo da prop como palavra-chave de lista fechada.",
+          "const": "keyword"
+        },
+        "label": {
+          "description": "Rótulo do controle na aba Estilo.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "help": {
+          "description": "Texto de ajuda exibido abaixo do controle.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "required": {
+          "description": "true quando a prop precisa ser informada no layout.",
+          "type": "boolean"
+        },
+        "options": {
+          "description": "Lista fechada de palavras-chave permitidas para a prop.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/keywordValue"
+          }
+        },
+        "default": {
+          "description": "Valor padrão da lista de palavras-chave.",
+          "$ref": "#/$defs/keywordValue"
+        }
+      }
+    },
+    "stylePropDef": {
+      "description": "Definição de uma prop curta da aba Estilo: booleano, número ou palavra-chave com lista fechada de opções.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/stylePropBoolean"
+        },
+        {
+          "$ref": "#/$defs/stylePropNumber"
+        },
+        {
+          "$ref": "#/$defs/stylePropKeyword"
+        }
+      ]
+    },
+    "widgetProps": {
+      "description": "Props do widget organizadas nas abas Conteúdo e Estilo, como no Elementor (itens 167 e 169).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content",
+        "style"
+      ],
+      "properties": {
+        "content": {
+          "description": "Campos da aba Conteúdo que recebem ligações no layout.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/contentPropDef"
+          }
+        },
+        "style": {
+          "description": "Props curtas da aba Estilo gravadas diretamente em props no layout.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/stylePropDef"
+          }
+        }
+      }
+    },
+    "widgetExample": {
+      "description": "Exemplo (story) do widget para o catálogo pela Container API do Astro (item 175), com variante, estado, aparelho e valores de demonstração.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "state",
+        "device",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "description": "Id estável do exemplo dentro do registro do widget.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "name": {
+          "description": "Nome do exemplo exibido no catálogo de componentes.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "variant": {
+          "description": "Variante demonstrada neste exemplo, quando o widget tem variantes.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "state": {
+          "description": "Estado visual demonstrado no catálogo.",
+          "enum": [
+            "default",
+            "hover",
+            "focus",
+            "active",
+            "loading",
+            "empty",
+            "error",
+            "disabled"
+          ]
+        },
+        "device": {
+          "description": "Aparelho de referência do exemplo no catálogo.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/device"
+        },
+        "props": {
+          "description": "Valores das props da aba Estilo usados neste exemplo.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/props"
+        },
+        "content": {
+          "description": "Valores de demonstração das props da aba Conteúdo usados pela Container API para renderizar o exemplo.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/identifier"
+          },
+          "additionalProperties": true
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "text",
+  "name": "Texto",
+  "description": "Parágrafo curto ou texto de apoio com alinhamento, limite de linhas e ícone opcional.",
+  "icon": "align-left",
+  "category": "typography",
+  "origin": {
+    "source": "builtin"
+  },
+  "component": {
+    "path": "@promovaweb/astrofy-widgets/Text.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "text": {
+        "type": "rich-text",
+        "label": "Texto",
+        "help": "Parágrafo principal ligado ao conteúdo.",
+        "required": true
+      }
+    },
+    "style": {
+      "size": {
+        "type": "keyword",
+        "label": "Tamanho",
+        "required": false,
+        "default": "base",
+        "options": [
+          "sm",
+          "base",
+          "lg"
+        ]
+      },
+      "align": {
+        "type": "keyword",
+        "label": "Alinhamento",
+        "required": false,
+        "default": "start",
+        "options": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      "lines": {
+        "type": "number",
+        "label": "Limite de linhas",
+        "help": "Corta o texto com reticências após N linhas.",
+        "required": false,
+        "minimum": 1,
+        "maximum": 12,
+        "step": 1
+      },
+      "icon": {
+        "type": "keyword",
+        "label": "Ícone lateral",
+        "required": false,
+        "options": [
+          "shield-check",
+          "info",
+          "check-circle",
+          "clock"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "lead-desktop",
+      "name": "Texto de abertura",
+      "variant": "lg",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "size": "lg"
+      },
+      "content": {
+        "text": "Automação, infraestrutura e desenvolvimento assistido por IA aplicados em operação real."
+      }
+    },
+    {
+      "id": "nota-confianca",
+      "name": "Nota de confiança com ícone",
+      "variant": "sm",
+      "state": "default",
+      "device": "mobile",
+      "props": {
+        "size": "sm",
+        "icon": "shield-check"
+      },
+      "content": {
+        "text": "Seus dados não são compartilhados com terceiros."
+      }
+    }
+  ]
+}

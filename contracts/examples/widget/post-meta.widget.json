@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "post-meta",
+  "name": "Metadados do post",
+  "description": "Data de publicação e tempo estimado de leitura no cabeçalho do artigo.",
+  "icon": "clock",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/blocks/blog/BlogPostHero.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "date": {
+        "type": "date",
+        "label": "Data de publicação",
+        "required": true
+      },
+      "readingTime": {
+        "type": "number",
+        "label": "Minutos de leitura",
+        "required": true
+      },
+      "readingTimeSuffix": {
+        "type": "short-text",
+        "label": "Sufixo de leitura",
+        "required": true
+      }
+    },
+    "style": {
+      "dateFormat": {
+        "type": "keyword",
+        "label": "Formato da data",
+        "required": false,
+        "default": "date-long",
+        "options": [
+          "date-short",
+          "date-long"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "meta-artigo",
+      "name": "Data e tempo de leitura",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "dateFormat": "date-long"
+      },
+      "content": {
+        "date": "2026-12-17",
+        "readingTime": 8,
+        "readingTimeSuffix": "min de leitura"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "bullet-list",
+  "name": "Lista com marcadores",
+  "description": "Lista de itens com marcador visual para resumos e pontos principais.",
+  "icon": "list",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/List.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Itens da lista",
+        "required": true,
+        "itemType": "short-text"
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "lista-padrao",
+      "name": "Lista simples",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "items": [
+          "Acesso imediato às aulas",
+          "Gravações organizadas por tema"
+        ]
+      }
+    }
+  ]
+}

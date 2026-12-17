@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "template-bloco-faq",
+  "name": "Bloco de perguntas frequentes",
+  "description": "Seção de FAQ em duas colunas pronta para inserir pela gaveta do construtor, com conteúdo de exemplo marcado para troca.",
+  "category": "faq",
+  "origin": {
+    "source": "site"
+  },
+  "thumbnail": {
+    "path": "src/content/templates/thumbs/template-bloco-faq.png",
+    "alt": "Seção de FAQ com título à esquerda e acordeão de perguntas à direita"
+  },
+  "kind": "block",
+  "global": false,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "faq-bloco",
+      "name": "Seção de perguntas frequentes",
+      "sectionType": "faq",
+      "layout": {
+        "kind": "grid",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 2,
+          "gap": {
+            "token": "--spacing-12"
+          },
+          "align": "start"
+        },
+        "mobile": {
+          "columns": 1,
+          "gap": {
+            "token": "--spacing-8"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "faq-bloco-cabecalho",
+          "layout": {
+            "kind": "column",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "faq-bloco-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "faq.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "faq-bloco-texto",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "faq.text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "faq-bloco-lista",
+          "widget": {
+            "id": "faq-list",
+            "version": "1.0.0"
+          },
+          "props": {
+            "openFirst": false
+          },
+          "bindings": {
+            "items": {
+              "source": "content",
+              "path": "faq.items"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sampleContent": {
+    "placeholder": true,
+    "locale": "pt-BR",
+    "data": {
+      "faq": {
+        "title": "Dúvidas frequentes",
+        "text": "Troque estas perguntas pelas dúvidas reais da página antes de publicar.",
+        "items": [
+          {
+            "title": "Como funciona o acesso?",
+            "text": "Resposta de exemplo para substituição editorial."
+          },
+          {
+            "title": "Qual é o prazo de garantia?",
+            "text": "Resposta de exemplo para substituição editorial."
+          }
+        ]
+      }
+    }
+  },
+  "notes": "Origem: `website/src/components/blocks/FAQ/HomeFAQ.astro`."
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "site-logo",
+  "name": "Logo da marca",
+  "description": "Logotipo institucional clicável para o cabeçalho, baseado em LogoText.astro.",
+  "icon": "sparkles",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/LogoText.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "href": {
+        "type": "link",
+        "label": "Destino do logo",
+        "required": true
+      },
+      "label": {
+        "type": "short-text",
+        "label": "Rótulo acessível",
+        "required": true
+      }
+    },
+    "style": {
+      "variant": {
+        "type": "keyword",
+        "label": "Versão do logo",
+        "required": false,
+        "default": "full",
+        "options": [
+          "full",
+          "compact",
+          "mono"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "logo-completo",
+      "name": "Logo completo no cabeçalho",
+      "variant": "full",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "variant": "full"
+      },
+      "content": {
+        "href": "/",
+        "label": "Promovaweb"
+      }
+    }
+  ]
+}

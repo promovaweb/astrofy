@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "faq-list",
+  "name": "Lista de FAQ",
+  "description": "Acordeão de perguntas frequentes baseado em HomeFAQ.astro e FaqSplit.astro.",
+  "icon": "help-circle",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/blocks/FAQ/HomeFAQ.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "suggestedSectionType": "faq",
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Perguntas e respostas",
+        "help": "Lista ligada a src/content/shared/ ou ao conteúdo da página.",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {
+      "openFirst": {
+        "type": "boolean",
+        "label": "Abrir primeira pergunta",
+        "required": false,
+        "default": false
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "faq-fechado",
+      "name": "FAQ com itens recolhidos",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "openFirst": false
+      },
+      "content": {
+        "items": [
+          {
+            "title": "Preciso saber programar para começar?",
+            "text": "Não. As formações partem do ambiente pronto e evoluem com projetos práticos."
+          },
+          {
+            "title": "Como funciona o suporte?",
+            "text": "As dúvidas acontecem nos canais do Discord e nos encontros ao vivo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq-primeiro-aberto-mobile",
+      "name": "FAQ com primeiro item aberto no celular",
+      "state": "active",
+      "device": "mobile",
+      "props": {
+        "openFirst": true
+      },
+      "content": {
+        "items": [
+          {
+            "title": "Posso trocar de plano depois?",
+            "text": "Sim, você paga apenas a diferença proporcional ao período restante."
+          }
+        ]
+      }
+    }
+  ]
+}

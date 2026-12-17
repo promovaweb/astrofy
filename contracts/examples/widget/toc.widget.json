@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "toc",
+  "name": "Índice do artigo",
+  "description": "Sumário automático de títulos do artigo baseado em BlogPostToc.astro.",
+  "icon": "list-tree",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/blog/BlogPostToc.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "title": {
+        "type": "short-text",
+        "label": "Título do índice",
+        "required": true
+      },
+      "headings": {
+        "type": "list",
+        "label": "Cabeçalhos da entrada",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {
+      "variant": {
+        "type": "keyword",
+        "label": "Modo de exibição",
+        "required": false,
+        "default": "sticky",
+        "options": [
+          "sticky",
+          "collapsible"
+        ]
+      },
+      "depth": {
+        "type": "number",
+        "label": "Profundidade máxima",
+        "required": false,
+        "default": 3,
+        "minimum": 2,
+        "maximum": 4,
+        "step": 1
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "indice-lateral",
+      "name": "Índice fixo no desktop",
+      "variant": "sticky",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "variant": "sticky",
+        "depth": 3
+      },
+      "content": {
+        "title": "Neste artigo",
+        "headings": [
+          {
+            "depth": 2,
+            "slug": "inicio",
+            "text": "Primeiros passos"
+          }
+        ]
+      }
+    }
+  ]
+}

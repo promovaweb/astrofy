@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "icon-link-list",
+  "name": "Lista de links com ícones",
+  "description": "Faixa horizontal de links com ícones, baseada em SocialLinks.astro.",
+  "icon": "link",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/SocialLinks.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "label": {
+        "type": "short-text",
+        "label": "Rótulo acessível",
+        "required": true
+      },
+      "items": {
+        "type": "list",
+        "label": "Links",
+        "required": true,
+        "itemType": "link"
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "atalhos-areas",
+      "name": "Atalhos das áreas principais",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "label": "Áreas do site",
+        "items": [
+          {
+            "label": "Blog",
+            "href": "/blog/"
+          },
+          {
+            "label": "Ferramentas",
+            "href": "/ferramentas/"
+          }
+        ]
+      }
+    }
+  ]
+}

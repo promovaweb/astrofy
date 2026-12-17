@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "video",
+  "name": "Vídeo incorporado",
+  "description": "Widget especial de vídeo do YouTube ou Vimeo com capa leve e VideoObject opcional (item 199), baseado em VideoPlayer.astro.",
+  "icon": "play-circle",
+  "category": "media",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/VideoPlayer.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "video",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "titlePrefix": {
+        "type": "short-text",
+        "label": "Prefixo do título",
+        "help": "Prefixo acessível antes do nome do vídeo.",
+        "required": false
+      },
+      "title": {
+        "type": "short-text",
+        "label": "Título do vídeo",
+        "help": "Usado no iframe e no JSON-LD VideoObject.",
+        "required": true
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "video-youtube-desktop",
+      "name": "Vídeo do YouTube com capa leve",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "titlePrefix": "Assista em vídeo:",
+        "title": "Como configurar servidores MCP no Antigravity"
+      }
+    }
+  ]
+}

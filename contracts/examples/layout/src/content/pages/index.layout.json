@@ -1,0 +1,1882 @@
+{
+  "$schema": "../../../../../schemas/layout.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/",
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "hero",
+      "name": "Hero com o mosaico de pixels",
+      "sectionType": "hero",
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "minHeight": {
+            "value": "640px"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-32"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "minHeight": {
+            "value": "auto"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "motion": {
+        "loop": {
+          "preset": "pixel-mosaico",
+          "pauseControl": true,
+          "pauseOnHover": false
+        },
+        "entrance": {
+          "effect": "fade-up",
+          "durationMs": 700,
+          "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "staggerMs": 90
+        },
+        "reducedMotion": "static"
+      },
+      "layout": {
+        "kind": "grid",
+        "contentWidth": "full",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 2,
+          "gap": {
+            "token": "--spacing-16"
+          },
+          "align": "center"
+        },
+        "mobile": {
+          "columns": 1,
+          "gap": {
+            "token": "--spacing-10"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "hero-texto",
+          "layout": {
+            "kind": "column",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-6"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "hero-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 1,
+                "size": "display"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "hero.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "hero-lead",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "props": {
+                "size": "lg"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "hero.text"
+                }
+              }
+            },
+            {
+              "nodeType": "container",
+              "id": "hero-acoes",
+              "layout": {
+                "kind": "row",
+                "desktop": {
+                  "gap": {
+                    "token": "--spacing-3"
+                  },
+                  "wrap": true
+                }
+              },
+              "children": [
+                {
+                  "nodeType": "widget",
+                  "id": "hero-cta-planos",
+                  "widget": {
+                    "id": "button",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "variant": "primary",
+                    "size": "lg"
+                  },
+                  "bindings": {
+                    "label": {
+                      "source": "content",
+                      "path": "hero.primaryButton.label"
+                    },
+                    "href": {
+                      "source": "content",
+                      "path": "hero.primaryButton.href"
+                    }
+                  },
+                  "motion": {
+                    "hover": {
+                      "effect": "lift",
+                      "durationMs": 180,
+                      "easing": "ease-out"
+                    },
+                    "reducedMotion": "reduced"
+                  }
+                },
+                {
+                  "nodeType": "widget",
+                  "id": "hero-cta-discord",
+                  "widget": {
+                    "id": "button",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "variant": "discord",
+                    "size": "lg"
+                  },
+                  "bindings": {
+                    "label": {
+                      "source": "content",
+                      "path": "hero.secondaryButton.label"
+                    },
+                    "href": {
+                      "source": "content",
+                      "path": "hero.secondaryButton.href"
+                    }
+                  },
+                  "motion": {
+                    "hover": {
+                      "effect": "lift",
+                      "durationMs": 180,
+                      "easing": "ease-out"
+                    },
+                    "reducedMotion": "reduced"
+                  }
+                }
+              ]
+            },
+            {
+              "nodeType": "widget",
+              "id": "hero-nota",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "props": {
+                "size": "sm"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "hero.note"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "hero-quadro",
+          "widget": {
+            "id": "destination-board",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "lead": {
+              "source": "content",
+              "path": "hero.board.lead"
+            },
+            "entries": {
+              "source": "content",
+              "path": "hero.board.entries"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "effect": "fade-left",
+              "durationMs": 600,
+              "delayMs": 200,
+              "easing": "ease-out"
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "planos",
+      "htmlId": "pricing",
+      "sectionType": "pricing",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-12"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "planos-topo",
+          "layout": {
+            "kind": "row",
+            "desktop": {
+              "justify": "between",
+              "align": "end",
+              "gap": {
+                "token": "--spacing-6"
+              }
+            },
+            "mobile": {
+              "wrap": true
+            }
+          },
+          "children": [
+            {
+              "nodeType": "container",
+              "id": "planos-head",
+              "layout": {
+                "kind": "column",
+                "htmlTag": "header",
+                "desktop": {
+                  "gap": {
+                    "token": "--spacing-4"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "nodeType": "widget",
+                  "id": "planos-title",
+                  "widget": {
+                    "id": "heading",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "level": 2
+                  },
+                  "bindings": {
+                    "text": {
+                      "source": "content",
+                      "path": "plans.title"
+                    }
+                  }
+                },
+                {
+                  "nodeType": "widget",
+                  "id": "planos-text",
+                  "widget": {
+                    "id": "text",
+                    "version": "1.0.0"
+                  },
+                  "bindings": {
+                    "text": {
+                      "source": "content",
+                      "path": "plans.text"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "nodeType": "widget",
+              "id": "planos-comparar",
+              "widget": {
+                "id": "button",
+                "version": "1.0.0"
+              },
+              "props": {
+                "variant": "outline",
+                "size": "lg"
+              },
+              "bindings": {
+                "label": {
+                  "source": "content",
+                  "path": "plans.compare.label"
+                },
+                "href": {
+                  "source": "content",
+                  "path": "plans.compare.href"
+                }
+              },
+              "motion": {
+                "hover": {
+                  "effect": "lift",
+                  "durationMs": 180,
+                  "easing": "ease-out"
+                },
+                "reducedMotion": "reduced"
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "container",
+          "id": "planos-lista",
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 120
+            },
+            "reducedMotion": "static"
+          },
+          "layout": {
+            "kind": "grid",
+            "desktop": {
+              "columns": 2,
+              "gap": {
+                "token": "--spacing-8"
+              }
+            },
+            "mobile": {
+              "columns": 1
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "plano-ia-makers",
+              "widget": {
+                "id": "plan-card",
+                "version": "1.0.0"
+              },
+              "props": {
+                "tone": "iamakers",
+                "showFeatures": true
+              },
+              "bindings": {
+                "plan": {
+                  "source": "shared",
+                  "ref": "plano-ia-makers"
+                },
+                "audience": {
+                  "source": "content",
+                  "path": "plans.offers.0.audience"
+                },
+                "promise": {
+                  "source": "content",
+                  "path": "plans.offers.0.promise"
+                },
+                "gains": {
+                  "source": "content",
+                  "path": "plans.offers.0.gains"
+                },
+                "payment": {
+                  "source": "content",
+                  "path": "plans.offers.0.payment"
+                },
+                "action": {
+                  "source": "content",
+                  "path": "plans.offers.0.action"
+                }
+              },
+              "motion": {
+                "loop": {
+                  "preset": "pixel-mosaico",
+                  "pauseControl": true
+                },
+                "hover": {
+                  "effect": "lift",
+                  "durationMs": 200
+                },
+                "reducedMotion": "static"
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "plano-founders",
+              "widget": {
+                "id": "plan-card",
+                "version": "1.0.0"
+              },
+              "props": {
+                "tone": "founders",
+                "showFeatures": true
+              },
+              "bindings": {
+                "plan": {
+                  "source": "shared",
+                  "ref": "plano-founders"
+                },
+                "audience": {
+                  "source": "content",
+                  "path": "plans.offers.1.audience"
+                },
+                "promise": {
+                  "source": "content",
+                  "path": "plans.offers.1.promise"
+                },
+                "gains": {
+                  "source": "content",
+                  "path": "plans.offers.1.gains"
+                },
+                "payment": {
+                  "source": "content",
+                  "path": "plans.offers.1.payment"
+                },
+                "action": {
+                  "source": "content",
+                  "path": "plans.offers.1.action"
+                }
+              },
+              "motion": {
+                "loop": {
+                  "preset": "pixel-mosaico",
+                  "pauseControl": true
+                },
+                "hover": {
+                  "effect": "lift",
+                  "durationMs": 200
+                },
+                "reducedMotion": "static"
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "planos-mais",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "props": {
+            "align": "center"
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "plans.more"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "areas",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-8"
+            },
+            "bottom": {
+              "token": "--spacing-8"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "row",
+        "htmlTag": "nav",
+        "desktop": {
+          "justify": "center",
+          "gap": {
+            "token": "--spacing-4"
+          },
+          "wrap": true
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "areas-links",
+          "widget": {
+            "id": "icon-link-list",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "label": {
+              "source": "content",
+              "path": "areas.label"
+            },
+            "items": {
+              "source": "content",
+              "path": "areas.items"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 60
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "ao-vivo",
+      "htmlId": "ao-vivo",
+      "sectionType": "features",
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "grid",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 2,
+          "gap": {
+            "token": "--spacing-16"
+          }
+        },
+        "mobile": {
+          "columns": 1
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "ao-vivo-head",
+          "layout": {
+            "kind": "column",
+            "htmlTag": "header",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "ao-vivo-title",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "live.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "ao-vivo-text",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "live.text"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "ao-vivo-cta",
+              "widget": {
+                "id": "button",
+                "version": "1.0.0"
+              },
+              "props": {
+                "variant": "primary",
+                "size": "lg"
+              },
+              "bindings": {
+                "label": {
+                  "source": "content",
+                  "path": "live.action.label"
+                },
+                "href": {
+                  "source": "content",
+                  "path": "live.action.href"
+                }
+              },
+              "motion": {
+                "hover": {
+                  "effect": "lift",
+                  "durationMs": 180,
+                  "easing": "ease-out"
+                },
+                "reducedMotion": "reduced"
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "ao-vivo-regras",
+          "widget": {
+            "id": "numbered-list",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "items": {
+              "source": "content",
+              "path": "live.items"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 120
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "comunidade",
+      "htmlId": "comunidade",
+      "name": "Discord com a lupa e a faixa de canais",
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-12"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "contentWidth": "full",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-10"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "comunidade-topo",
+          "layout": {
+            "kind": "row",
+            "desktop": {
+              "justify": "between",
+              "align": "end"
+            },
+            "mobile": {
+              "wrap": true,
+              "gap": {
+                "token": "--spacing-6"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "container",
+              "id": "comunidade-head",
+              "layout": {
+                "kind": "column",
+                "htmlTag": "header",
+                "desktop": {
+                  "gap": {
+                    "token": "--spacing-4"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "nodeType": "widget",
+                  "id": "comunidade-title",
+                  "widget": {
+                    "id": "heading",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "level": 2
+                  },
+                  "bindings": {
+                    "text": {
+                      "source": "content",
+                      "path": "community.title"
+                    }
+                  }
+                },
+                {
+                  "nodeType": "widget",
+                  "id": "comunidade-text",
+                  "widget": {
+                    "id": "text",
+                    "version": "1.0.0"
+                  },
+                  "bindings": {
+                    "text": {
+                      "source": "content",
+                      "path": "community.text"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "nodeType": "container",
+              "id": "comunidade-acoes",
+              "layout": {
+                "kind": "row",
+                "desktop": {
+                  "gap": {
+                    "token": "--spacing-3"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "nodeType": "widget",
+                  "id": "comunidade-discord",
+                  "widget": {
+                    "id": "button",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "variant": "discord",
+                    "size": "lg"
+                  },
+                  "bindings": {
+                    "label": {
+                      "source": "content",
+                      "path": "community.primary.label"
+                    },
+                    "href": {
+                      "source": "content",
+                      "path": "community.primary.href"
+                    }
+                  },
+                  "motion": {
+                    "hover": {
+                      "effect": "lift",
+                      "durationMs": 180,
+                      "easing": "ease-out"
+                    },
+                    "reducedMotion": "reduced"
+                  }
+                },
+                {
+                  "nodeType": "widget",
+                  "id": "comunidade-pagina",
+                  "widget": {
+                    "id": "button",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "variant": "outline",
+                    "size": "lg"
+                  },
+                  "bindings": {
+                    "label": {
+                      "source": "content",
+                      "path": "community.secondary.label"
+                    },
+                    "href": {
+                      "source": "content",
+                      "path": "community.secondary.href"
+                    }
+                  },
+                  "motion": {
+                    "hover": {
+                      "effect": "lift",
+                      "durationMs": 180,
+                      "easing": "ease-out"
+                    },
+                    "reducedMotion": "reduced"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "comunidade-captura",
+          "widget": {
+            "id": "image-magnifier",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "src": {
+              "source": "content",
+              "path": "community.capture.src"
+            },
+            "alt": {
+              "source": "content",
+              "path": "community.capture.alt"
+            },
+            "width": {
+              "source": "content",
+              "path": "community.capture.width"
+            },
+            "height": {
+              "source": "content",
+              "path": "community.capture.height"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "effect": "zoom-in",
+              "durationMs": 600
+            },
+            "loop": {
+              "preset": "lupa-percorre",
+              "pauseControl": true
+            },
+            "reducedMotion": "static"
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "comunidade-fatos",
+          "widget": {
+            "id": "fact-list",
+            "version": "1.0.0"
+          },
+          "props": {
+            "columns": 3
+          },
+          "bindings": {
+            "items": {
+              "source": "content",
+              "path": "community.facts"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 100
+            },
+            "reducedMotion": "static"
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "comunidade-faixa",
+          "widget": {
+            "id": "marquee",
+            "version": "1.0.0"
+          },
+          "props": {
+            "rows": 2
+          },
+          "bindings": {
+            "label": {
+              "source": "content",
+              "path": "community.marquee.label"
+            },
+            "items": {
+              "source": "content",
+              "path": "community.marquee.items"
+            }
+          },
+          "motion": {
+            "loop": {
+              "effect": "marquee",
+              "direction": "left",
+              "durationMs": 40000,
+              "easing": "linear",
+              "pauseOnHover": true,
+              "pauseControl": true
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "template",
+      "id": "ferramentas",
+      "template": {
+        "id": "template-projetos-bento"
+      },
+      "htmlId": "ferramentas",
+      "contentBase": "tools",
+      "name": "Bento de projetos (template global)"
+    },
+    {
+      "nodeType": "container",
+      "id": "mentor",
+      "htmlId": "mentor",
+      "sectionType": "author",
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "grid",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 2,
+          "gap": {
+            "token": "--spacing-16"
+          },
+          "align": "center"
+        },
+        "mobile": {
+          "columns": 1
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "mentor-foto",
+          "widget": {
+            "id": "image",
+            "version": "1.0.0"
+          },
+          "props": {
+            "rounded": "xl",
+            "loading": "lazy"
+          },
+          "bindings": {
+            "src": {
+              "source": "content",
+              "path": "mentor.photo.src"
+            },
+            "alt": {
+              "source": "content",
+              "path": "mentor.photo.alt"
+            },
+            "width": {
+              "source": "content",
+              "path": "mentor.photo.width"
+            },
+            "height": {
+              "source": "content",
+              "path": "mentor.photo.height"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave"
+            },
+            "reducedMotion": "static"
+          }
+        },
+        {
+          "nodeType": "container",
+          "id": "mentor-texto",
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "delayMs": 120
+            },
+            "reducedMotion": "static"
+          },
+          "layout": {
+            "kind": "column",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-6"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "container",
+              "id": "mentor-head",
+              "layout": {
+                "kind": "column",
+                "htmlTag": "header",
+                "desktop": {
+                  "gap": {
+                    "token": "--spacing-4"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "nodeType": "widget",
+                  "id": "mentor-title",
+                  "widget": {
+                    "id": "heading",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "level": 2
+                  },
+                  "bindings": {
+                    "text": {
+                      "source": "content",
+                      "path": "mentor.title"
+                    }
+                  }
+                },
+                {
+                  "nodeType": "widget",
+                  "id": "mentor-text",
+                  "widget": {
+                    "id": "text",
+                    "version": "1.0.0"
+                  },
+                  "bindings": {
+                    "text": {
+                      "source": "content",
+                      "path": "mentor.text"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "nodeType": "widget",
+              "id": "mentor-fatos",
+              "widget": {
+                "id": "bullet-list",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "items": {
+                  "source": "content",
+                  "path": "mentor.facts"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "mentor-cta",
+              "widget": {
+                "id": "button",
+                "version": "1.0.0"
+              },
+              "props": {
+                "variant": "outline",
+                "size": "lg"
+              },
+              "bindings": {
+                "label": {
+                  "source": "content",
+                  "path": "mentor.action.label"
+                },
+                "href": {
+                  "source": "content",
+                  "path": "mentor.action.href"
+                }
+              },
+              "motion": {
+                "hover": {
+                  "effect": "lift",
+                  "durationMs": 180,
+                  "easing": "ease-out"
+                },
+                "reducedMotion": "reduced"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "depoimentos",
+      "htmlId": "depoimentos",
+      "sectionType": "testimonials",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-10"
+          },
+          "align": "center"
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "depoimentos-head",
+          "layout": {
+            "kind": "column",
+            "htmlTag": "header",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "depoimentos-title",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "testimonials.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "depoimentos-text",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "testimonials.text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "depoimentos-carrossel",
+          "widget": {
+            "id": "loop",
+            "version": "1.0.0"
+          },
+          "props": {
+            "display": "carousel",
+            "autoplay": true
+          },
+          "loop": {
+            "source": {
+              "collection": "depoimentos",
+              "sort": [
+                {
+                  "field": "data.order",
+                  "direction": "asc"
+                }
+              ],
+              "limit": 12
+            },
+            "card": {
+              "template": {
+                "id": "template-card-depoimento",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "motion": {
+            "loop": {
+              "effect": "marquee",
+              "direction": "left",
+              "durationMs": 60000,
+              "pauseOnHover": true,
+              "pauseControl": true
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "artigos",
+      "htmlId": "artigos",
+      "sectionType": "collection-list",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-10"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "artigos-head",
+          "layout": {
+            "kind": "column",
+            "htmlTag": "header",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "artigos-title",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "articles.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "artigos-text",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "articles.text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "artigos-loop",
+          "widget": {
+            "id": "loop",
+            "version": "1.0.0"
+          },
+          "props": {
+            "display": "slider",
+            "columns": 3
+          },
+          "loop": {
+            "source": {
+              "collection": "blog",
+              "filter": [
+                {
+                  "field": "data.status",
+                  "operator": "eq",
+                  "value": "published"
+                }
+              ],
+              "sort": [
+                {
+                  "field": "data.pubDate",
+                  "direction": "desc"
+                }
+              ],
+              "limit": 6
+            },
+            "card": {
+              "root": {
+                "nodeType": "container",
+                "id": "artigo-card",
+                "style": {
+                  "desktop": {
+                    "borderRadius": {
+                      "token": "--radius-xl"
+                    },
+                    "background": {
+                      "token": "--color-white"
+                    }
+                  }
+                },
+                "motion": {
+                  "hover": {
+                    "effect": "lift",
+                    "durationMs": 200
+                  },
+                  "reducedMotion": "reduced"
+                },
+                "layout": {
+                  "kind": "column",
+                  "htmlTag": "article",
+                  "desktop": {
+                    "gap": {
+                      "token": "--spacing-3"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "nodeType": "widget",
+                    "id": "artigo-card-capa",
+                    "widget": {
+                      "id": "image",
+                      "version": "1.0.0"
+                    },
+                    "props": {
+                      "ratio": "16-9",
+                      "loading": "lazy"
+                    },
+                    "bindings": {
+                      "src": {
+                        "source": "item",
+                        "field": "data.image"
+                      },
+                      "alt": {
+                        "source": "item",
+                        "field": "data.imageAlt"
+                      }
+                    }
+                  },
+                  {
+                    "nodeType": "widget",
+                    "id": "artigo-card-titulo",
+                    "widget": {
+                      "id": "heading",
+                      "version": "1.0.0"
+                    },
+                    "props": {
+                      "level": 3
+                    },
+                    "bindings": {
+                      "text": {
+                        "source": "item",
+                        "field": "data.title"
+                      },
+                      "href": {
+                        "source": "item",
+                        "field": "id"
+                      }
+                    }
+                  },
+                  {
+                    "nodeType": "widget",
+                    "id": "artigo-card-resumo",
+                    "widget": {
+                      "id": "text",
+                      "version": "1.0.0"
+                    },
+                    "props": {
+                      "lines": 3
+                    },
+                    "bindings": {
+                      "text": {
+                        "source": "item",
+                        "field": "data.description"
+                      }
+                    }
+                  },
+                  {
+                    "nodeType": "widget",
+                    "id": "artigo-card-data",
+                    "widget": {
+                      "id": "date",
+                      "version": "1.0.0"
+                    },
+                    "props": {
+                      "format": "date-long"
+                    },
+                    "bindings": {
+                      "value": {
+                        "source": "item",
+                        "field": "data.pubDate"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "empty": {
+              "source": "content",
+              "path": "articles.empty"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 80
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "eventos",
+      "htmlId": "eventos",
+      "layout": {
+        "kind": "row",
+        "htmlTag": "section",
+        "desktop": {
+          "justify": "center"
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "eventos-link",
+          "widget": {
+            "id": "link-card",
+            "version": "1.0.0"
+          },
+          "props": {
+            "icon": "calendar-days",
+            "external": true
+          },
+          "bindings": {
+            "title": {
+              "source": "content",
+              "path": "events.title"
+            },
+            "text": {
+              "source": "content",
+              "path": "events.text"
+            },
+            "href": {
+              "source": "content",
+              "path": "events.href"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave"
+            },
+            "hover": {
+              "effect": "grow"
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "faq",
+      "htmlId": "faq",
+      "sectionType": "faq",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "grid",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 2,
+          "gap": {
+            "token": "--spacing-12"
+          }
+        },
+        "mobile": {
+          "columns": 1
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "faq-head",
+          "layout": {
+            "kind": "column",
+            "htmlTag": "header",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "faq-title",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "faq.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "faq-text",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "faq.text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "faq-lista",
+          "widget": {
+            "id": "faq-list",
+            "version": "1.0.0"
+          },
+          "props": {
+            "openFirst": false
+          },
+          "bindings": {
+            "items": {
+              "source": "shared",
+              "ref": "faq-home",
+              "path": "items"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 60
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "cta",
+      "htmlId": "cta",
+      "sectionType": "cta",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "value": "48px"
+            },
+            "right": {
+              "value": "48px"
+            },
+            "bottom": {
+              "value": "48px"
+            },
+            "left": {
+              "value": "48px"
+            }
+          },
+          "borderRadius": {
+            "token": "--radius-3xl"
+          },
+          "background": {
+            "value": "#0b3b3c"
+          },
+          "color": {
+            "token": "--color-white"
+          }
+        }
+      },
+      "motion": {
+        "entrance": {
+          "preset": "fade-up-suave"
+        },
+        "reducedMotion": "static"
+      },
+      "layout": {
+        "kind": "row",
+        "htmlTag": "section",
+        "desktop": {
+          "justify": "between",
+          "align": "center",
+          "gap": {
+            "token": "--spacing-8"
+          }
+        },
+        "mobile": {
+          "wrap": true
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "cta-head",
+          "layout": {
+            "kind": "column",
+            "htmlTag": "header",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "cta-title",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "close.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "cta-text",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "close.text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "container",
+          "id": "cta-acoes",
+          "layout": {
+            "kind": "row",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-3"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "cta-planos",
+              "widget": {
+                "id": "button",
+                "version": "1.0.0"
+              },
+              "props": {
+                "variant": "primary",
+                "size": "lg"
+              },
+              "bindings": {
+                "label": {
+                  "source": "content",
+                  "path": "close.primary.label"
+                },
+                "href": {
+                  "source": "content",
+                  "path": "close.primary.href"
+                }
+              },
+              "motion": {
+                "hover": {
+                  "effect": "lift",
+                  "durationMs": 180,
+                  "easing": "ease-out"
+                },
+                "reducedMotion": "reduced"
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "cta-comparar",
+              "widget": {
+                "id": "button",
+                "version": "1.0.0"
+              },
+              "props": {
+                "variant": "outline",
+                "size": "lg"
+              },
+              "bindings": {
+                "label": {
+                  "source": "content",
+                  "path": "close.secondary.label"
+                },
+                "href": {
+                  "source": "content",
+                  "path": "close.secondary.href"
+                }
+              },
+              "motion": {
+                "hover": {
+                  "effect": "lift",
+                  "durationMs": 180,
+                  "easing": "ease-out"
+                },
+                "reducedMotion": "reduced"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/pages/index.astro`. O letreiro de sistemas da stack (gerado de `dadosHubFerramentas`) ficou fora do exemplo; a faixa animada é a de canais do Discord. O bento de projetos é o componente `ProjetosBento`, aqui como template global."
+}

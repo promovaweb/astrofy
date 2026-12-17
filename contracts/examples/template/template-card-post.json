@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "template-card-post",
+  "name": "Cartão de artigo do blog",
+  "description": "Cartão global usado no Loop de artigos relacionados do blog.",
+  "category": "blog",
+  "origin": {
+    "source": "site"
+  },
+  "kind": "loop-card",
+  "global": true,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "card-post-raiz",
+      "layout": {
+        "kind": "column",
+        "htmlTag": "article",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-4"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "card-post-capa",
+          "widget": {
+            "id": "image",
+            "version": "1.0.0"
+          },
+          "props": {
+            "ratio": "16-9",
+            "rounded": "xl",
+            "loading": "lazy"
+          },
+          "bindings": {
+            "src": {
+              "source": "item",
+              "field": "data.image"
+            },
+            "alt": {
+              "source": "item",
+              "field": "data.imageAlt"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "card-post-data",
+          "widget": {
+            "id": "date",
+            "version": "1.0.0"
+          },
+          "props": {
+            "format": "date-long"
+          },
+          "bindings": {
+            "value": {
+              "source": "item",
+              "field": "data.pubDate"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "card-post-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 3
+          },
+          "bindings": {
+            "text": {
+              "source": "item",
+              "field": "data.title"
+            },
+            "href": {
+              "source": "item",
+              "field": "url"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/components/blocks/blog/BlogSlide.astro`."
+}

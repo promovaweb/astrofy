@@ -1,0 +1,656 @@
+{
+  "$schema": "../../../../../../schemas/layout.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/blog/[...id]/",
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "post-hero",
+      "sectionType": "hero",
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "motion": {
+        "loop": {
+          "preset": "pixel-mosaico",
+          "pauseControl": true
+        },
+        "entrance": {
+          "preset": "fade-up-suave",
+          "staggerMs": 80
+        },
+        "reducedMotion": "static"
+      },
+      "layout": {
+        "kind": "grid",
+        "contentWidth": "full",
+        "htmlTag": "header",
+        "desktop": {
+          "columns": 2,
+          "gap": {
+            "token": "--spacing-16"
+          },
+          "align": "center"
+        },
+        "mobile": {
+          "columns": 1,
+          "gap": {
+            "token": "--spacing-10"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "post-hero-texto",
+          "layout": {
+            "kind": "column",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-6"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "post-trilha",
+              "widget": {
+                "id": "breadcrumb",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "items": {
+                  "source": "content",
+                  "path": "breadcrumb"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "post-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 1
+              },
+              "bindings": {
+                "text": {
+                  "source": "entry",
+                  "field": "data.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "post-autoria",
+              "widget": {
+                "id": "author-inline",
+                "version": "1.0.0"
+              },
+              "props": {
+                "showLinks": true
+              },
+              "bindings": {
+                "author": {
+                  "source": "entry",
+                  "field": "data.author"
+                },
+                "linksLabel": {
+                  "source": "content",
+                  "path": "author.linksLabel"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "post-capa",
+          "widget": {
+            "id": "image",
+            "version": "1.0.0"
+          },
+          "props": {
+            "ratio": "16-9",
+            "loading": "eager",
+            "priority": "high"
+          },
+          "bindings": {
+            "src": {
+              "source": "entry",
+              "field": "data.image"
+            },
+            "alt": {
+              "source": "entry",
+              "field": "data.imageAlt"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "effect": "fade-left",
+              "durationMs": 500
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "post-corpo",
+      "sectionType": "article-body",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "grid",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 12,
+          "gap": {
+            "token": "--spacing-12"
+          }
+        },
+        "mobile": {
+          "columns": 1
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "post-indice",
+          "widget": {
+            "id": "toc",
+            "version": "1.0.0"
+          },
+          "props": {
+            "variant": "sticky",
+            "depth": 3
+          },
+          "bindings": {
+            "title": {
+              "source": "content",
+              "path": "toc.title"
+            },
+            "headings": {
+              "source": "entry",
+              "field": "headings"
+            }
+          },
+          "hiddenOn": [
+            "mobile",
+            "tablet"
+          ],
+          "style": {
+            "desktop": {
+              "gridColumn": {
+                "value": "span 3"
+              }
+            }
+          },
+          "motion": {
+            "scroll": {
+              "effect": "sticky",
+              "offset": {
+                "value": "112px"
+              }
+            },
+            "reducedMotion": "reduced"
+          }
+        },
+        {
+          "nodeType": "container",
+          "id": "post-artigo",
+          "style": {
+            "desktop": {
+              "gridColumn": {
+                "value": "span 9"
+              }
+            }
+          },
+          "layout": {
+            "kind": "column",
+            "htmlTag": "article",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-10"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "post-indice-mobile",
+              "widget": {
+                "id": "toc",
+                "version": "1.0.0"
+              },
+              "props": {
+                "variant": "collapsible",
+                "depth": 3
+              },
+              "bindings": {
+                "title": {
+                  "source": "content",
+                  "path": "toc.title"
+                },
+                "headings": {
+                  "source": "entry",
+                  "field": "headings"
+                }
+              },
+              "hiddenOn": [
+                "desktop"
+              ]
+            },
+            {
+              "nodeType": "widget",
+              "id": "post-video",
+              "widget": {
+                "id": "video",
+                "version": "1.0.0"
+              },
+              "video": {
+                "provider": "youtube",
+                "videoFrom": {
+                  "source": "entry",
+                  "field": "data.youtube_url"
+                },
+                "structuredData": true
+              },
+              "bindings": {
+                "titlePrefix": {
+                  "source": "content",
+                  "path": "video.titlePrefix"
+                },
+                "title": {
+                  "source": "entry",
+                  "field": "data.title"
+                }
+              },
+              "motion": {
+                "entrance": {
+                  "effect": "fade",
+                  "durationMs": 400
+                },
+                "reducedMotion": "static"
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "post-meta",
+              "widget": {
+                "id": "post-meta",
+                "version": "1.0.0"
+              },
+              "props": {
+                "dateFormat": "date-long"
+              },
+              "bindings": {
+                "date": {
+                  "source": "entry",
+                  "field": "data.pubDate"
+                },
+                "readingTime": {
+                  "source": "entry",
+                  "field": "readingMinutes"
+                },
+                "readingTimeSuffix": {
+                  "source": "content",
+                  "path": "meta.readingTimeSuffix"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "post-markdown",
+              "widget": {
+                "id": "markdown-body",
+                "version": "1.0.0"
+              },
+              "props": {
+                "size": "lg"
+              },
+              "bindings": {
+                "body": {
+                  "source": "entry",
+                  "field": "body"
+                }
+              }
+            },
+            {
+              "nodeType": "container",
+              "id": "post-autor",
+              "sectionType": "author",
+              "style": {
+                "desktop": {
+                  "margin": {
+                    "top": {
+                      "token": "--spacing-16"
+                    }
+                  }
+                }
+              },
+              "layout": {
+                "kind": "column",
+                "desktop": {
+                  "gap": {
+                    "token": "--spacing-4"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "nodeType": "widget",
+                  "id": "post-autor-cartao",
+                  "widget": {
+                    "id": "author-card",
+                    "version": "1.0.0"
+                  },
+                  "props": {
+                    "showBio": true
+                  },
+                  "bindings": {
+                    "author": {
+                      "source": "entry",
+                      "field": "data.author"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "template",
+      "id": "post-faixa-staycloud",
+      "template": {
+        "id": "template-faixa-staycloud"
+      },
+      "name": "Faixa StayCloud global, abaixo do corpo"
+    },
+    {
+      "nodeType": "container",
+      "id": "post-planos",
+      "sectionType": "pricing",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "notes": "Aparece quando o artigo declara `formation` no frontmatter; a condição por campo da entrada fica para o registro de widgets.",
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-10"
+          },
+          "align": "center"
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "post-planos-head",
+          "layout": {
+            "kind": "column",
+            "htmlTag": "header",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "post-planos-title",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "plans.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "post-planos-text",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "plans.text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "post-planos-tabela",
+          "widget": {
+            "id": "pricing-table",
+            "version": "1.0.0"
+          },
+          "props": {
+            "columns": 3,
+            "highlight": "iamakers"
+          },
+          "bindings": {
+            "martech": {
+              "source": "shared",
+              "ref": "plano-martech"
+            },
+            "iamakers": {
+              "source": "shared",
+              "ref": "plano-ia-makers"
+            },
+            "founders": {
+              "source": "shared",
+              "ref": "plano-founders"
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 120
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "post-relacionados",
+      "sectionType": "related",
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-neutral-50"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-12"
+          },
+          "align": "center"
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "post-relacionados-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 2,
+            "underline": true
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "related.title"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "post-relacionados-loop",
+          "widget": {
+            "id": "loop",
+            "version": "1.0.0"
+          },
+          "props": {
+            "columns": 3
+          },
+          "loop": {
+            "source": {
+              "collection": "blog",
+              "filter": [
+                {
+                  "field": "data.status",
+                  "operator": "eq",
+                  "value": "published"
+                }
+              ],
+              "relatedBy": "data.tags",
+              "excludeCurrent": true,
+              "sort": [
+                {
+                  "field": "data.pubDate",
+                  "direction": "desc"
+                }
+              ],
+              "limit": 6
+            },
+            "card": {
+              "template": {
+                "id": "template-card-post"
+              }
+            }
+          },
+          "motion": {
+            "entrance": {
+              "preset": "fade-up-suave",
+              "staggerMs": 80
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "post-comunidade",
+      "sectionType": "cta",
+      "motion": {
+        "entrance": {
+          "preset": "fade-up-suave"
+        },
+        "reducedMotion": "static"
+      },
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-6"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "template",
+          "id": "post-links-bento",
+          "template": {
+            "id": "template-links-bento"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/pages/blog/[...id].astro` e `website/src/layouts/PostLayout.astro`. O corpo em Markdown entra pelo widget `markdown-body` ligado a `entry.body` (item 170), e o vídeo do frontmatter `youtube_url` pelo widget `video`, só por incorporação (item 199). Os relacionados são um Loop da coleção `blog` (item 193)."
+}

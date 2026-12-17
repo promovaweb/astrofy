@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "marquee",
+  "name": "Faixa animada",
+  "description": "Letreiro contínuo em uma ou duas linhas baseado em VitrineFaixa.astro, sempre com controle de pausa no movimento.",
+  "icon": "gallery-horizontal",
+  "category": "marketing",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/vitrine/VitrineFaixa.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "label": {
+        "type": "short-text",
+        "label": "Rótulo acessível da faixa",
+        "required": true
+      },
+      "items": {
+        "type": "list",
+        "label": "Itens da faixa",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {
+      "rows": {
+        "type": "number",
+        "label": "Linhas da faixa",
+        "required": false,
+        "default": 1,
+        "minimum": 1,
+        "maximum": 3,
+        "step": 1
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "faixa-canais-discord",
+      "name": "Faixa em duas linhas",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "rows": 2
+      },
+      "content": {
+        "label": "Canais da comunidade",
+        "items": [
+          {
+            "name": "#n8n"
+          },
+          {
+            "name": "#devops"
+          },
+          {
+            "name": "#vibe-coding"
+          }
+        ]
+      }
+    }
+  ]
+}

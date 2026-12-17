@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "link-card",
+  "name": "Cartão de link",
+  "description": "Cartão clicável com título, descrição, ícone opcional e destino interno ou externo.",
+  "icon": "external-link",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/cards/BasicCard.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "title": {
+        "type": "short-text",
+        "label": "Título do cartão",
+        "required": true
+      },
+      "text": {
+        "type": "short-text",
+        "label": "Descrição curta",
+        "required": false
+      },
+      "href": {
+        "type": "link",
+        "label": "Destino",
+        "required": true
+      }
+    },
+    "style": {
+      "icon": {
+        "type": "keyword",
+        "label": "Ícone",
+        "required": false,
+        "options": [
+          "calendar-days",
+          "arrow-up-right",
+          "book-open",
+          "message-square"
+        ]
+      },
+      "external": {
+        "type": "boolean",
+        "label": "Abrir em nova aba",
+        "required": false,
+        "default": false
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "cartao-agenda",
+      "name": "Cartão externo de agenda",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "icon": "calendar-days",
+        "external": true
+      },
+      "content": {
+        "title": "Agenda de encontros",
+        "text": "Confira os próximos eventos ao vivo.",
+        "href": "https://lu.ma/promovaweb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "breadcrumb",
+  "name": "Trilha de navegação",
+  "description": "Trilha de páginas baseada em Breadcrumbs.astro.",
+  "icon": "chevrons-right",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/Breadcrumbs.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Níveis da trilha",
+        "required": true,
+        "itemType": "link"
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "trilha-blog",
+      "name": "Trilha de artigo do blog",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "items": [
+          {
+            "label": "Início",
+            "href": "/"
+          },
+          {
+            "label": "Blog",
+            "href": "/blog/"
+          }
+        ]
+      }
+    }
+  ]
+}

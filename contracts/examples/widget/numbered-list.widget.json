@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "numbered-list",
+  "name": "Lista numerada",
+  "description": "Lista ordenada com numeração destacada para etapas e regras.",
+  "icon": "list-ordered",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/List.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Itens numerados",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "etapas-ao-vivo",
+      "name": "Regras dos encontros ao vivo",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "items": [
+          {
+            "title": "Projeto real",
+            "text": "Todo encontro parte de um repositório em produção."
+          }
+        ]
+      }
+    }
+  ]
+}

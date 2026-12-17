@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "image-magnifier",
+  "name": "Imagem com lupa",
+  "description": "Imagem interativa com lente de ampliação para inspecionar capturas de tela em detalhe.",
+  "icon": "search",
+  "category": "media",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/blocks/discord/DiscordMagnifier.tsx",
+    "runtime": "react-island",
+    "hydration": "visible"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": true
+  },
+  "props": {
+    "content": {
+      "src": {
+        "type": "media",
+        "label": "Captura de tela",
+        "required": true,
+        "requireAlt": true
+      },
+      "alt": {
+        "type": "short-text",
+        "label": "Texto alternativo",
+        "required": true
+      },
+      "width": {
+        "type": "number",
+        "label": "Largura intrínseca",
+        "required": false
+      },
+      "height": {
+        "type": "number",
+        "label": "Altura intrínseca",
+        "required": false
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "lupa-discord",
+      "name": "Captura do Discord com lupa",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "src": "/images/discord-comunidade.png",
+        "alt": "Canais ativos na comunidade da Promovaweb no Discord",
+        "width": 1400,
+        "height": 840
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "plan-card",
+  "name": "Cartão de plano",
+  "description": "Cartão comercial de assinatura tirado de HomePricing.astro, ligado ao plano compartilhado e à copy da oferta.",
+  "icon": "credit-card",
+  "category": "marketing",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/blocks/pricing/HomePricing.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "suggestedSectionType": "pricing",
+  "props": {
+    "content": {
+      "plan": {
+        "type": "object",
+        "label": "Dados do plano",
+        "help": "Referência compartilhada em src/content/shared/.",
+        "required": true
+      },
+      "audience": {
+        "type": "short-text",
+        "label": "Para quem é",
+        "required": true
+      },
+      "promise": {
+        "type": "rich-text",
+        "label": "Promessa principal",
+        "required": true
+      },
+      "gains": {
+        "type": "list",
+        "label": "Ganhos do aluno",
+        "required": true,
+        "itemType": "short-text"
+      },
+      "payment": {
+        "type": "short-text",
+        "label": "Condição de pagamento",
+        "required": true
+      },
+      "action": {
+        "type": "link",
+        "label": "Botão de contratação",
+        "required": true
+      }
+    },
+    "style": {
+      "tone": {
+        "type": "keyword",
+        "label": "Paleta do plano",
+        "required": true,
+        "default": "iamakers",
+        "options": [
+          "martech",
+          "iamakers",
+          "founders"
+        ]
+      },
+      "showFeatures": {
+        "type": "boolean",
+        "label": "Mostrar lista de entregas",
+        "required": false,
+        "default": true
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "plano-ia-makers-desktop",
+      "name": "Cartão IA Makers no desktop",
+      "variant": "iamakers",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "tone": "iamakers",
+        "showFeatures": true
+      },
+      "content": {
+        "plan": {
+          "name": "IA Makers",
+          "priceAnnual": "R$ 1.497/ano"
+        },
+        "audience": "Para quem quer dominar agentes, DevOps e Vibe Coding.",
+        "promise": "Construa e opere projetos reais com IA de ponta a ponta.",
+        "gains": [
+          "Acesso às formações gravadas",
+          "Encontros semanais ao vivo",
+          "Comunidade ativa no Discord"
+        ],
+        "payment": "Em até 12x no cartão ou à vista no PIX.",
+        "action": {
+          "label": "Assinar IA Makers",
+          "href": "/planos/ia-makers/"
+        }
+      }
+    },
+    {
+      "id": "plano-founders-mobile",
+      "name": "Cartão Founders no celular",
+      "variant": "founders",
+      "state": "default",
+      "device": "mobile",
+      "props": {
+        "tone": "founders",
+        "showFeatures": true
+      },
+      "content": {
+        "plan": {
+          "name": "Founders",
+          "priceAnnual": "R$ 3.997/ano"
+        },
+        "audience": "Para fundadores que querem acompanhamento próximo.",
+        "promise": "Arquitetura, produto e operação revisados ao vivo.",
+        "gains": [
+          "Tudo do IA Makers",
+          "Encontros quinzenais Founders",
+          "Revisão de projetos"
+        ],
+        "payment": "Assinatura anual com garantia de 7 dias.",
+        "action": {
+          "label": "Conhecer Founders",
+          "href": "/planos/founders/"
+        }
+      }
+    }
+  ]
+}

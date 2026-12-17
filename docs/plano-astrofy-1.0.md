@@ -1,6 +1,6 @@
 # Plano do Astrofy 1.0: suíte completa para sites Astro
 
-Status: aprovado pelo Luiz em 17/12/2026, com 208 escolhas e nenhum ponto em
+Status: aprovado pelo Luiz em 17/12/2026, com 209 escolhas e nenhum ponto em
 aberto. A fase 0 fecha com este aceite; o código começa na fase 1, pelos JSON
 Schemas.
 Aberto em 16/12/2026. Revisto em 17/12/2026: o Astrofy virou uma suíte
@@ -1290,6 +1290,14 @@ Escolhas do debate de 16/12/2026, uma pergunta por vez:
      pessoa revisa e envia ao suporte. Nada sai da VPS sem ação da pessoa,
      além da conferência de licença (item 134). Resolve o ponto em aberto 34.
 
+209. **Skills antes do sistema:** depois dos contratos da fase 1, as skills
+     abertas (a orquestradora `astrofy` e cerca de 20 por área, itens 38 e
+     39) viram a fase 2, antes do protótipo e de todo o código da suíte. Elas
+     escrevem specs, layout e conteúdo nos formatos dos schemas aprovados,
+     tratam a ausência do Studio (item 188) e passam por ensaio real em Claude
+     Code, Codex, Antigravity e OpenCode. A fase de API e MCP deixa de incluir
+     as skills. Escolha do Luiz em 17/12/2026.
+
 Contratos resultantes:
 
 | Contrato | Papel | Ciclo de vida |
@@ -1313,7 +1321,7 @@ Skills do Astrofy que se sobrepõem e serão fundidas com as novas:
 `astrofy-design`, `astrofy-design-system`, `astrofy-page-design`,
 `astrofy-accessibility`, `astrofy-components`, `astrofy-seo`, `astrofy-geo`,
 `astrofy-structured-data`, `astrofy-open-graph`, `astrofy-images`,
-`astrofy-internal-links`. O mapa final, skill por skill, sai na fase 15.
+`astrofy-internal-links`. O mapa final, skill por skill, sai na fase 2 (item 209).
 
 Todas as skills valem em Claude Code, Codex, Antigravity e OpenCode, com
 ensaio real em cada agente. O `skills install` passa a aceitar os quatro.
@@ -1328,22 +1336,23 @@ antes do código e passam pela aprovação do Luiz.
 | --- | --- | --- |
 | 0 | plano aprovado, ClickUp e `overview/` atualizados, stash da integração de 24/11 | |
 | 1 | JSON Schemas: núcleo, PAGESPEC, LANDINGSPEC, SITEPEC, tipos de seção, layout (`<rota>.layout.json`), registro de widgets, regras de JSON-LD, conteúdo compartilhado, manifesto de imagens, eventos, `astrofy.toml`, tabelas do D1 da suíte e do D1 do site; exemplos lidos do website; aprovação | |
-| 2 | protótipo navegável da suíte (item 79): nível da suíte, as quatro etapas do site, construtor com painéis laterais e modo de leitura, área do cliente white label; aprovação | |
-| 3 | núcleo: base no Termfy Starter Kit, repositório privado da suíte, comandos do 0.14 portados, `check`, `spec list`, `migrate`, integração Astro que gera sitemap, `llms.txt`, `_redirects` e robots | 1.0.0-dev.N |
-| 4 | licença: servidor de licenças no Cloudflare, serial, ativação por VPS, atualização assinada com volta automática, canais estável e beta | 1.0.0-dev.N |
-| 5 | servidor: `astrofy server`, instalação pelo SetupVibe, modo local, supervisor com retomada, limpeza e painel de recursos, pacote de diagnóstico, Cloudflare Tunnel, D1 da suíte, login por passkey e link mágico pelo Resend, PIN, papéis, auditoria, assistente de primeiro uso, ajuda e tour | 1.0.0-dev.N |
-| 6 | `astrofy-starter-kit` (base, kits, recursos ativáveis, eventos, botão de compra) e `astrofy-example` criado pela suíte | 1.0.0-dev.N |
-| 7 | painel do site: construtor no estilo Elementor com layout em dados, renderizador `<AstrofyLayout>`, widgets por registro de props, Loop, Formulário, Vídeo, aba Movimento, templates globais, modelos por condição, trava por página, revisões no D1, IA no elemento, seletor de templates, conversão de `.astro` à mão, editor de tema Tailwind, mapa, edição inline dentro do construtor, editor de Markdown e MDX, histórico pelo Git, idiomas, Biblioteca, Landings, Redirects, criação de página com assistente | 1.0.0-dev.N |
-| 8 | trabalho: Tarefas, Agentes em terminais, Código, Git com branch por tarefa e PR (painel e agente), suíte de testes gerados, Automações em calendário, fila e limites técnicos, portão de qualidade, dependências, hospedagem com adaptadores e deploy | 1.0.0-dev.N |
-| 9 | módulo `design`, catálogo de componentes pela Container API, revisão item a item, capturas com axe, cápsula do tempo, visualizador do Astro Kit, motor de thumbnails, camada de eventos com consentimento | 1.0.0-dev.N |
-| 10 | módulo `seo` com Composio, editor de JSON-LD, área Dados, marcas nos gráficos, sugestões por regras e pelo agente, monitoramento de produção, alertas em quatro canais, caixa de leads | 1.0.0-dev.N |
-| 11 | módulo `speed`, perfis de imagem, Open Graph automático, imagens por IA e Unsplash | 1.0.0-dev.N |
-| 12 | módulos `brand` e `copy` e área Marca | 1.0.0-dev.N |
-| 13 | gestão de projetos: Clientes, propostas com aceite, contratos, horas e orçamento, relatório mensal; área do cliente white label com início, aprovações e pedidos com triagem | 1.0.0-dev.N |
-| 14 | importação: sites externos, Astro de outros frameworks e WordPress pela API | 1.0.0-dev.N |
-| 15 | API, MCP por HTTP, MCP stdio e webhooks; skills abertas (orquestradora e cerca de 20) com ensaio real em Claude Code, Codex, Antigravity e OpenCode | 1.0.0-dev.N |
-| 16 | `astrofy-example` de ponta a ponta numa VPS real, inclusive `migrate`, `import` e um aluno de teste com serial | 1.0.0-rc.N |
-| 17 | README, CONTRIBUTING, ebook, `origens.md`, documentação no `astrofy-example`, release | 1.0.0 |
+| 2 | skills abertas (item 209): orquestradora `astrofy` e cerca de 20 por área, escrevendo nos formatos da fase 1, tratando a ausência do Studio, com ensaio real em Claude Code, Codex, Antigravity e OpenCode; aprovação | 0.15.N |
+| 3 | protótipo navegável da suíte (item 79): nível da suíte, as quatro etapas do site, construtor com painéis laterais e modo de leitura, área do cliente white label; aprovação | |
+| 4 | núcleo: base no Termfy Starter Kit, repositório privado da suíte, comandos do 0.14 portados, `check`, `spec list`, `migrate`, integração Astro que gera sitemap, `llms.txt`, `_redirects` e robots | 1.0.0-dev.N |
+| 5 | licença: servidor de licenças no Cloudflare, serial, ativação por VPS, atualização assinada com volta automática, canais estável e beta | 1.0.0-dev.N |
+| 6 | servidor: `astrofy server`, instalação pelo SetupVibe, modo local, supervisor com retomada, limpeza e painel de recursos, pacote de diagnóstico, Cloudflare Tunnel, D1 da suíte, login por passkey e link mágico pelo Resend, PIN, papéis, auditoria, assistente de primeiro uso, ajuda e tour | 1.0.0-dev.N |
+| 7 | `astrofy-starter-kit` (base, kits, recursos ativáveis, eventos, botão de compra) e `astrofy-example` criado pela suíte | 1.0.0-dev.N |
+| 8 | painel do site: construtor no estilo Elementor com layout em dados, renderizador `<AstrofyLayout>`, widgets por registro de props, Loop, Formulário, Vídeo, aba Movimento, templates globais, modelos por condição, trava por página, revisões no D1, IA no elemento, seletor de templates, conversão de `.astro` à mão, editor de tema Tailwind, mapa, edição inline dentro do construtor, editor de Markdown e MDX, histórico pelo Git, idiomas, Biblioteca, Landings, Redirects, criação de página com assistente | 1.0.0-dev.N |
+| 9 | trabalho: Tarefas, Agentes em terminais, Código, Git com branch por tarefa e PR (painel e agente), suíte de testes gerados, Automações em calendário, fila e limites técnicos, portão de qualidade, dependências, hospedagem com adaptadores e deploy | 1.0.0-dev.N |
+| 10 | módulo `design`, catálogo de componentes pela Container API, revisão item a item, capturas com axe, cápsula do tempo, visualizador do Astro Kit, motor de thumbnails, camada de eventos com consentimento | 1.0.0-dev.N |
+| 11 | módulo `seo` com Composio, editor de JSON-LD, área Dados, marcas nos gráficos, sugestões por regras e pelo agente, monitoramento de produção, alertas em quatro canais, caixa de leads | 1.0.0-dev.N |
+| 12 | módulo `speed`, perfis de imagem, Open Graph automático, imagens por IA e Unsplash | 1.0.0-dev.N |
+| 13 | módulos `brand` e `copy` e área Marca | 1.0.0-dev.N |
+| 14 | gestão de projetos: Clientes, propostas com aceite, contratos, horas e orçamento, relatório mensal; área do cliente white label com início, aprovações e pedidos com triagem | 1.0.0-dev.N |
+| 15 | importação: sites externos, Astro de outros frameworks e WordPress pela API | 1.0.0-dev.N |
+| 16 | API, MCP por HTTP, MCP stdio e webhooks; ensaio das skills contra o Studio real | 1.0.0-dev.N |
+| 17 | `astrofy-example` de ponta a ponta numa VPS real, inclusive `migrate`, `import` e um aluno de teste com serial | 1.0.0-rc.N |
+| 18 | README, CONTRIBUTING, ebook, `origens.md`, documentação no `astrofy-example`, release | 1.0.0 |
 
 Cada fase abre uma spec em `specs/` e uma tarefa na lista `astrofy` do
 ClickUp.
@@ -1377,6 +1386,7 @@ nos itens para o histórico; vale a escolha da direita.
 | 168 | estilo livre sem aviso | aviso no construtor, trava só o grave (182) |
 | 115 | PageSpeed antes do merge | desempenho medido depois do deploy (178) |
 | 105, 140 | agentes em paralelo por site | uma tarefa por vez por site, fila (176) |
+| fases | skills na fase de API e MCP, depois do sistema | skills na fase 2, logo depois dos contratos (209) |
 
 ## Pontos em aberto
 

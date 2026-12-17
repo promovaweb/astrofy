@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "check-list",
+  "name": "Lista de verificação",
+  "description": "Lista de benefícios ou tópicos com ícone de confirmação.",
+  "icon": "check-square",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/List.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Tópicos confirmados",
+        "required": true,
+        "itemType": "short-text"
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "topicos-webinar",
+      "name": "Tópicos do webinar",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "items": [
+          "Configuração do terminal",
+          "Orquestração de agentes no dia a dia"
+        ]
+      }
+    }
+  ]
+}

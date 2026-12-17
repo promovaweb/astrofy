@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "template-projetos-bento",
+  "name": "Bento de projetos open source",
+  "description": "Bloco global que apresenta os projetos abertos da Promovaweb na Home e em portais.",
+  "category": "features",
+  "origin": {
+    "source": "site"
+  },
+  "kind": "block",
+  "global": true,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "projetos-bento-raiz",
+      "layout": {
+        "kind": "column",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-8"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "projetos-bento-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 2
+          },
+          "bindings": {
+            "text": {
+              "source": "shared",
+              "ref": "projetos-promovaweb",
+              "path": "title"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "projetos-bento-texto",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "text": {
+              "source": "shared",
+              "ref": "projetos-promovaweb",
+              "path": "text"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "projetos-bento-lista",
+          "widget": {
+            "id": "icon-link-list",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "label": {
+              "source": "shared",
+              "ref": "projetos-promovaweb",
+              "path": "label"
+            },
+            "items": {
+              "source": "shared",
+              "ref": "projetos-promovaweb",
+              "path": "items"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/components/blocks/ProjetosBento.astro`."
+}

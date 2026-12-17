@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "pricing-table",
+  "name": "Tabela de preços",
+  "description": "Comparativo de planos em colunas baseado em PricingTable.astro.",
+  "icon": "table",
+  "category": "marketing",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/pricing-tables/PricingTable.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "suggestedSectionType": "pricing",
+  "props": {
+    "content": {
+      "martech": {
+        "type": "object",
+        "label": "Plano Martech",
+        "required": true
+      },
+      "iamakers": {
+        "type": "object",
+        "label": "Plano IA Makers",
+        "required": true
+      },
+      "founders": {
+        "type": "object",
+        "label": "Plano Founders",
+        "required": true
+      }
+    },
+    "style": {
+      "columns": {
+        "type": "number",
+        "label": "Número de colunas",
+        "required": false,
+        "default": 3,
+        "minimum": 2,
+        "maximum": 4,
+        "step": 1
+      },
+      "highlight": {
+        "type": "keyword",
+        "label": "Plano em destaque",
+        "required": false,
+        "default": "iamakers",
+        "options": [
+          "martech",
+          "iamakers",
+          "founders"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "tres-planos",
+      "name": "Comparativo com três planos",
+      "variant": "iamakers",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "columns": 3,
+        "highlight": "iamakers"
+      },
+      "content": {
+        "martech": {
+          "name": "Martech"
+        },
+        "iamakers": {
+          "name": "IA Makers"
+        },
+        "founders": {
+          "name": "Founders"
+        }
+      }
+    }
+  ]
+}

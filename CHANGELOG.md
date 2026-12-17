@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.14.12] - 2026-12-17
+
+- Acrescenta aos contratos do Astrofy Studio 1.0 o schema do layout (`<rota>.layout.json`), com containers, widgets e templates de ids estáveis, texto só por ligação ao conteúdo, estilo por aparelho sem CSS guardado, Movimento com versão reduzida, Loop, Formulário e vídeo por incorporação.
+- Acrescenta os registros de widget (props nas abas Conteúdo e Estilo, capacidades e exemplos para o catálogo) e de template (bloco, cabeçalho, rodapé, modelo de página e cartão de Loop, com condições de exibição por rota), com 31 widgets e 8 templates de exemplo.
+- Registra no plano o item 209: as skills abertas viram a fase 2, logo depois dos contratos e antes do sistema, e as fases seguintes passam a ir de 3 a 18.
+
 ## [0.14.11] - 2026-12-17
 
 - Inicia a fase 1 do Astrofy Studio 1.0 com os contratos em `contracts/`: JSON Schemas do núcleo comum, da PAGESPEC, da LANDINGSPEC e da SITEPEC, exemplos tirados de páginas e sitespecs reais do website e o teste `tests/contracts-1.0.test.mjs`. O núcleo é composto por `allOf`, a rota dinâmica do Astro vale só nos modelos de coleção e a LANDINGSPEC registra oferta, tráfego, conversão, experimentos sem A/B e fim de campanha.

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "loop",
+  "name": "Loop de coleção",
+  "description": "Widget especial de consulta estática a uma Content Collection no build (item 193), repetindo um cartão por item.",
+  "icon": "repeat",
+  "category": "data",
+  "origin": {
+    "source": "builtin"
+  },
+  "component": {
+    "path": "@promovaweb/astrofy-widgets/Loop.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "loop",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {},
+    "style": {
+      "display": {
+        "type": "keyword",
+        "label": "Formato de exibição",
+        "required": false,
+        "default": "grid",
+        "options": [
+          "grid",
+          "list",
+          "carousel",
+          "slider"
+        ]
+      },
+      "columns": {
+        "type": "number",
+        "label": "Colunas na grade",
+        "required": false,
+        "default": 3,
+        "minimum": 1,
+        "maximum": 6,
+        "step": 1
+      },
+      "autoplay": {
+        "type": "boolean",
+        "label": "Avanço automático",
+        "required": false,
+        "default": false
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "loop-grade-blog",
+      "name": "Grade de artigos do blog",
+      "variant": "grid",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "display": "grid",
+        "columns": 3
+      },
+      "content": {}
+    },
+    {
+      "id": "loop-carrossel-depoimentos",
+      "name": "Carrossel de depoimentos",
+      "variant": "carousel",
+      "state": "default",
+      "device": "mobile",
+      "props": {
+        "display": "carousel",
+        "autoplay": true
+      },
+      "content": {}
+    }
+  ]
+}

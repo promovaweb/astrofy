@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "template-card-depoimento",
+  "name": "Cartão de depoimento",
+  "description": "Cartão global usado no Loop de depoimentos de alunos.",
+  "category": "testimonials",
+  "origin": {
+    "source": "site"
+  },
+  "kind": "loop-card",
+  "global": true,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "card-depoimento-raiz",
+      "layout": {
+        "kind": "column",
+        "htmlTag": "article",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-4"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-surface"
+          },
+          "borderRadius": {
+            "token": "--radius-2xl"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-6"
+            },
+            "right": {
+              "token": "--spacing-6"
+            },
+            "bottom": {
+              "token": "--spacing-6"
+            },
+            "left": {
+              "token": "--spacing-6"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "card-depoimento-texto",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "text": {
+              "source": "item",
+              "field": "data.quote"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "card-depoimento-autor",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 3,
+            "size": "sm"
+          },
+          "bindings": {
+            "text": {
+              "source": "item",
+              "field": "data.author"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/components/blocks/testimonials/GlobalTestimonials.astro`."
+}

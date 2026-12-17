@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "icon-list",
+  "name": "Lista com ícones",
+  "description": "Lista de metadados curtos acompanhados de ícones, em linha ou empilhada.",
+  "icon": "list-checks",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/List.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Itens com ícone",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {
+      "inline": {
+        "type": "boolean",
+        "label": "Exibir em linha",
+        "required": false,
+        "default": false
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "meta-webinar-inline",
+      "name": "Metadados em linha",
+      "variant": "inline",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "inline": true
+      },
+      "content": {
+        "items": [
+          {
+            "icon": "calendar",
+            "text": "Quinta-feira, 19h"
+          },
+          {
+            "icon": "clock",
+            "text": "90 minutos"
+          }
+        ]
+      }
+    }
+  ]
+}

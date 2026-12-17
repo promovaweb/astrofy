@@ -1,0 +1,515 @@
+{
+  "$schema": "../../../../../../schemas/layout.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "landing",
+  "route": "/webinars/developer-workspace/",
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "cabecalho",
+      "name": "ResourceHeader com pixels",
+      "sectionType": "hero",
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-primary-950"
+          },
+          "color": {
+            "token": "--color-white"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "motion": {
+        "loop": {
+          "preset": "pixel-mosaico",
+          "pauseControl": true
+        },
+        "entrance": {
+          "effect": "fade-up",
+          "durationMs": 600,
+          "staggerMs": 80
+        },
+        "reducedMotion": "static"
+      },
+      "layout": {
+        "kind": "column",
+        "contentWidth": "full",
+        "htmlTag": "header",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-4"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "cabecalho-trilha",
+          "widget": {
+            "id": "breadcrumb",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "items": {
+              "source": "content",
+              "path": "header.breadcrumb"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "cabecalho-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 1
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "header.title"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "cabecalho-texto",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "props": {
+            "size": "lg"
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "header.text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "detalhe",
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        }
+      },
+      "layout": {
+        "kind": "grid",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 12,
+          "gap": {
+            "token": "--spacing-12"
+          }
+        },
+        "mobile": {
+          "columns": 1,
+          "gap": {
+            "token": "--spacing-8"
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "detalhe-conteudo",
+          "style": {
+            "desktop": {
+              "gridColumn": {
+                "value": "span 7"
+              }
+            }
+          },
+          "layout": {
+            "kind": "column",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-6"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "detalhe-imagem",
+              "widget": {
+                "id": "image",
+                "version": "1.0.0"
+              },
+              "props": {
+                "ratio": "16-9",
+                "rounded": "3xl"
+              },
+              "bindings": {
+                "src": {
+                  "source": "content",
+                  "path": "details.image.src"
+                },
+                "alt": {
+                  "source": "content",
+                  "path": "details.image.alt"
+                },
+                "width": {
+                  "source": "content",
+                  "path": "details.image.width"
+                },
+                "height": {
+                  "source": "content",
+                  "path": "details.image.height"
+                }
+              },
+              "motion": {
+                "entrance": {
+                  "effect": "zoom-in",
+                  "durationMs": 500
+                },
+                "reducedMotion": "static"
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "detalhe-meta",
+              "widget": {
+                "id": "icon-list",
+                "version": "1.0.0"
+              },
+              "props": {
+                "inline": true
+              },
+              "bindings": {
+                "items": {
+                  "source": "content",
+                  "path": "details.meta"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "detalhe-topicos-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "details.topicsTitle"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "detalhe-topicos",
+              "widget": {
+                "id": "check-list",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "items": {
+                  "source": "content",
+                  "path": "details.topics"
+                }
+              },
+              "motion": {
+                "entrance": {
+                  "preset": "fade-up-suave",
+                  "staggerMs": 40
+                },
+                "reducedMotion": "static"
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "detalhe-apresentadores-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "details.presentersTitle"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "detalhe-apresentadores",
+              "widget": {
+                "id": "presenter-list",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "items": {
+                  "source": "content",
+                  "path": "details.presenters"
+                }
+              },
+              "motion": {
+                "entrance": {
+                  "preset": "fade-up-suave"
+                },
+                "reducedMotion": "static"
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "container",
+          "id": "inscricao",
+          "htmlId": "inscricao",
+          "sectionType": "form",
+          "style": {
+            "desktop": {
+              "gridColumn": {
+                "value": "span 5"
+              },
+              "padding": {
+                "top": {
+                  "token": "--spacing-8"
+                },
+                "right": {
+                  "token": "--spacing-8"
+                },
+                "bottom": {
+                  "token": "--spacing-8"
+                },
+                "left": {
+                  "token": "--spacing-8"
+                }
+              },
+              "borderRadius": {
+                "token": "--radius-3xl"
+              },
+              "boxShadow": {
+                "token": "--shadow-xl"
+              }
+            },
+            "mobile": {
+              "order": -1
+            }
+          },
+          "motion": {
+            "scroll": {
+              "effect": "sticky",
+              "offset": {
+                "value": "96px"
+              }
+            },
+            "reducedMotion": "reduced"
+          },
+          "layout": {
+            "kind": "column",
+            "htmlTag": "aside",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "inscricao-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "form.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "inscricao-texto",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "form.text"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "inscricao-formulario",
+              "widget": {
+                "id": "form",
+                "version": "1.0.0"
+              },
+              "props": {
+                "layout": "stacked"
+              },
+              "form": {
+                "conversion": {
+                  "eventName": "inscricao_webinar"
+                },
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "required": true,
+                    "label": {
+                      "source": "content",
+                      "path": "form.fields.name.label"
+                    },
+                    "placeholder": {
+                      "source": "content",
+                      "path": "form.fields.name.placeholder"
+                    },
+                    "validation": {
+                      "minLength": 2,
+                      "maxLength": 120,
+                      "message": {
+                        "source": "content",
+                        "path": "form.fields.name.required"
+                      }
+                    }
+                  },
+                  {
+                    "name": "email",
+                    "type": "email",
+                    "required": true,
+                    "label": {
+                      "source": "content",
+                      "path": "form.fields.email.label"
+                    },
+                    "placeholder": {
+                      "source": "content",
+                      "path": "form.fields.email.placeholder"
+                    },
+                    "validation": {
+                      "message": {
+                        "source": "content",
+                        "path": "form.fields.email.invalid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "phone",
+                    "type": "tel",
+                    "required": true,
+                    "label": {
+                      "source": "content",
+                      "path": "form.fields.phone.label"
+                    },
+                    "validation": {
+                      "mask": "(99) 99999-9999",
+                      "message": {
+                        "source": "content",
+                        "path": "form.fields.phone.invalid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "consent",
+                    "type": "consent",
+                    "required": true,
+                    "label": {
+                      "source": "content",
+                      "path": "form.fields.consent.label"
+                    }
+                  },
+                  {
+                    "name": "mauticTag",
+                    "type": "hidden",
+                    "required": false,
+                    "value": "webinar-dev-workspace"
+                  }
+                ],
+                "submitLabel": {
+                  "source": "content",
+                  "path": "form.submit"
+                },
+                "messages": {
+                  "success": {
+                    "source": "content",
+                    "path": "form.success"
+                  },
+                  "error": {
+                    "source": "content",
+                    "path": "form.error"
+                  }
+                },
+                "spam": {
+                  "turnstile": {
+                    "siteKeyRef": "TURNSTILE_SITE_KEY",
+                    "secretKeyRef": "TURNSTILE_SECRET_KEY",
+                    "appearance": "managed"
+                  },
+                  "honeypot": {
+                    "fieldName": "website"
+                  }
+                }
+              },
+              "motion": {
+                "entrance": {
+                  "effect": "fade-left",
+                  "durationMs": 500,
+                  "delayMs": 150
+                },
+                "reducedMotion": "static"
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "inscricao-confianca",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "props": {
+                "icon": "shield-check",
+                "size": "sm"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "form.trust"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/pages/webinars/[slug].astro` com `website/src/content/webinars/developer-workspace.md` e `LeadCaptureForm.astro`. No celular o formulário sobe para o topo, como no experimento `formulario-acima-da-dobra` da LANDINGSPEC. O consentimento LGPD e o Turnstile são acréscimos do item 194."
+}

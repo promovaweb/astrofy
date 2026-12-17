@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "markdown-body",
+  "name": "Corpo em Markdown",
+  "description": "Renderiza o corpo em Markdown de uma entrada de coleção num modelo de coleção (item 170).",
+  "icon": "file-text",
+  "category": "content",
+  "origin": {
+    "source": "builtin"
+  },
+  "component": {
+    "path": "@promovaweb/astrofy-widgets/MarkdownBody.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "suggestedSectionType": "article-body",
+  "props": {
+    "content": {
+      "body": {
+        "type": "rich-text",
+        "label": "Corpo Markdown",
+        "required": true
+      }
+    },
+    "style": {
+      "size": {
+        "type": "keyword",
+        "label": "Escala de prosa",
+        "required": false,
+        "default": "base",
+        "options": [
+          "sm",
+          "base",
+          "lg"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "artigo-longo",
+      "name": "Prosa de artigo no desktop",
+      "variant": "lg",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "size": "lg"
+      },
+      "content": {
+        "body": "## Primeiros passos\n\nConfigure o projeto pela raiz do repositório."
+      }
+    }
+  ]
+}

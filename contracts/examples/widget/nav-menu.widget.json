@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "nav-menu",
+  "name": "Menu de navegação",
+  "description": "Links principais de navegação do site com recolhimento responsivo, baseado em NavigationBar.astro.",
+  "icon": "menu",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/NavigationBar.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Itens de navegação",
+        "required": true,
+        "itemType": "link"
+      }
+    },
+    "style": {
+      "density": {
+        "type": "keyword",
+        "label": "Densidade",
+        "required": false,
+        "default": "default",
+        "options": [
+          "default",
+          "compact"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "menu-principal",
+      "name": "Navegação horizontal no desktop",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "density": "default"
+      },
+      "content": {
+        "items": [
+          {
+            "label": "Planos",
+            "href": "/planos/"
+          },
+          {
+            "label": "Formações",
+            "href": "/formacoes/"
+          },
+          {
+            "label": "Blog",
+            "href": "/blog/"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/template.schema.json",
+  "title": "Registro de template do Astrofy 1.0",
+  "description": "Arquivo src/content/templates/<id>.json de um template salvo (itens 157, 184, 196 e 197): conjunto de containers e widgets reutilizável como bloco, cabeçalho, rodapé, modelo de página ou cartão de Loop. A árvore reutiliza os $defs de layout.schema.json sem duplicar regras.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "id",
+    "version",
+    "name",
+    "description",
+    "category",
+    "origin",
+    "kind",
+    "global",
+    "tree"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Endereço do schema usado pelo editor, opcional.",
+      "type": "string"
+    },
+    "contractVersion": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+    },
+    "id": {
+      "description": "Id único do template, citado em template.id no layout e em templates nas specs.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+    },
+    "version": {
+      "description": "Versão semântica do template.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/semver"
+    },
+    "name": {
+      "description": "Nome do template exibido na gaveta e na lista de modelos do construtor.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "description": "Descrição curta do uso do template.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "category": {
+      "description": "Categoria do template na gaveta do construtor (item 157).",
+      "enum": [
+        "hero",
+        "header",
+        "footer",
+        "pricing",
+        "faq",
+        "testimonials",
+        "blog",
+        "cta",
+        "features",
+        "cards",
+        "landing",
+        "page",
+        "other"
+      ]
+    },
+    "origin": {
+      "$ref": "#/$defs/origin"
+    },
+    "thumbnail": {
+      "$ref": "#/$defs/thumbnail"
+    },
+    "kind": {
+      "description": "Tipo do template: block (seção para a gaveta), header (cabeçalho), footer (rodapé), page (modelo de página) ou loop-card (cartão de Loop).",
+      "enum": [
+        "block",
+        "header",
+        "footer",
+        "page",
+        "loop-card"
+      ]
+    },
+    "global": {
+      "description": "true quando o template é global por referência (item 196): editar muda todas as páginas que o referenciam.",
+      "type": "boolean"
+    },
+    "tree": {
+      "description": "Árvore do template em containers, widgets e instâncias de template, seguindo exatamente as regras de layout.schema.json.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/rootNode"
+      }
+    },
+    "displayConditions": {
+      "$ref": "#/$defs/displayConditions"
+    },
+    "sampleContent": {
+      "$ref": "#/$defs/sampleContent"
+    },
+    "notes": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "header",
+              "footer",
+              "page"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "displayConditions": true
+        },
+        "required": [
+          "displayConditions"
+        ]
+      },
+      "else": {
+        "not": {
+          "properties": {
+            "displayConditions": true
+          },
+          "required": [
+            "displayConditions"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "origin": {
+      "description": "Origem do template: de fábrica do Astrofy (builtin), de um kit (kit) ou do próprio site (site).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "description": "builtin para templates de fábrica do Astrofy, kit para templates de um kit e site para templates próprios do site.",
+          "enum": [
+            "builtin",
+            "kit",
+            "site"
+          ]
+        },
+        "kitId": {
+          "description": "Id do kit de origem. Obrigatório quando source é kit e proibido nos demais.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "kit"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kitId": true
+            },
+            "required": [
+              "kitId"
+            ]
+          },
+          "else": {
+            "not": {
+              "properties": {
+                "kitId": true
+              },
+              "required": [
+                "kitId"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "thumbnail": {
+      "description": "Miniatura exibida na gaveta do construtor (item 157).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "alt"
+      ],
+      "properties": {
+        "path": {
+          "description": "Caminho da imagem de miniatura no repositório ou pacote.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "alt": {
+          "description": "Texto alternativo descrevendo o layout mostrado na miniatura.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "routePrefix": {
+      "description": "Prefixo de rota terminado em /*, como /docs/* ou /herdrfy/*.",
+      "type": "string",
+      "pattern": "^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+\\*$"
+    },
+    "conditionEntireSite": {
+      "description": "Aplica o template ao site inteiro.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa a condição para o site inteiro.",
+          "const": "entire-site"
+        }
+      }
+    },
+    "conditionRoutePrefix": {
+      "description": "Aplica o template a todas as rotas sob um prefixo, como /docs/*.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "prefix"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa a condição para prefixo de rota.",
+          "const": "route-prefix"
+        },
+        "prefix": {
+          "$ref": "#/$defs/routePrefix"
+        }
+      }
+    },
+    "conditionCollection": {
+      "description": "Aplica o template a todas as rotas de uma Content Collection, como blog.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "collection"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa a condição para coleção.",
+          "const": "collection"
+        },
+        "collection": {
+          "description": "Nome da Content Collection alvo.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        }
+      }
+    },
+    "conditionLandings": {
+      "description": "Aplica o template a todas as landings do site.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa a condição para landings.",
+          "const": "landings"
+        }
+      }
+    },
+    "conditionRoutes": {
+      "description": "Aplica o template a uma lista explícita de rotas escolhidas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "routes"
+      ],
+      "properties": {
+        "type": {
+          "description": "Fixa a condição para páginas escolhidas.",
+          "const": "routes"
+        },
+        "routes": {
+          "description": "Rotas alcançadas pela regra.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/specRoute"
+          }
+        }
+      }
+    },
+    "displayConditionRule": {
+      "description": "Uma regra de inclusão ou exceção de exibição por rota (item 197).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/conditionEntireSite"
+        },
+        {
+          "$ref": "#/$defs/conditionRoutePrefix"
+        },
+        {
+          "$ref": "#/$defs/conditionCollection"
+        },
+        {
+          "$ref": "#/$defs/conditionLandings"
+        },
+        {
+          "$ref": "#/$defs/conditionRoutes"
+        }
+      ]
+    },
+    "displayConditions": {
+      "description": "Condições de exibição de cabeçalho, rodapé e modelo de página (item 197), como no Theme Builder do Elementor. A condição mais específica vence; priority desempatada do maior para o menor.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "priority",
+        "include"
+      ],
+      "properties": {
+        "priority": {
+          "description": "Prioridade numérica para desempate entre condições de mesma especificidade (maior número vence).",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "include": {
+          "description": "Regras de rotas onde o template entra.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/displayConditionRule"
+          }
+        },
+        "exclude": {
+          "description": "Exceções que retiram o template mesmo quando uma regra de include casa.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/displayConditionRule"
+          }
+        }
+      }
+    },
+    "sampleContent": {
+      "description": "Conteúdo de exemplo inserido junto com o template da gaveta e marcado para troca pelo editor (item 157).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "placeholder",
+        "locale",
+        "data"
+      ],
+      "properties": {
+        "placeholder": {
+          "description": "Sempre true para indicar que o texto precisa ser trocado antes da publicação.",
+          "const": true
+        },
+        "locale": {
+          "description": "Idioma do conteúdo de exemplo.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "data": {
+          "description": "Estrutura de dados de exemplo correspondente às ligações content da árvore do template.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

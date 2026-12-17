@@ -1,0 +1,88 @@
+{
+  "title": "Webinar Developer Workspace: VS Code, Orca Build e ClickUp",
+  "description": "Um webinar sobre montar o Developer Workspace: VS Code configurado, Orca Build com múltiplos agentes e ClickUp como painel de controle do ecossistema.",
+  "header": {
+    "title": "Webinar Developer Workspace: VS Code, Orca Build e ClickUp",
+    "text": "Um webinar sobre montar o Developer Workspace: VS Code configurado, Orca Build com múltiplos agentes e ClickUp como painel de controle do ecossistema.",
+    "breadcrumb": [
+      {
+        "label": "Webinars",
+        "href": "/webinars/"
+      },
+      {
+        "label": "Webinar Developer Workspace"
+      }
+    ]
+  },
+  "details": {
+    "image": {
+      "src": "/webinars/imersao-developer-workspace.png",
+      "alt": "Webinar Developer Workspace: VS Code, Orca Build e ClickUp",
+      "width": 1200,
+      "height": 675
+    },
+    "meta": [
+      {
+        "icon": "calendar-days",
+        "text": "31 de julho de 2026 às 14h"
+      },
+      {
+        "icon": "clock",
+        "text": "2h30 de duração"
+      }
+    ],
+    "topicsTitle": "O que vamos abordar",
+    "topics": [
+      "VS Code como ecossistema de desenvolvimento",
+      "Configuração e extensões no Mac e no Windows",
+      "Git e GitHub dentro do VS Code",
+      "VS Code Remote Development",
+      "Conexão direta com a VPS",
+      "Tmux dentro do terminal remoto do VS Code",
+      "Introdução ao Orca Build",
+      "Criação e execução de especificações",
+      "Orquestração de múltiplos agentes",
+      "ClickUp como painel central do workspace",
+      "Gestão de VPS, agentes, sites e documentação",
+      "Automações e integração entre tarefas e agentes",
+      "Acompanhamento local, remoto e pelo celular",
+      "Comparação dos fluxos e encerramento"
+    ],
+    "presentersTitle": "Apresentadores",
+    "presenters": [
+      {
+        "name": "Promovaweb",
+        "role": "Treinamento e mentoria de automação de marketing",
+        "image": "/webinars/promovaweb-avatar.jpg",
+        "bio": "Treinamento e mentoria de automação de marketing com n8n, Mautic, Typebot, Chatwoot e outras ferramentas do ecossistema."
+      }
+    ]
+  },
+  "form": {
+    "title": "Garanta sua vaga",
+    "text": "Preencha os dados abaixo para se inscrever em Webinar Developer Workspace: VS Code, Orca Build e ClickUp.",
+    "fields": {
+      "name": {
+        "label": "Nome completo",
+        "placeholder": "Ex: João Silva",
+        "required": "Informe o seu nome."
+      },
+      "email": {
+        "label": "E-mail",
+        "placeholder": "joao@empresa.com",
+        "invalid": "Informe um e-mail válido."
+      },
+      "phone": {
+        "label": "Celular",
+        "invalid": "Informe o celular com DDD."
+      },
+      "consent": {
+        "label": "Aceito receber o link do webinar e os avisos da Promovaweb por e-mail."
+      }
+    },
+    "submit": "Confirmar inscrição",
+    "trust": "Seus dados servem apenas para o envio do link deste webinar",
+    "success": "Inscrição confirmada. O link chega no seu e-mail.",
+    "error": "Não conseguimos registrar a inscrição. Tente de novo em alguns minutos."
+  }
+}

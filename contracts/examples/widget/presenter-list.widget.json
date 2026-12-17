@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "presenter-list",
+  "name": "Lista de apresentadores",
+  "description": "Grupo de apresentadores com avatar, nome e papel baseado em AvatarGroup.astro.",
+  "icon": "users",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/AvatarGroup.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "items": {
+        "type": "list",
+        "label": "Apresentadores",
+        "required": true,
+        "itemType": "object"
+      }
+    },
+    "style": {}
+  },
+  "examples": [
+    {
+      "id": "apresentadores-webinar",
+      "name": "Apresentadores do webinar",
+      "state": "default",
+      "device": "desktop",
+      "content": {
+        "items": [
+          {
+            "name": "Luiz Eduardo",
+            "role": "Fundador da Promovaweb"
+          }
+        ]
+      }
+    }
+  ]
+}

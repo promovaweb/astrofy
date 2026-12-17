@@ -1,0 +1,166 @@
+{
+  "$schema": "../../schemas/template.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "header-site-principal",
+  "name": "Cabeçalho principal do site",
+  "description": "Barra de navegação global da Promovaweb aplicada ao site inteiro, exceto landings.",
+  "category": "header",
+  "origin": {
+    "source": "site"
+  },
+  "thumbnail": {
+    "path": "src/content/templates/thumbs/header-site-principal.png",
+    "alt": "Cabeçalho horizontal com logo à esquerda, menu central e ações à direita"
+  },
+  "kind": "header",
+  "global": true,
+  "displayConditions": {
+    "priority": 10,
+    "include": [
+      {
+        "type": "entire-site"
+      }
+    ],
+    "exclude": [
+      {
+        "type": "landings"
+      }
+    ]
+  },
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "header-principal-bar",
+      "name": "Barra principal do cabeçalho",
+      "layout": {
+        "kind": "row",
+        "contentWidth": "boxed",
+        "htmlTag": "header",
+        "desktop": {
+          "justify": "between",
+          "align": "center",
+          "gap": {
+            "token": "--spacing-6"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-surface"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-4"
+            },
+            "bottom": {
+              "token": "--spacing-4"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "header-logo",
+          "widget": {
+            "id": "site-logo",
+            "version": "1.0.0"
+          },
+          "props": {
+            "variant": "full"
+          },
+          "bindings": {
+            "href": {
+              "source": "shared",
+              "ref": "navegacao-principal",
+              "path": "logo.href"
+            },
+            "label": {
+              "source": "shared",
+              "ref": "navegacao-principal",
+              "path": "logo.label"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "header-nav",
+          "widget": {
+            "id": "nav-menu",
+            "version": "1.0.0"
+          },
+          "props": {
+            "density": "default"
+          },
+          "bindings": {
+            "items": {
+              "source": "shared",
+              "ref": "navegacao-principal",
+              "path": "items"
+            }
+          }
+        },
+        {
+          "nodeType": "container",
+          "id": "header-acoes",
+          "layout": {
+            "kind": "row",
+            "desktop": {
+              "align": "center",
+              "gap": {
+                "token": "--spacing-3"
+              }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "header-tema",
+              "widget": {
+                "id": "theme-switcher",
+                "version": "1.0.0"
+              },
+              "props": {
+                "size": "md"
+              },
+              "bindings": {
+                "label": {
+                  "source": "shared",
+                  "ref": "navegacao-principal",
+                  "path": "themeLabel"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "header-cta",
+              "widget": {
+                "id": "button",
+                "version": "1.0.0"
+              },
+              "props": {
+                "variant": "primary",
+                "size": "sm"
+              },
+              "bindings": {
+                "label": {
+                  "source": "shared",
+                  "ref": "navegacao-principal",
+                  "path": "cta.label"
+                },
+                "href": {
+                  "source": "shared",
+                  "ref": "navegacao-principal",
+                  "path": "cta.href"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "Origem: `website/src/components/ui/NavigationBar.astro`."
+}

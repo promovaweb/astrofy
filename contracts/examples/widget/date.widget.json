@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "date",
+  "name": "Data formatada",
+  "description": "Exibe uma data ISO formatada conforme o idioma da página.",
+  "icon": "calendar",
+  "category": "content",
+  "origin": {
+    "source": "builtin"
+  },
+  "component": {
+    "path": "@promovaweb/astrofy-widgets/Date.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "value": {
+        "type": "date",
+        "label": "Data",
+        "required": true
+      }
+    },
+    "style": {
+      "format": {
+        "type": "keyword",
+        "label": "Formato",
+        "required": false,
+        "default": "date-long",
+        "options": [
+          "date-short",
+          "date-long",
+          "relative"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "data-longa",
+      "name": "Data por extenso",
+      "variant": "date-long",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "format": "date-long"
+      },
+      "content": {
+        "value": "2026-12-17"
+      }
+    }
+  ]
+}

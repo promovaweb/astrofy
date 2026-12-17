@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "heading",
+  "name": "Título",
+  "description": "Cabeçalho semântico de H1 a H6 com escala tipográfica e destaque opcional.",
+  "icon": "heading",
+  "category": "typography",
+  "origin": {
+    "source": "builtin"
+  },
+  "component": {
+    "path": "@promovaweb/astrofy-widgets/Heading.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "text": {
+        "type": "short-text",
+        "label": "Texto do título",
+        "help": "Texto principal exibido no cabeçalho.",
+        "required": true
+      },
+      "href": {
+        "type": "link",
+        "label": "Link do título",
+        "help": "Destino opcional quando o título leva para outra página.",
+        "required": false
+      }
+    },
+    "style": {
+      "level": {
+        "type": "number",
+        "label": "Nível HTML",
+        "help": "Tag de cabeçalho de 1 a 6.",
+        "required": false,
+        "default": 2,
+        "minimum": 1,
+        "maximum": 6,
+        "step": 1
+      },
+      "size": {
+        "type": "keyword",
+        "label": "Escala visual",
+        "help": "Tamanho visual independente do nível semântico.",
+        "required": false,
+        "default": "lg",
+        "options": [
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "display"
+        ]
+      },
+      "underline": {
+        "type": "boolean",
+        "label": "Sublinhado de destaque",
+        "required": false,
+        "default": false
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "hero-display",
+      "name": "Título principal no desktop",
+      "variant": "display",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "level": 1,
+        "size": "display"
+      },
+      "content": {
+        "text": "Aprenda vendo ser feito ao vivo"
+      }
+    },
+    {
+      "id": "secao-sublinhada-mobile",
+      "name": "Título de seção no celular",
+      "variant": "section",
+      "state": "default",
+      "device": "mobile",
+      "props": {
+        "level": 2,
+        "underline": true
+      },
+      "content": {
+        "text": "Artigos relacionados"
+      }
+    }
+  ]
+}

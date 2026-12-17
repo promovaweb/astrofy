@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "author-card",
+  "name": "Cartão do autor",
+  "description": "Bloco completo de autoria ao final do artigo baseado em AuthorSection.astro.",
+  "icon": "id-card",
+  "category": "content",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/AuthorSection.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "suggestedSectionType": "author",
+  "props": {
+    "content": {
+      "author": {
+        "type": "object",
+        "label": "Autor",
+        "required": true
+      }
+    },
+    "style": {
+      "showBio": {
+        "type": "boolean",
+        "label": "Exibir biografia",
+        "required": false,
+        "default": true
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "cartao-luiz",
+      "name": "Cartão de autor com bio",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "showBio": true
+      },
+      "content": {
+        "author": {
+          "name": "Luiz Eduardo",
+          "bio": "Fundador da Promovaweb."
+        }
+      }
+    }
+  ]
+}

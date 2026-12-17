@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schemas/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "button",
+  "name": "Botão",
+  "description": "Botão ou link de ação baseado em Button.astro com variantes da marca.",
+  "icon": "mouse-pointer-click",
+  "category": "navigation",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/ui/Button.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "props": {
+    "content": {
+      "label": {
+        "type": "short-text",
+        "label": "Rótulo do botão",
+        "required": true
+      },
+      "href": {
+        "type": "link",
+        "label": "Destino",
+        "help": "Rota interna ou URL externa.",
+        "required": true
+      }
+    },
+    "style": {
+      "variant": {
+        "type": "keyword",
+        "label": "Variante",
+        "required": false,
+        "default": "primary",
+        "options": [
+          "primary",
+          "secondary",
+          "outline",
+          "discord",
+          "neutral"
+        ]
+      },
+      "size": {
+        "type": "keyword",
+        "label": "Tamanho",
+        "required": false,
+        "default": "base",
+        "options": [
+          "sm",
+          "base",
+          "lg"
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "primario-desktop",
+      "name": "Botão primário",
+      "variant": "primary",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "variant": "primary",
+        "size": "lg"
+      },
+      "content": {
+        "label": "Conhecer os planos",
+        "href": "/planos/"
+      }
+    },
+    {
+      "id": "discord-hover",
+      "name": "Botão do Discord em hover",
+      "variant": "discord",
+      "state": "hover",
+      "device": "desktop",
+      "props": {
+        "variant": "discord",
+        "size": "lg"
+      },
+      "content": {
+        "label": "Entrar no Discord",
+        "href": "/discord/"
+      }
+    }
+  ]
+}
