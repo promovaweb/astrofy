@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "faq-herdrfy",
+  "type": "faq",
+  "locale": "pt-BR",
+  "label": "FAQ do portal do Herdrfy",
+  "items": [
+    {
+      "question": "Como o Codex encontra a aba certa quando os nomes se repetem?",
+      "answer": "Peça a árvore de espaços, abas e painéis com --tree. Se o daemon do Codex deixar a origem desconhecida, informe a superfície e escolha o espaço e a aba pelos IDs. A consulta preserva o foco da janela.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/v0.6.0/docs/user/03-localizacao.md"
+    },
+    {
+      "question": "Quanto custa usar o Herdrfy?",
+      "answer": "O Herdrfy é gratuito. A skill é distribuída pelo repositório público da Promovaweb e a instalação usa o instalador de skills. O que pode ter custo é o Herdr, que tem instaladores próprios em herdr.dev.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/README.md"
+    },
+    {
+      "question": "Posso usar em projetos de clientes e cobrar por isso?",
+      "answer": "Sim. A licença AGPL 3.0 permite usar a skill em projetos seus e de clientes, inclusive em trabalho cobrado. As obrigações da licença aparecem quando você distribui ou oferece pela rede uma versão modificada do próprio Herdrfy.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/LICENSE"
+    },
+    {
+      "question": "Com quais agentes o Herdrfy funciona?",
+      "answer": "O projeto traz o comando completo de Claude Code, Codex e OpenCode. A skill também reconhece Gemini, Copilot, Kimi, Goose, oh-my-pi e o agente do Cursor. Para um agente novo, ela lê o manual antes de escolher a flag de permissão.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/skills/herdrfy/references/agentes.md"
+    },
+    {
+      "question": "Qual a diferença entre o Herdrfy e as skills oficiais do Herdr?",
+      "answer": "As skills oficiais ensinam o uso do Herdr TUI e do herdr-core. O Herdrfy reúne o método de trabalho da Promovaweb sobre as duas superfícies: localizar, abrir, iniciar, acompanhar e limpar. Ela não substitui as skills oficiais.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/README.md"
+    },
+    {
+      "question": "O que o Herdrfy muda nos arquivos do meu projeto?",
+      "answer": "Só muda o que você solicitar. A gravação das instruções acrescenta um bloco entre marcadores no AGENTS.md e no CLAUDE.md e preserva o resto do arquivo. Rodar de novo troca apenas esse bloco. A remoção tira o bloco sem alterar o resto.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/skills/herdrfy/references/instrucoes.md"
+    },
+    {
+      "question": "Preciso ter o Herdr instalado para usar a skill?",
+      "answer": "Para abrir painéis, abas e agentes, sim. A skill precisa de ao menos um produto do Herdr na máquina. Sem ele, o localizador responde que o Herdr não está instalado e oferece os comandos oficiais para Linux, macOS ou Windows.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/docs/user/03-localizacao.md"
+    },
+    {
+      "question": "Funciona no macOS e no Windows?",
+      "answer": "Sim. Os scripts da skill rodam em Node.js 18 ou mais novo. A instalação do Herdr tem comandos para Linux, macOS e Windows, inclusive Homebrew no macOS. O guia mostra o comando de cada sistema.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/docs/user/01-instalacao.md"
+    },
+    {
+      "question": "O Herdrfy fecha os meus painéis ou para o servidor?",
+      "answer": "Não. A skill encerra só os terminais e painéis que ela abriu, depois de você aceitar o resultado. Os seus painéis continuam como estão. O servidor do Herdr e o herdr-core não são parados por iniciativa da skill.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/docs/user/00-visao-geral.md"
+    },
+    {
+      "question": "Como removo a skill e o bloco de instruções?",
+      "answer": "A skill sai com a remoção do instalador, no mesmo escopo da instalação. O bloco do projeto sai pelo script de instruções, que tira só o trecho entre os marcadores. A documentação mostra os dois comandos.",
+      "sourceUrl": "https://github.com/promovaweb/herdrfy/blob/main/docs/user/06-configuracao.md"
+    }
+  ],
+  "notes": "Tirado de `website/src/data/herdrfy-faq.json`, só as perguntas com `status: published`."
+}

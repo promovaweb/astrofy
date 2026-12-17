@@ -1,0 +1,432 @@
+{
+  "$schema": "../schemas/d1-suite.schema.json",
+  "contractVersion": "1.0.0",
+  "database": "suite",
+  "ownerAccount": "agency",
+  "description": "Banco Cloudflare D1 da suíte Astrofy Studio na conta da agência: clientes, pessoas, papéis por site, autenticação por passkey, link mágico e PIN, sessões, tokens de API, sites, propostas, contratos, horas de pessoas e de agentes, fila de tarefas, trava por página, chaves cifradas, licença, white label, webhooks e auditoria.",
+  "tables": [
+    {
+      "name": "clients",
+      "purpose": "Cadastro de clientes da agência para agrupar sites, propostas, contratos, pessoas convidadas e relatórios.",
+      "planItems": [116, 129],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do cliente." },
+        { "name": "slug", "type": "TEXT", "nullable": false, "unique": true, "description": "Identificador curto em kebab-case usado em URLs e filtros." },
+        { "name": "name", "type": "TEXT", "nullable": false, "description": "Nome público do cliente exibido no painel." },
+        { "name": "legal_name", "type": "TEXT", "nullable": true, "description": "Razão social opcional usada em propostas e contratos." },
+        { "name": "contact_email", "type": "TEXT", "nullable": true, "description": "E-mail principal de contato do cliente." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "active", "check": "status IN ('active', 'paused', 'archived')", "description": "Situação atual do cliente na agência." },
+        { "name": "notes", "type": "TEXT", "nullable": true, "description": "Observações internas da equipe sobre o cliente." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de criação do registro em ISO 8601." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última atualização do registro." }
+      ],
+      "indexes": [
+        { "name": "idx_clients_status", "columns": ["status"], "description": "Filtra clientes ativos, pausados ou arquivados." }
+      ]
+    },
+    {
+      "name": "users",
+      "purpose": "Pessoas que acessam o painel da agência ou a área do cliente, com PIN de desbloqueio e controle de tentativas.",
+      "planItems": [81, 93, 104, 129, 186],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da pessoa." },
+        { "name": "email", "type": "TEXT", "nullable": false, "unique": true, "description": "E-mail usado no login por link mágico e convites." },
+        { "name": "name", "type": "TEXT", "nullable": false, "description": "Nome exibido na bandeja, revisões e auditoria." },
+        { "name": "is_suite_owner", "type": "INTEGER", "nullable": false, "default": 0, "check": "is_suite_owner IN (0, 1)", "description": "1 quando a pessoa é dona da suíte e tem papel owner em todos os sites." },
+        { "name": "pin_hash", "type": "TEXT", "nullable": true, "description": "Hash do PIN de 4 dígitos usado para desbloquear sessões abertas." },
+        { "name": "pin_failed_attempts", "type": "INTEGER", "nullable": false, "default": 0, "description": "Contador de tentativas seguidas erradas de PIN." },
+        { "name": "pin_locked_until", "type": "TEXT", "nullable": true, "description": "Momento até quando o desbloqueio por PIN fica suspenso." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "invited", "check": "status IN ('invited', 'active', 'disabled')", "description": "Estado da conta da pessoa." },
+        { "name": "invited_by_user_id", "type": "TEXT", "nullable": true, "references": { "table": "users", "column": "id", "onDelete": "SET NULL" }, "description": "Pessoa que enviou o convite inicial." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de criação da conta." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração da conta." }
+      ],
+      "indexes": [
+        { "name": "idx_users_status", "columns": ["status"], "description": "Lista pessoas ativas ou com convite pendente." }
+      ]
+    },
+    {
+      "name": "user_passkeys",
+      "purpose": "Credenciais WebAuthn (passkeys) registradas por cada pessoa para login sem senha.",
+      "planItems": [104, 201],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador interno da credencial." },
+        { "name": "user_id", "type": "TEXT", "nullable": false, "references": { "table": "users", "column": "id", "onDelete": "CASCADE" }, "description": "Dono da passkey." },
+        { "name": "credential_id", "type": "TEXT", "nullable": false, "unique": true, "description": "Identificador público WebAuthn da passkey." },
+        { "name": "public_key", "type": "TEXT", "nullable": false, "description": "Chave pública COSE codificada em base64url." },
+        { "name": "counter", "type": "INTEGER", "nullable": false, "default": 0, "description": "Contador de assinaturas para detectar clonagem." },
+        { "name": "device_name", "type": "TEXT", "nullable": true, "description": "Rótulo amigável do aparelho que registrou a passkey." },
+        { "name": "transports_json", "type": "TEXT", "nullable": true, "description": "Lista JSON de transportes WebAuthn suportados." },
+        { "name": "last_used_at", "type": "TEXT", "nullable": true, "description": "Último login confirmado com esta passkey." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de cadastro da passkey." }
+      ],
+      "indexes": [
+        { "name": "idx_user_passkeys_user_id", "columns": ["user_id"], "description": "Busca passkeys registradas para uma pessoa." }
+      ]
+    },
+    {
+      "name": "magic_links",
+      "purpose": "Links mágicos de login e convites enviados pelo Resend, com validade curta e uso único.",
+      "planItems": [104, 138],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do link mágico." },
+        { "name": "user_id", "type": "TEXT", "nullable": true, "references": { "table": "users", "column": "id", "onDelete": "CASCADE" }, "description": "Pessoa associada ao link, quando já cadastrada." },
+        { "name": "email", "type": "TEXT", "nullable": false, "description": "Endereço de e-mail destinatário do link." },
+        { "name": "purpose", "type": "TEXT", "nullable": false, "check": "purpose IN ('login', 'invite')", "description": "Finalidade do link: entrada ou convite." },
+        { "name": "token_hash", "type": "TEXT", "nullable": false, "unique": true, "description": "Hash SHA-256 do token enviado por e-mail." },
+        { "name": "expires_at", "type": "TEXT", "nullable": false, "description": "Data e hora de expiração do link." },
+        { "name": "consumed_at", "type": "TEXT", "nullable": true, "description": "Momento em que o link foi utilizado." },
+        { "name": "requested_ip", "type": "TEXT", "nullable": true, "description": "Endereço IP de quem solicitou o link." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de emissão do link." }
+      ],
+      "indexes": [
+        { "name": "idx_magic_links_email_expires", "columns": ["email", "expires_at"], "description": "Verifica links recentes e expiração por e-mail." }
+      ]
+    },
+    {
+      "name": "sessions",
+      "purpose": "Sessões autenticadas de navegadores no painel e na área do cliente, desbloqueadas pelo PIN de 4 dígitos.",
+      "planItems": [81, 104],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da sessão." },
+        { "name": "user_id", "type": "TEXT", "nullable": false, "references": { "table": "users", "column": "id", "onDelete": "CASCADE" }, "description": "Pessoa dona da sessão." },
+        { "name": "token_hash", "type": "TEXT", "nullable": false, "unique": true, "description": "Hash SHA-256 do cookie de sessão." },
+        { "name": "unlocked_at", "type": "TEXT", "nullable": true, "description": "Último desbloqueio confirmado pelo PIN." },
+        { "name": "expires_at", "type": "TEXT", "nullable": false, "description": "Data limite de validade da sessão (padrão 30 dias)." },
+        { "name": "revoked_at", "type": "TEXT", "nullable": true, "description": "Momento em que a sessão foi encerrada manualmente." },
+        { "name": "ip_address", "type": "TEXT", "nullable": true, "description": "Endereço IP observado na abertura da sessão." },
+        { "name": "user_agent", "type": "TEXT", "nullable": true, "description": "Identificação do navegador da sessão." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de criação da sessão." }
+      ],
+      "indexes": [
+        { "name": "idx_sessions_user_expires", "columns": ["user_id", "expires_at"], "description": "Lista sessões válidas de uma pessoa." }
+      ]
+    },
+    {
+      "name": "api_tokens",
+      "purpose": "Tokens pessoais emitidos para operar a API HTTP e o servidor MCP por HTTP com as permissões do papel da pessoa.",
+      "planItems": [126],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do token." },
+        { "name": "user_id", "type": "TEXT", "nullable": false, "references": { "table": "users", "column": "id", "onDelete": "CASCADE" }, "description": "Pessoa à qual o token pertence." },
+        { "name": "name", "type": "TEXT", "nullable": false, "description": "Nome descritivo escolhido ao gerar o token." },
+        { "name": "token_hash", "type": "TEXT", "nullable": false, "unique": true, "description": "Hash SHA-256 do token bearer." },
+        { "name": "scopes_json", "type": "TEXT", "nullable": false, "default": "[]", "description": "Escopos liberados em formato JSON." },
+        { "name": "last_used_at", "type": "TEXT", "nullable": true, "description": "Última chamada autenticada com este token." },
+        { "name": "expires_at", "type": "TEXT", "nullable": true, "description": "Data opcional de expiração do token." },
+        { "name": "revoked_at", "type": "TEXT", "nullable": true, "description": "Momento em que o token foi revogado." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de criação do token." }
+      ],
+      "indexes": [
+        { "name": "idx_api_tokens_user_id", "columns": ["user_id"], "description": "Lista tokens de API ativos por pessoa." }
+      ]
+    },
+    {
+      "name": "sites",
+      "purpose": "Registro operacional dos sites gerenciados na VPS da suíte, vinculando cliente, pasta local, repositório GitHub e recursos públicos do Cloudflare.",
+      "planItems": [82, 103, 110, 116, 129, 189],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do site na suíte." },
+        { "name": "client_id", "type": "TEXT", "nullable": false, "references": { "table": "clients", "column": "id", "onDelete": "RESTRICT" }, "description": "Cliente ao qual o site pertence." },
+        { "name": "slug", "type": "TEXT", "nullable": false, "unique": true, "description": "Slug único do site, alinhado ao site.id do astrofy.toml." },
+        { "name": "name", "type": "TEXT", "nullable": false, "description": "Nome público do site exibido no seletor da suíte." },
+        { "name": "domain", "type": "TEXT", "nullable": false, "description": "Domínio canônico de produção do site." },
+        { "name": "repo_full_name", "type": "TEXT", "nullable": false, "description": "Repositório GitHub no formato dono/repositorio." },
+        { "name": "local_path", "type": "TEXT", "nullable": false, "unique": true, "description": "Caminho absoluto do clone do site na VPS." },
+        { "name": "hosting_provider", "type": "TEXT", "nullable": false, "default": "cloudflare-workers", "check": "hosting_provider IN ('cloudflare-workers', 'cloudflare-pages', 'netlify', 'vercel', 'vps-static')", "description": "Provedor de hospedagem configurado para o site." },
+        { "name": "d1_database_id", "type": "TEXT", "nullable": true, "description": "UUID público do banco D1 exclusivo do site na conta do dono." },
+        { "name": "r2_bucket", "type": "TEXT", "nullable": true, "description": "Nome público do bucket R2 do site na conta do dono." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "active", "check": "status IN ('setup', 'active', 'paused', 'archived')", "description": "Estado operacional do site na suíte." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de cadastro do site na suíte." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração cadastral." }
+      ],
+      "indexes": [
+        { "name": "idx_sites_client_id", "columns": ["client_id"], "description": "Agrupa sites por cliente." },
+        { "name": "idx_sites_status", "columns": ["status"], "description": "Filtra sites ativos para o supervisor e automações." }
+      ]
+    },
+    {
+      "name": "site_memberships",
+      "purpose": "Papel específico de cada pessoa em cada site, controlando acesso ao construtor, código, aprovações e alertas.",
+      "planItems": [93, 106, 129, 186],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do vínculo pessoa-site." },
+        { "name": "site_id", "type": "TEXT", "nullable": false, "references": { "table": "sites", "column": "id", "onDelete": "CASCADE" }, "description": "Site vinculado." },
+        { "name": "user_id", "type": "TEXT", "nullable": false, "references": { "table": "users", "column": "id", "onDelete": "CASCADE" }, "description": "Pessoa vinculada." },
+        { "name": "role", "type": "TEXT", "nullable": false, "check": "role IN ('owner', 'developer', 'designer', 'editor', 'reviewer', 'client')", "description": "Papel atribuído à pessoa neste site." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da atribuição do papel." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração do papel." }
+      ],
+      "uniqueConstraints": [
+        ["site_id", "user_id"]
+      ],
+      "indexes": [
+        { "name": "idx_site_memberships_user_id", "columns": ["user_id"], "description": "Lista todos os sites acessíveis por uma pessoa." }
+      ]
+    },
+    {
+      "name": "proposals",
+      "purpose": "Propostas comerciais apresentadas na área do cliente com registro de aceite (nome, data e IP).",
+      "planItems": [116, 118, 200],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da proposta." },
+        { "name": "client_id", "type": "TEXT", "nullable": false, "references": { "table": "clients", "column": "id", "onDelete": "RESTRICT" }, "description": "Cliente destinatário da proposta." },
+        { "name": "site_id", "type": "TEXT", "nullable": true, "references": { "table": "sites", "column": "id", "onDelete": "SET NULL" }, "description": "Site opcional associado à proposta." },
+        { "name": "title", "type": "TEXT", "nullable": false, "description": "Título público da proposta." },
+        { "name": "slug", "type": "TEXT", "nullable": false, "unique": true, "description": "Slug usado no endereço da proposta na área do cliente." },
+        { "name": "billing_model", "type": "TEXT", "nullable": false, "check": "billing_model IN ('hourly', 'package')", "description": "Modelo comercial: valor por hora ou pacote." },
+        { "name": "amount_cents", "type": "INTEGER", "nullable": false, "description": "Valor em centavos (por hora ou valor total do pacote)." },
+        { "name": "currency", "type": "TEXT", "nullable": false, "default": "BRL", "description": "Moeda ISO 4217 da proposta." },
+        { "name": "estimated_hours", "type": "REAL", "nullable": true, "description": "Estimativa de horas prevista no escopo." },
+        { "name": "scope_json", "type": "TEXT", "nullable": false, "description": "Escopo estruturado em JSON (páginas, landings e prazos)." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "draft", "check": "status IN ('draft', 'sent', 'accepted', 'rejected', 'expired')", "description": "Estado atual da proposta." },
+        { "name": "valid_until", "type": "TEXT", "nullable": true, "description": "Data limite de validade da proposta." },
+        { "name": "accepted_by_name", "type": "TEXT", "nullable": true, "description": "Nome informado pelo cliente no aceite." },
+        { "name": "accepted_at", "type": "TEXT", "nullable": true, "description": "Data e hora do aceite registrado." },
+        { "name": "accepted_ip", "type": "TEXT", "nullable": true, "description": "Endereço IP registrado no momento do aceite." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de criação da proposta." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração da proposta." }
+      ],
+      "indexes": [
+        { "name": "idx_proposals_client_status", "columns": ["client_id", "status"], "description": "Filtra propostas pendentes ou aceitas de um cliente." }
+      ]
+    },
+    {
+      "name": "contracts",
+      "purpose": "Contratos firmados com o cliente para controlar valor por hora ou pacote, teto mensal e alertas de orçamento.",
+      "planItems": [116, 117, 118, 129],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do contrato." },
+        { "name": "client_id", "type": "TEXT", "nullable": false, "references": { "table": "clients", "column": "id", "onDelete": "RESTRICT" }, "description": "Cliente contratante." },
+        { "name": "proposal_id", "type": "TEXT", "nullable": true, "references": { "table": "proposals", "column": "id", "onDelete": "SET NULL" }, "description": "Proposta aceita que originou o contrato, quando houver." },
+        { "name": "title", "type": "TEXT", "nullable": false, "description": "Nome do contrato exibido no painel e na área do cliente." },
+        { "name": "billing_model", "type": "TEXT", "nullable": false, "check": "billing_model IN ('hourly', 'package')", "description": "Forma de apuração: por hora ou pacote." },
+        { "name": "hourly_rate_cents", "type": "INTEGER", "nullable": true, "description": "Valor da hora em centavos quando o modelo for hourly." },
+        { "name": "monthly_hours_limit", "type": "REAL", "nullable": true, "description": "Limite mensal de horas contratadas." },
+        { "name": "package_amount_cents", "type": "INTEGER", "nullable": true, "description": "Valor total do pacote em centavos quando o modelo for package." },
+        { "name": "currency", "type": "TEXT", "nullable": false, "default": "BRL", "description": "Moeda ISO 4217 do contrato." },
+        { "name": "alert_threshold_pct", "type": "INTEGER", "nullable": false, "default": 80, "check": "alert_threshold_pct BETWEEN 1 AND 100", "description": "Percentual de consumo que dispara alerta de limite." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "active", "check": "status IN ('active', 'paused', 'ended')", "description": "Situação atual do contrato." },
+        { "name": "starts_at", "type": "TEXT", "nullable": false, "description": "Data de início de vigência." },
+        { "name": "ends_at", "type": "TEXT", "nullable": true, "description": "Data opcional de término." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de criação do contrato." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração do contrato." }
+      ],
+      "indexes": [
+        { "name": "idx_contracts_client_status", "columns": ["client_id", "status"], "description": "Localiza contratos ativos de um cliente." }
+      ]
+    },
+    {
+      "name": "time_entries",
+      "purpose": "Registro de horas trabalhadas por pessoas em cada tarefa SITEPEC, por cronômetro ou lançamento manual.",
+      "planItems": [116, 117, 129],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do apontamento de horas." },
+        { "name": "site_id", "type": "TEXT", "nullable": false, "references": { "table": "sites", "column": "id", "onDelete": "CASCADE" }, "description": "Site em que o trabalho foi feito." },
+        { "name": "contract_id", "type": "TEXT", "nullable": true, "references": { "table": "contracts", "column": "id", "onDelete": "SET NULL" }, "description": "Contrato que absorve estas horas." },
+        { "name": "user_id", "type": "TEXT", "nullable": false, "references": { "table": "users", "column": "id", "onDelete": "RESTRICT" }, "description": "Pessoa que executou o trabalho." },
+        { "name": "task_id", "type": "TEXT", "nullable": false, "description": "Id de quatro dígitos da SITEPEC relacionada." },
+        { "name": "description", "type": "TEXT", "nullable": false, "description": "Resumo da atividade executada." },
+        { "name": "started_at", "type": "TEXT", "nullable": false, "description": "Início do intervalo trabalhado." },
+        { "name": "ended_at", "type": "TEXT", "nullable": true, "description": "Fim do intervalo; nulo enquanto o cronômetro estiver rodando." },
+        { "name": "duration_seconds", "type": "INTEGER", "nullable": true, "description": "Duração efetiva em segundos após encerrar o intervalo." },
+        { "name": "source", "type": "TEXT", "nullable": false, "check": "source IN ('timer', 'manual')", "description": "Origem do lançamento: cronômetro ao vivo ou manual." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de gravação do apontamento." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração do apontamento." }
+      ],
+      "indexes": [
+        { "name": "idx_time_entries_site_task", "columns": ["site_id", "task_id"], "description": "Consolida horas humanas por SITEPEC." },
+        { "name": "idx_time_entries_contract_started", "columns": ["contract_id", "started_at"], "description": "Calcula consumo mensal por contrato." }
+      ]
+    },
+    {
+      "name": "agent_runs",
+      "purpose": "Registro de sessões de agentes em terminais e chamadas de IA no elemento, com quem pediu, duração, tokens e custo.",
+      "planItems": [105, 117, 187, 198],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da execução." },
+        { "name": "site_id", "type": "TEXT", "nullable": false, "references": { "table": "sites", "column": "id", "onDelete": "CASCADE" }, "description": "Site em que o agente ou a IA atuou." },
+        { "name": "task_id", "type": "TEXT", "nullable": true, "description": "Id da SITEPEC quando a execução for de agente de tarefa." },
+        { "name": "requested_by_user_id", "type": "TEXT", "nullable": false, "references": { "table": "users", "column": "id", "onDelete": "RESTRICT" }, "description": "Pessoa que solicitou a execução." },
+        { "name": "kind", "type": "TEXT", "nullable": false, "check": "kind IN ('task-agent', 'inline-ai')", "description": "Distingue agente em terminal de chamada direta de IA no elemento." },
+        { "name": "agent_name", "type": "TEXT", "nullable": false, "description": "Agente ou fornecedor usado (claude, codex, agy, opencode ou provedor)." },
+        { "name": "model", "type": "TEXT", "nullable": false, "description": "Modelo utilizado na execução." },
+        { "name": "effort", "type": "TEXT", "nullable": true, "description": "Nível de esforço aplicado quando houver." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "queued", "check": "status IN ('queued', 'running', 'completed', 'failed', 'interrupted', 'cancelled')", "description": "Estado atual da execução." },
+        { "name": "started_at", "type": "TEXT", "nullable": true, "description": "Momento em que a execução começou." },
+        { "name": "finished_at", "type": "TEXT", "nullable": true, "description": "Momento em que a execução terminou." },
+        { "name": "duration_seconds", "type": "INTEGER", "nullable": true, "description": "Duração total em segundos." },
+        { "name": "input_tokens", "type": "INTEGER", "nullable": true, "description": "Tokens de entrada reportados pelo fornecedor." },
+        { "name": "output_tokens", "type": "INTEGER", "nullable": true, "description": "Tokens de saída reportados pelo fornecedor." },
+        { "name": "cost_usd", "type": "REAL", "nullable": true, "description": "Custo estimado ou informado em dólares." },
+        { "name": "terminal_id", "type": "TEXT", "nullable": true, "description": "Id do terminal no herdr-core para agentes de tarefa." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de registro na fila." }
+      ],
+      "indexes": [
+        { "name": "idx_agent_runs_site_task", "columns": ["site_id", "task_id"], "description": "Consolida tempo e custo dos agentes por tarefa." },
+        { "name": "idx_agent_runs_status", "columns": ["status"], "description": "Localiza agentes em execução ou interrompidos após reinício." }
+      ]
+    },
+    {
+      "name": "task_queue",
+      "purpose": "Fila única de tarefas por site, garantindo uma branch ativa e um agente por vez em cada site.",
+      "planItems": [176, 206],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do item na fila." },
+        { "name": "site_id", "type": "TEXT", "nullable": false, "references": { "table": "sites", "column": "id", "onDelete": "CASCADE" }, "description": "Site dono da fila." },
+        { "name": "task_id", "type": "TEXT", "nullable": false, "description": "Id de quatro dígitos da SITEPEC." },
+        { "name": "branch_name", "type": "TEXT", "nullable": false, "description": "Nome da branch dedicada da tarefa." },
+        { "name": "position", "type": "INTEGER", "nullable": false, "description": "Ordem na fila do site." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "queued", "check": "status IN ('queued', 'active', 'interrupted', 'completed', 'cancelled')", "description": "Estado da tarefa na fila única do site." },
+        { "name": "requested_by_user_id", "type": "TEXT", "nullable": true, "references": { "table": "users", "column": "id", "onDelete": "SET NULL" }, "description": "Pessoa que colocou a tarefa na fila." },
+        { "name": "started_at", "type": "TEXT", "nullable": true, "description": "Momento em que a tarefa passou a ativa." },
+        { "name": "finished_at", "type": "TEXT", "nullable": true, "description": "Momento em que a tarefa saiu da fila." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de entrada na fila." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última mudança de posição ou estado." }
+      ],
+      "indexes": [
+        { "name": "idx_task_queue_site_status_pos", "columns": ["site_id", "status", "position"], "description": "Ordena a fila de cada site e localiza a próxima tarefa." },
+        { "name": "idx_task_queue_one_active_per_site", "columns": ["site_id"], "unique": true, "where": "status = 'active'", "description": "Impede duas tarefas ativas ao mesmo tempo no mesmo site." }
+      ]
+    },
+    {
+      "name": "page_locks",
+      "purpose": "Trava de edição por página no construtor, para pessoa ou agente, com expiração por inatividade e pedido de vez.",
+      "planItems": [191],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da trava." },
+        { "name": "site_id", "type": "TEXT", "nullable": false, "references": { "table": "sites", "column": "id", "onDelete": "CASCADE" }, "description": "Site da página travada." },
+        { "name": "route", "type": "TEXT", "nullable": false, "description": "Rota da página travada no construtor." },
+        { "name": "holder_type", "type": "TEXT", "nullable": false, "check": "holder_type IN ('user', 'agent')", "description": "Indica se a trava está com uma pessoa ou com um agente." },
+        { "name": "holder_user_id", "type": "TEXT", "nullable": true, "references": { "table": "users", "column": "id", "onDelete": "CASCADE" }, "description": "Pessoa detentora da trava quando holder_type for user." },
+        { "name": "holder_agent_run_id", "type": "TEXT", "nullable": true, "references": { "table": "agent_runs", "column": "id", "onDelete": "CASCADE" }, "description": "Execução de agente detentora da trava quando holder_type for agent." },
+        { "name": "acquired_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento em que a trava foi obtida." },
+        { "name": "heartbeat_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Último sinal de atividade do detentor." },
+        { "name": "expires_at", "type": "TEXT", "nullable": false, "description": "Momento em que a trava cai por inatividade." },
+        { "name": "requested_by_user_id", "type": "TEXT", "nullable": true, "references": { "table": "users", "column": "id", "onDelete": "SET NULL" }, "description": "Pessoa que pediu a vez enquanto a página estava travada." },
+        { "name": "requested_at", "type": "TEXT", "nullable": true, "description": "Momento do pedido de vez." }
+      ],
+      "uniqueConstraints": [
+        ["site_id", "route"]
+      ],
+      "indexes": [
+        { "name": "idx_page_locks_expires_at", "columns": ["expires_at"], "description": "Localiza travas vencidas para limpeza por inatividade." }
+      ]
+    },
+    {
+      "name": "encrypted_secrets",
+      "purpose": "Chaves cifradas de integrações da agência e de cada site (DataForSEO, Composio, PageSpeed, Resend, Turnstile, Unsplash e IA), decifradas com a chave mestra da VPS.",
+      "planItems": [177, 190],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da chave cifrada." },
+        { "name": "scope", "type": "TEXT", "nullable": false, "check": "scope IN ('agency', 'site')", "description": "Define se a chave vale para toda a agência ou só para um site." },
+        { "name": "site_id", "type": "TEXT", "nullable": true, "references": { "table": "sites", "column": "id", "onDelete": "CASCADE" }, "description": "Site dono da chave quando scope for site; nulo quando scope for agency." },
+        { "name": "provider", "type": "TEXT", "nullable": false, "description": "Fornecedor da chave (dataforseo, composio, pagespeed, resend, turnstile, unsplash, ai)." },
+        { "name": "key_name", "type": "TEXT", "nullable": false, "description": "Nome lógico do segredo dentro do fornecedor." },
+        { "name": "ciphertext", "type": "TEXT", "nullable": false, "description": "Conteúdo cifrado com AES-256-GCM em base64." },
+        { "name": "iv", "type": "TEXT", "nullable": false, "description": "Vetor de inicialização único da cifra em base64." },
+        { "name": "auth_tag", "type": "TEXT", "nullable": false, "description": "Tag de autenticação GCM em base64." },
+        { "name": "key_version", "type": "INTEGER", "nullable": false, "default": 1, "description": "Versão da chave mestra usada na cifragem." },
+        { "name": "last_tested_at", "type": "TEXT", "nullable": true, "description": "Última vez que o painel testou a validade da chave." },
+        { "name": "last_test_status", "type": "TEXT", "nullable": true, "check": "last_test_status IS NULL OR last_test_status IN ('ok', 'failed')", "description": "Resultado do último teste da chave." },
+        { "name": "updated_by_user_id", "type": "TEXT", "nullable": true, "references": { "table": "users", "column": "id", "onDelete": "SET NULL" }, "description": "Última pessoa que gravou ou rotacionou a chave." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de gravação inicial." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última rotação." }
+      ],
+      "uniqueConstraints": [
+        ["scope", "site_id", "provider", "key_name"]
+      ],
+      "indexes": [
+        { "name": "idx_encrypted_secrets_site_provider", "columns": ["site_id", "provider"], "description": "Consulta chaves disponíveis de um site sem expor valores." }
+      ]
+    },
+    {
+      "name": "license_state",
+      "purpose": "Estado local da licença por serial e da instalação da VPS ou modo local, sincronizado diariamente com o servidor de licenças.",
+      "planItems": [132, 134, 135, 152, 204],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador fixo do registro de licença da instância." },
+        { "name": "serial_masked", "type": "TEXT", "nullable": true, "description": "Serial mascarado para exibição segura no painel." },
+        { "name": "installation_id", "type": "TEXT", "nullable": false, "unique": true, "description": "Identidade única desta máquina ou VPS no servidor de licenças." },
+        { "name": "mode", "type": "TEXT", "nullable": false, "default": "vps", "check": "mode IN ('vps', 'local')", "description": "Modo de execução: VPS licenciada ou Studio local para estudo." },
+        { "name": "update_channel", "type": "TEXT", "nullable": false, "default": "stable", "check": "update_channel IN ('stable', 'beta')", "description": "Canal de atualizações assinadas do binário." },
+        { "name": "installed_version", "type": "TEXT", "nullable": false, "description": "Versão instalada do Astrofy Studio." },
+        { "name": "latest_version", "type": "TEXT", "nullable": true, "description": "Última versão informada pelo servidor de licenças." },
+        { "name": "max_installations", "type": "INTEGER", "nullable": false, "default": 5, "description": "Limite total de instalações do serial com pacotes extras." },
+        { "name": "active_installations", "type": "INTEGER", "nullable": false, "default": 1, "description": "Quantidade de instalações ativas informada na última conferência." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "active", "check": "status IN ('active', 'grace', 'expired', 'unlicensed')", "description": "Estado da licença com tolerância de 7 dias sem rede." },
+        { "name": "last_checked_at", "type": "TEXT", "nullable": true, "description": "Momento da última conferência com o servidor de licenças." },
+        { "name": "grace_until", "type": "TEXT", "nullable": true, "description": "Fim do prazo de tolerância sem rede." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última atualização local." }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "suite_branding",
+      "purpose": "Identidade white label da agência usada na área do cliente, nos e-mails do Resend, nos PDFs e na página de manutenção.",
+      "planItems": [138, 201, 206],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador fixo da configuração white label da suíte." },
+        { "name": "agency_name", "type": "TEXT", "nullable": false, "description": "Nome público da agência exibido ao cliente." },
+        { "name": "panel_domain", "type": "TEXT", "nullable": false, "description": "Domínio do painel da equipe no Cloudflare Tunnel." },
+        { "name": "client_domain", "type": "TEXT", "nullable": false, "description": "Domínio separado da área do cliente no Cloudflare Tunnel." },
+        { "name": "logo_r2_key", "type": "TEXT", "nullable": true, "description": "Chave do logo da agência usado em telas, e-mails e PDFs." },
+        { "name": "primary_color", "type": "TEXT", "nullable": false, "description": "Cor principal da marca da agência em hexadecimal." },
+        { "name": "accent_color", "type": "TEXT", "nullable": false, "description": "Cor de destaque da marca da agência em hexadecimal." },
+        { "name": "email_from_name", "type": "TEXT", "nullable": false, "description": "Nome remetente usado nos e-mails do Resend." },
+        { "name": "email_from_address", "type": "TEXT", "nullable": false, "description": "Endereço remetente verificado no domínio da agência." },
+        { "name": "support_email", "type": "TEXT", "nullable": true, "description": "E-mail de suporte exibido na área do cliente." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última atualização de marca." }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "webhooks",
+      "purpose": "Webhooks de saída configurados para notificar sistemas externos sobre entregas, deploys, leads, alertas e aprovações.",
+      "planItems": [126],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do webhook." },
+        { "name": "site_id", "type": "TEXT", "nullable": true, "references": { "table": "sites", "column": "id", "onDelete": "CASCADE" }, "description": "Site filtrado; nulo para receber eventos de toda a suíte." },
+        { "name": "url", "type": "TEXT", "nullable": false, "description": "URL HTTPS de destino do webhook." },
+        { "name": "events_json", "type": "TEXT", "nullable": false, "description": "Lista JSON de tipos de evento assinados." },
+        { "name": "secret_ref_id", "type": "TEXT", "nullable": true, "references": { "table": "encrypted_secrets", "column": "id", "onDelete": "SET NULL" }, "description": "Referência à chave cifrada usada na assinatura HMAC." },
+        { "name": "enabled", "type": "INTEGER", "nullable": false, "default": 1, "check": "enabled IN (0, 1)", "description": "1 quando o webhook está ativo." },
+        { "name": "last_status_code", "type": "INTEGER", "nullable": true, "description": "Código HTTP retornado na última entrega." },
+        { "name": "last_delivered_at", "type": "TEXT", "nullable": true, "description": "Momento da última tentativa de entrega." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de criação do webhook." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração do webhook." }
+      ],
+      "indexes": [
+        { "name": "idx_webhooks_site_enabled", "columns": ["site_id", "enabled"], "description": "Localiza webhooks ativos para um site." }
+      ]
+    },
+    {
+      "name": "audit_logs",
+      "purpose": "Trilha de auditoria imutável de acessos, convites, mudanças de papel, edições, aprovações, merges, deploys, uso de chaves, exportação de leads, travas e ações de agentes.",
+      "planItems": [128, 177, 191],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do evento de auditoria." },
+        { "name": "site_id", "type": "TEXT", "nullable": true, "references": { "table": "sites", "column": "id", "onDelete": "SET NULL" }, "description": "Site afetado quando a ação pertence a um site." },
+        { "name": "actor_type", "type": "TEXT", "nullable": false, "check": "actor_type IN ('user', 'agent', 'system')", "description": "Quem executou a ação: pessoa, agente ou sistema." },
+        { "name": "actor_user_id", "type": "TEXT", "nullable": true, "references": { "table": "users", "column": "id", "onDelete": "SET NULL" }, "description": "Pessoa responsável quando actor_type for user." },
+        { "name": "action", "type": "TEXT", "nullable": false, "description": "Código da ação auditada (por exemplo login.passkey, secret.used, lock.requested)." },
+        { "name": "target_type", "type": "TEXT", "nullable": false, "description": "Tipo do recurso atingido pela ação." },
+        { "name": "target_id", "type": "TEXT", "nullable": true, "description": "Identificador do recurso atingido." },
+        { "name": "metadata_json", "type": "TEXT", "nullable": true, "description": "Metadados seguros da ação em JSON, sem nunca gravar segredos." },
+        { "name": "ip_address", "type": "TEXT", "nullable": true, "description": "Endereço IP de origem quando houver." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento imutável do registro." }
+      ],
+      "indexes": [
+        { "name": "idx_audit_logs_site_created", "columns": ["site_id", "created_at"], "description": "Filtra a trilha de auditoria por site e período." },
+        { "name": "idx_audit_logs_actor_created", "columns": ["actor_user_id", "created_at"], "description": "Filtra a trilha de auditoria por pessoa e período." },
+        { "name": "idx_audit_logs_action_created", "columns": ["action", "created_at"], "description": "Filtra a trilha por tipo de evento auditado." }
+      ],
+      "retention": {
+        "configurable": true,
+        "defaultDays": 365,
+        "notes": "Prazo padrão de 365 dias, ajustável na suíte e por site (item 128)."
+      }
+    }
+  ],
+  "notes": "Manifesto canônico do D1 da suíte (conta da agência). Revisões do construtor ficam no D1 de cada site conforme o item 192."
+}

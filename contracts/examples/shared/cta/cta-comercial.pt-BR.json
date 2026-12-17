@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "cta-comercial",
+  "type": "cta",
+  "locale": "pt-BR",
+  "label": "Comercial Promovaweb",
+  "title": "Comercial Promovaweb",
+  "text": "Converse sobre planos, projetos, consultorias, diagnóstico e o caminho mais adequado para o seu momento.",
+  "primary": {
+    "label": "Falar com o Comercial",
+    "href": "https://promovaweb.com/comercial/"
+  },
+  "notes": "Tirado do cartão `commercial` de `website/src/config/linksPage.ts`, com o destino de `contactConfig.commercialUrl`."
+}

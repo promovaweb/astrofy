@@ -1,0 +1,307 @@
+{
+  "$schema": "../../schemas/events.schema.json",
+  "contractVersion": "1.0.0",
+  "ga4": {
+    "via": "gtm",
+    "id": "GTM-5D24GSW",
+    "consentMode": true
+  },
+  "consent": {
+    "policyRoute": "/privacidade/",
+    "renewAfterDays": 365,
+    "categories": {
+      "necessary": {
+        "label": "Necessários",
+        "description": "Mantêm o site funcionando, como a escolha de tema e a própria escolha de consentimento. Não medem uso.",
+        "default": "granted"
+      },
+      "analytics": {
+        "label": "Análise",
+        "description": "Medem visitas, rolagem e conversões no Google Analytics, sem dados pessoais.",
+        "default": "denied"
+      },
+      "marketing": {
+        "label": "Marketing",
+        "description": "Medem cliques em parceiros e campanhas de anúncios.",
+        "default": "denied"
+      }
+    }
+  },
+  "events": [
+    {
+      "name": "inscricao_webinar",
+      "description": "A pessoa enviou o formulário de inscrição de um webinar e o envio foi confirmado.",
+      "trigger": {
+        "action": "form-submit"
+      },
+      "params": [
+        {
+          "name": "formulario",
+          "type": "string",
+          "description": "Id do nó do formulário no layout.",
+          "required": true,
+          "source": "form-id",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página em que o evento aconteceu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        },
+        {
+          "name": "campanha",
+          "type": "string",
+          "description": "utm_campaign da visita, quando existe.",
+          "required": false,
+          "source": "campaign",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": true,
+      "notes": "Conversão da LANDINGSPEC `webinar-developer-workspace.json` e do formulário do layout da landing."
+    },
+    {
+      "name": "contato_founders",
+      "description": "A pessoa clicou para falar com o Luiz sobre o Plano Founders.",
+      "trigger": {
+        "action": "outbound-click",
+        "hosts": [
+          "go.promovaweb.com"
+        ]
+      },
+      "params": [
+        {
+          "name": "destino",
+          "type": "string",
+          "description": "URL de destino do clique.",
+          "required": true,
+          "source": "link-url",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página em que o evento aconteceu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        },
+        {
+          "name": "campanha",
+          "type": "string",
+          "description": "utm_campaign da visita, quando existe.",
+          "required": false,
+          "source": "campaign",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": true,
+      "notes": "Conversão da LANDINGSPEC `aula-aberta-founders.json`."
+    },
+    {
+      "name": "inscricao_imersao_luma",
+      "description": "A pessoa clicou para se inscrever num encontro no Lu.ma.",
+      "trigger": {
+        "action": "outbound-click",
+        "hosts": [
+          "lu.ma",
+          "luma.com"
+        ]
+      },
+      "params": [
+        {
+          "name": "destino",
+          "type": "string",
+          "description": "URL de destino do clique.",
+          "required": true,
+          "source": "link-url",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página em que o evento aconteceu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        },
+        {
+          "name": "campanha",
+          "type": "string",
+          "description": "utm_campaign da visita, quando existe.",
+          "required": false,
+          "source": "campaign",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": true,
+      "notes": "Conversão da LANDINGSPEC `imersao-ia-aplicada-a-operacao.json`."
+    },
+    {
+      "name": "clique_parceiro_staycloud",
+      "description": "A pessoa clicou no link de parceiro da StayCloud.",
+      "trigger": {
+        "action": "outbound-click",
+        "hosts": [
+          "cart.staycloud.com"
+        ]
+      },
+      "params": [
+        {
+          "name": "versao",
+          "type": "string",
+          "description": "Versão do texto da faixa, do atributo data-versao.",
+          "required": false,
+          "source": "element",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página em que o evento aconteceu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "marketing",
+        "waitForConsent": true
+      },
+      "conversion": false,
+      "notes": "Clique de afiliado, por isso na categoria marketing (`website/src/components/parceiros/StayCloudFaixa.astro`)."
+    },
+    {
+      "name": "clique_discord",
+      "description": "A pessoa clicou num botão de entrada no Discord.",
+      "trigger": {
+        "action": "click",
+        "selector": "[data-evento=\"clique_discord\"]"
+      },
+      "params": [
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página em que o evento aconteceu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": false
+    },
+    {
+      "name": "rolagem_pagina",
+      "description": "A pessoa rolou a página até uma das marcas.",
+      "trigger": {
+        "action": "scroll-depth",
+        "thresholds": [
+          25,
+          50,
+          75,
+          90
+        ]
+      },
+      "params": [
+        {
+          "name": "percentual",
+          "type": "integer",
+          "description": "Marca de rolagem atingida.",
+          "required": true,
+          "source": "percent",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página em que o evento aconteceu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": false
+    },
+    {
+      "name": "video_progresso",
+      "description": "A pessoa assistiu a uma parte do vídeo de um widget vídeo.",
+      "trigger": {
+        "action": "video-progress",
+        "thresholds": [
+          25,
+          50,
+          75,
+          100
+        ]
+      },
+      "params": [
+        {
+          "name": "percentual",
+          "type": "integer",
+          "description": "Parte assistida.",
+          "required": true,
+          "source": "percent",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página em que o evento aconteceu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": false
+    }
+  ],
+  "notes": "O contêiner do Tag Manager vem de `website/src/config/analytics.ts` e a política de privacidade de `website/src/config/footer.ts`. As conversões cobrem as três LANDINGSPECs de exemplo e o formulário do layout da landing."
+}

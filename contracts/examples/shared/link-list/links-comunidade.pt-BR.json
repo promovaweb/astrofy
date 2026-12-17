@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "links-comunidade",
+  "type": "link-list",
+  "locale": "pt-BR",
+  "label": "Canais oficiais",
+  "title": "Nossos Links",
+  "items": [
+    {
+      "id": "whatsapp-channel",
+      "group": "Em destaque",
+      "title": "Nosso Canal do WhatsApp",
+      "text": "Receba os links, as notícias e as informações de primeira mão que compartilho no canal.",
+      "href": "https://go.promovaweb.com/canal-whatsapp"
+    },
+    {
+      "id": "commercial",
+      "group": "Em destaque",
+      "title": "Comercial Promovaweb",
+      "text": "Converse sobre planos, projetos, consultorias, diagnóstico e o caminho mais adequado para o seu momento.",
+      "href": "https://promovaweb.com/comercial/"
+    },
+    {
+      "id": "whatsapp-ia-makers-01",
+      "group": "Grupos do WhatsApp",
+      "title": "Grupo IA Makers 01",
+      "text": "Entre no grupo de WhatsApp da turma IA Makers 01.",
+      "href": "https://go.promovaweb.com/grupo-iamakers-1"
+    },
+    {
+      "id": "whatsapp-automacao",
+      "group": "Grupos do WhatsApp",
+      "title": "Grupo Automação",
+      "text": "Entre em um dos grupos de WhatsApp sobre automação, n8n e IA.",
+      "href": "https://go.promovaweb.com/grupo-automacao-2"
+    },
+    {
+      "id": "whatsapp-vibe-coding",
+      "group": "Grupos do WhatsApp",
+      "title": "Grupo Vibe Coding",
+      "text": "Entre no grupo de WhatsApp sobre desenvolvimento prático com IA.",
+      "href": "https://go.promovaweb.com/grupo-vibe-coding"
+    }
+  ],
+  "notes": "Tirado de `website/src/config/linksPage.ts` e do cabeçalho de `website/src/components/blocks/links/LinksBento.astro`. O sorteio entre os grupos de automação fica no componente."
+}

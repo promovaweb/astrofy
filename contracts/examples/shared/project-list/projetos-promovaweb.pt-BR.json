@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "projetos-promovaweb",
+  "type": "project-list",
+  "locale": "pt-BR",
+  "label": "Projetos da Promovaweb",
+  "title": "Projetos da **Promovaweb**",
+  "text": "Você prepara a máquina, especifica, organiza as tarefas e publica com ferramentas feitas pela Promovaweb.",
+  "items": [
+    {
+      "id": "specsfy",
+      "name": "Specsfy",
+      "summary": "Especifica o projeto antes do código",
+      "href": "/specsfy/",
+      "docsHref": "/docs/specsfy/"
+    },
+    {
+      "id": "clickupfy",
+      "name": "ClickUpfy",
+      "summary": "O ClickUp no terminal do agente",
+      "href": "/clickupfy/",
+      "docsHref": "/docs/clickupfy/"
+    },
+    {
+      "id": "setupvibe",
+      "name": "SetupVibe",
+      "summary": "Instala o ambiente de desenvolvimento",
+      "href": "/setupvibe/",
+      "docsHref": "/docs/setupvibe/"
+    },
+    {
+      "id": "herdrfy",
+      "name": "Herdrfy",
+      "summary": "Ensina o agente a usar o Herdr",
+      "href": "/herdrfy/",
+      "docsHref": "/docs/herdrfy/"
+    },
+    {
+      "id": "astrofy",
+      "name": "Astrofy",
+      "summary": "Páginas Astro da spec ao código",
+      "href": "/astrofy/",
+      "docsHref": "/docs/astrofy/"
+    }
+  ],
+  "notes": "Tirado de `website/src/data/ferramentas-promovaweb.mjs` (cinco dos projetos abertos) e do título de `website/src/components/blocks/ProjetosBento.astro`."
+}

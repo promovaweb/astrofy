@@ -165,7 +165,7 @@
               "bindings": {
                 "src": {
                   "source": "content",
-                  "path": "details.image.src"
+                  "path": "details.image"
                 },
                 "alt": {
                   "source": "content",

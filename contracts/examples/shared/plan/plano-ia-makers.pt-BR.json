@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "plano-ia-makers",
+  "type": "plan",
+  "locale": "pt-BR",
+  "label": "Plano IA Makers",
+  "name": "Plano IA Makers",
+  "description": "Para criar SaaS, sistemas e agentes com Vibe Coding. Inclui o conteúdo do Plano Martech e a trilha DevOps.",
+  "price": {
+    "amount": 997,
+    "currency": "BRL",
+    "period": "year",
+    "display": "R$ 997",
+    "compareAt": 1997
+  },
+  "features": [
+    "Inclui o Plano Martech e a trilha DevOps",
+    "Metodologia Vibe Coding (GitHub Spec Kit)",
+    "Construção de SaaS (Laravel e Next.js)",
+    "Agentes de IA (n8n e Kestra)",
+    "Co-work ao Vivo (Seg e Qua)",
+    "Hotseat: Validação de Projetos"
+  ],
+  "badge": "Inclui Martech + DevOps",
+  "highlighted": true,
+  "action": {
+    "label": "Conhecer o plano",
+    "href": "/planos/ia-makers/"
+  },
+  "notes": "Tirado de `website/src/data/json-files/pricingThreeColumns.json`, o comparativo oficial dos planos. O preço vira `priceValue` para servir à tela e ao Offer do JSON-LD."
+}

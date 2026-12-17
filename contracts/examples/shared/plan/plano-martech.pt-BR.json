@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "plano-martech",
+  "type": "plan",
+  "locale": "pt-BR",
+  "label": "Plano Martech",
+  "name": "Plano Martech",
+  "description": "Para conectar automação, marketing e atendimento com infraestrutura própria.",
+  "price": {
+    "amount": 597,
+    "currency": "BRL",
+    "period": "year",
+    "display": "R$ 597",
+    "compareAt": 897
+  },
+  "features": [
+    "Grade de automação, atendimento, marketing e análise de indicadores",
+    "Instalador Exclusivo Promovaweb",
+    "n8n, Evolution API, Chatwoot e Mautic",
+    "Trilha DevOps incluída",
+    "Encontros ao vivo (terça e quinta)",
+    "Comunidade e acompanhamento"
+  ],
+  "highlighted": false,
+  "action": {
+    "label": "Conhecer o plano",
+    "href": "/planos/martech/"
+  },
+  "notes": "Tirado de `website/src/data/json-files/pricingThreeColumns.json`, o comparativo oficial dos planos. O preço vira `priceValue` para servir à tela e ao Offer do JSON-LD."
+}

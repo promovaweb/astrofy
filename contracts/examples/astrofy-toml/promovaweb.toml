@@ -1,0 +1,187 @@
+# Configuração astrofy.toml de exemplo baseada no site público da Promovaweb.
+# Origem factual: website/astro.config.mjs, website/src/config/analytics.ts e manifesto de imagens do lote 7.
+# Nenhum segredo entra neste arquivo: chaves de API ficam cifradas no D1 da suíte (item 177).
+
+contractVersion = "1.0.0"
+
+[site]
+id = "promovaweb"
+name = "Promovaweb"
+domain = "promovaweb.com"
+url = "https://promovaweb.com"
+defaultLocale = "pt-BR"
+locales = ["pt-BR"]
+trailingSlash = "always"
+
+[paths]
+specs = "specs"
+content = "src/content"
+design = "DESIGN.md"
+brand = "brand"
+shared = "src/content/shared"
+templates = "src/content/templates"
+events = "src/content/events.json"
+imagesManifest = ".astrofy/images.json"
+
+[cloudflare]
+d1Database = "promovaweb-site"
+r2Bucket = "promovaweb-media"
+r2PublicUrl = "https://media.promovaweb.com"
+
+[cloudflare.hosting]
+provider = "cloudflare-workers"
+projectName = "promovaweb-website"
+productionBranch = "main"
+
+[images]
+originals = "r2"
+variants = "both"
+
+[images.profiles.hero]
+widths = [768, 1280, 1920]
+formats = ["avif", "webp"]
+quality = 82
+aspectRatio = "16:9"
+maxBytes = 220000
+fit = "cover"
+
+[images.profiles.card]
+widths = [480, 800]
+formats = ["avif", "webp"]
+quality = 80
+aspectRatio = "auto"
+maxBytes = 120000
+fit = "cover"
+
+[images.profiles.thumb]
+widths = [320, 640]
+formats = ["avif", "webp"]
+quality = 78
+aspectRatio = "16:9"
+maxBytes = 80000
+fit = "cover"
+
+[images.profiles.avatar]
+widths = [160]
+formats = ["avif", "webp"]
+quality = 80
+aspectRatio = "1:1"
+maxBytes = 30000
+fit = "cover"
+
+[images.profiles.og]
+widths = [1200]
+formats = ["webp"]
+quality = 85
+aspectRatio = "1200:630"
+maxBytes = 180000
+fit = "cover"
+
+[images.profiles.capture]
+widths = [1280, 1920]
+formats = ["avif", "webp"]
+quality = 84
+aspectRatio = "auto"
+maxBytes = 250000
+fit = "inside"
+
+[preferences]
+landingNavigation = "focus"
+approvalRoles = ["owner", "reviewer"]
+leadRetentionDays = 180
+auditRetentionDays = 365
+discordAlertChannel = "alertas"
+
+[integrations.dataforseo]
+enabled = true
+locationCode = 2076
+languageCode = "pt"
+
+[integrations.pagespeed]
+enabled = true
+strategy = "both"
+
+[integrations.composio]
+enabled = true
+siteUserId = "site:promovaweb"
+searchConsoleSiteUrl = "sc-domain:promovaweb.com"
+
+[integrations.ga4]
+enabled = true
+via = "gtm"
+measurementId = "GTM-5D24GSW"
+
+[integrations.resend]
+enabled = true
+fromDomain = "promovaweb.com"
+fromName = "Promovaweb"
+
+[integrations.turnstile]
+enabled = true
+
+[integrations.unsplash]
+enabled = true
+
+[integrations.aiImages]
+enabled = false
+
+[features]
+search = true
+newsletter = true
+floatingWhatsapp = false
+consentBanner = true
+timedNotices = true
+statusPage = false
+structuredFaq = true
+localBusinessMap = false
+testimonials = true
+gallery = false
+
+[agents.routes.design]
+agent = "claude"
+model = "claude-opus-5-5"
+effort = "medium"
+
+[agents.routes.code]
+agent = "codex"
+model = "gpt-6-astra"
+effort = "medium"
+
+[agents.routes.seo]
+agent = "codex"
+model = "gpt-6-astra"
+effort = "medium"
+
+[agents.routes.analysis]
+agent = "agy"
+model = "gemini-4-neon-high"
+effort = "high"
+
+[[automations]]
+id = "coleta-seo-semanal"
+kind = "seo-collect"
+schedule = "0 6 * * 1"
+enabled = true
+
+[[automations]]
+id = "analise-ia-semanal"
+kind = "ai-analysis"
+schedule = "0 8 * * 1"
+enabled = true
+
+[[automations]]
+id = "monitor-disponibilidade"
+kind = "uptime-check"
+schedule = "*/5 * * * *"
+enabled = true
+
+[[automations]]
+id = "fim-campanhas"
+kind = "landing-expiry"
+schedule = "0 * * * *"
+enabled = true
+
+[limits]
+maxConcurrentAgents = 1
+maxConcurrentCaptures = 4
+maxBuildMinutes = 15

@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/structured-data.schema.json",
+  "title": "JSON-LD por regra de coleção e por página do Astrofy 1.0",
+  "description": "Dois contratos de JSON-LD (itens 163 e 166). A raiz descreve a regra de uma coleção, em src/content/structured-data/<coleção>.json: os tipos do schema.org que cada item gera e a ligação de cada propriedade ao frontmatter, ao conteúdo, a um item compartilhado, ao site ou a um valor fixo curto. O $def pageBlock descreve o bloco structuredData dentro do JSON de conteúdo de uma página, que liga, desliga e completa tipos, sempre por ligação, sem copiar texto. Os tipos esperados ficam na spec (seo.<idioma>.structuredDataTypes) e o check confere que o JSON-LD montado cobre todos.",
+  "$ref": "#/$defs/collectionRule",
+  "$defs": {
+    "schemaOrgType": {
+      "description": "Tipo do schema.org aceito pelo editor de JSON-LD (item 163). Um tipo fora da lista é recusado até entrar no contrato.",
+      "enum": [
+        "Organization",
+        "LocalBusiness",
+        "WebSite",
+        "WebPage",
+        "Article",
+        "BlogPosting",
+        "NewsArticle",
+        "BreadcrumbList",
+        "Person",
+        "Event",
+        "Place",
+        "VirtualLocation",
+        "Product",
+        "Offer",
+        "AggregateOffer",
+        "Service",
+        "Course",
+        "SoftwareApplication",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "HowTo",
+        "VideoObject",
+        "ImageObject",
+        "Review",
+        "AggregateRating"
+      ]
+    },
+    "nodeId": {
+      "description": "Id do nó dentro do grafo da página, em kebab-case. Vira o @id do nó e é usado para referência entre nós e para desligar ou completar um tipo herdado.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+    },
+    "propertyName": {
+      "description": "Nome de uma propriedade do schema.org em camelCase, como headline, datePublished ou mainEntity.",
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$",
+      "maxLength": 60
+    },
+    "fixedValue": {
+      "description": "Valor fixo curto, sem espaços: número, booleano, código ou URL, como BRL ou https://schema.org/InStock. Frase não entra como valor fixo: texto vem por ligação.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "value"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem em valor fixo.",
+          "const": "fixed"
+        },
+        "value": {
+          "description": "O valor fixo.",
+          "oneOf": [
+            {
+              "description": "Código ou URL sem espaços.",
+              "type": "string",
+              "pattern": "^\\S+$",
+              "maxLength": 200
+            },
+            {
+              "description": "Número.",
+              "type": "number"
+            },
+            {
+              "description": "Booleano.",
+              "type": "boolean"
+            }
+          ]
+        }
+      }
+    },
+    "siteValue": {
+      "description": "Ligação a um dado do site, lido do astrofy.toml: nome, URL de base, logo, idioma padrão ou o nó Organization do site.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "field"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem nos dados do site.",
+          "const": "site"
+        },
+        "field": {
+          "description": "Dado do site: name, url, logo, defaultLocale ou organization.",
+          "enum": [
+            "name",
+            "url",
+            "logo",
+            "defaultLocale",
+            "organization"
+          ]
+        }
+      }
+    },
+    "computedValue": {
+      "description": "Valor que o build calcula para cada página: URL canônica, trilha de navegação pela rota, imagem Open Graph gerada, idioma do arquivo ou data da última publicação.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "value"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem em valor calculado no build.",
+          "const": "computed"
+        },
+        "value": {
+          "description": "O que o build calcula: canonicalUrl, breadcrumb, ogImage, locale ou publishedAt.",
+          "enum": [
+            "canonicalUrl",
+            "breadcrumb",
+            "ogImage",
+            "locale",
+            "publishedAt"
+          ]
+        }
+      }
+    },
+    "valueBinding": {
+      "description": "De onde vem o valor de uma propriedade: content (JSON de conteúdo da página), shared (item da biblioteca), entry (frontmatter ou corpo do item da coleção), item (elemento atual de uma lista mapeada), site, computed ou fixed. As quatro primeiras reutilizam as ligações do layout.",
+      "oneOf": [
+        {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/contentBinding"
+        },
+        {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/sharedBinding"
+        },
+        {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/entryBinding"
+        },
+        {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/itemBinding"
+        },
+        {
+          "$ref": "#/$defs/siteValue"
+        },
+        {
+          "$ref": "#/$defs/computedValue"
+        },
+        {
+          "$ref": "#/$defs/fixedValue"
+        }
+      ]
+    },
+    "nodeReference": {
+      "description": "Referência a outros nós do mesmo grafo pelo id, como o author de um BlogPosting apontando para o nó Person. Vira {\"@id\": ...} no JSON-LD.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "nodes": {
+          "description": "Ids dos nós referenciados. Com mais de um, a propriedade vira lista.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nodeId"
+          }
+        }
+      }
+    },
+    "inlineNode": {
+      "description": "Nó aninhado sem id próprio, como o Offer de um Product ou a Answer de uma Question.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "properties"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/schemaOrgType"
+        },
+        "properties": {
+          "$ref": "#/$defs/propertyMap"
+        }
+      }
+    },
+    "listMapping": {
+      "description": "Lista montada a partir de uma lista do conteúdo, do item compartilhado ou da entrada: cada elemento vira um nó do tipo as, com as propriedades ligadas por item, ou um valor simples por value. Exemplo: as perguntas de um FAQ viram Question com acceptedAnswer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "each"
+      ],
+      "properties": {
+        "each": {
+          "description": "Ligação à lista de origem.",
+          "$ref": "#/$defs/valueBinding"
+        },
+        "as": {
+          "$ref": "#/$defs/schemaOrgType"
+        },
+        "properties": {
+          "$ref": "#/$defs/propertyMap"
+        },
+        "value": {
+          "description": "Valor simples de cada elemento, como a URL de cada perfil no sameAs.",
+          "$ref": "#/$defs/valueBinding"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "as": true,
+            "properties": true,
+            "value": true
+          },
+          "required": [
+            "as",
+            "properties"
+          ],
+          "not": {
+            "properties": {
+              "value": true
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "as": true,
+            "properties": true,
+            "value": true
+          },
+          "required": [
+            "value"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "properties": {
+                  "as": true
+                },
+                "required": [
+                  "as"
+                ]
+              },
+              {
+                "properties": {
+                  "properties": true
+                },
+                "required": [
+                  "properties"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "propertyValue": {
+      "description": "Valor de uma propriedade: uma ligação, uma referência a nós do grafo, um nó aninhado ou uma lista mapeada.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/valueBinding"
+        },
+        {
+          "$ref": "#/$defs/nodeReference"
+        },
+        {
+          "$ref": "#/$defs/inlineNode"
+        },
+        {
+          "$ref": "#/$defs/listMapping"
+        }
+      ]
+    },
+    "propertyMap": {
+      "description": "Propriedades do nó, com o nome do schema.org como chave.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/propertyName"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/propertyValue"
+      }
+    },
+    "typeNode": {
+      "description": "Um nó do grafo JSON-LD: id, tipo do schema.org e propriedades ligadas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "properties"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "type": {
+          "$ref": "#/$defs/schemaOrgType"
+        },
+        "properties": {
+          "$ref": "#/$defs/propertyMap"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "collectionRule": {
+      "description": "Regra de JSON-LD de uma coleção (item 166), em src/content/structured-data/<coleção>.json. Todo item da coleção gera os nós da regra, com os valores tirados do próprio item. O agente propõe, a pessoa seleciona no editor (item 163) e o build monta o JSON-LD.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "collection",
+        "route",
+        "nodes"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "collection": {
+          "description": "Nome da coleção do Astro, igual ao collection.name da PAGESPEC do modelo.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "route": {
+          "description": "Rota dinâmica do modelo da coleção, igual à route da PAGESPEC, como /blog/[...id]/.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dynamicRoute"
+        },
+        "nodes": {
+          "description": "Nós que cada item gera, com ids únicos.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/typeNode"
+          }
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "nodeExtension": {
+      "description": "Complemento de um nó herdado da regra da coleção: propriedades acrescentadas ou trocadas nesta página.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "properties"
+      ],
+      "properties": {
+        "node": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "properties": {
+          "$ref": "#/$defs/propertyMap"
+        }
+      }
+    },
+    "pageBlock": {
+      "description": "Bloco structuredData dentro do JSON de conteúdo de uma página ou landing, ou de um item de coleção em JSON (item 166). Liga tipos novos em nodes, desliga nós herdados da regra da coleção em disable e completa nós herdados em extend. Os valores vêm sempre por ligação; o texto continua no conteúdo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "nodes": {
+          "description": "Nós ligados nesta página, além dos herdados.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeNode"
+          }
+        },
+        "disable": {
+          "description": "Ids de nós herdados da regra da coleção que esta página desliga.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nodeId"
+          }
+        },
+        "extend": {
+          "description": "Nós herdados que esta página completa.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodeExtension"
+          }
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    }
+  }
+}

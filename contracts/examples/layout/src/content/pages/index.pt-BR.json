@@ -156,10 +156,15 @@
       "href": "/comunidade/"
     },
     "capture": {
-      "src": "/discord/discord.png",
+      "key": "originals/discord/discord.png",
       "alt": "Canal de bate-papo do IA Makers no Discord da Promovaweb, com perguntas sobre Docker, Redis e Mautic respondidas por membros",
+      "usage": "capture",
       "width": 3678,
-      "height": 2088
+      "height": 2088,
+      "origin": {
+        "source": "upload",
+        "importedFrom": "public/discord/discord.png"
+      }
     },
     "facts": [
       {
@@ -241,10 +246,19 @@
     "title": "Você aprende com quem **constrói todo dia**",
     "text": "Nos encontros, Luiz Eduardo abre os sistemas que ele mesmo desenvolve e opera. Você vê o trabalho como ele é feito, com os erros e as correções.",
     "photo": {
-      "src": "/luizeof2.jpg",
+      "key": "originals/pessoas/luizeof2.jpg",
       "alt": "Luiz Eduardo, fundador e mentor da Promovaweb",
+      "usage": "card",
       "width": 1760,
-      "height": 1765
+      "height": 1765,
+      "focus": {
+        "x": 50,
+        "y": 35
+      },
+      "origin": {
+        "source": "upload",
+        "importedFrom": "public/luizeof2.jpg"
+      }
     },
     "facts": [
       "Mais de 20 anos programando",
@@ -285,5 +299,149 @@
       "label": "Comparar os planos",
       "href": "/planos/"
     }
+  },
+  "structuredData": {
+    "nodes": [
+      {
+        "id": "planos",
+        "type": "ItemList",
+        "properties": {
+          "name": {
+            "source": "content",
+            "path": "plans.title"
+          },
+          "itemListElement": {
+            "nodes": [
+              "plano-ia-makers",
+              "plano-founders"
+            ]
+          }
+        }
+      },
+      {
+        "id": "plano-ia-makers",
+        "type": "Product",
+        "properties": {
+          "name": {
+            "source": "shared",
+            "ref": "plano-ia-makers",
+            "path": "name"
+          },
+          "description": {
+            "source": "shared",
+            "ref": "plano-ia-makers",
+            "path": "description"
+          },
+          "url": {
+            "source": "shared",
+            "ref": "plano-ia-makers",
+            "path": "action.href"
+          },
+          "offers": {
+            "type": "Offer",
+            "properties": {
+              "price": {
+                "source": "shared",
+                "ref": "plano-ia-makers",
+                "path": "price.amount"
+              },
+              "priceCurrency": {
+                "source": "shared",
+                "ref": "plano-ia-makers",
+                "path": "price.currency"
+              },
+              "url": {
+                "source": "shared",
+                "ref": "plano-ia-makers",
+                "path": "action.href"
+              },
+              "availability": {
+                "source": "fixed",
+                "value": "https://schema.org/InStock"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "plano-founders",
+        "type": "Product",
+        "properties": {
+          "name": {
+            "source": "shared",
+            "ref": "plano-founders",
+            "path": "name"
+          },
+          "description": {
+            "source": "shared",
+            "ref": "plano-founders",
+            "path": "description"
+          },
+          "url": {
+            "source": "shared",
+            "ref": "plano-founders",
+            "path": "action.href"
+          },
+          "offers": {
+            "type": "Offer",
+            "properties": {
+              "price": {
+                "source": "shared",
+                "ref": "plano-founders",
+                "path": "price.amount"
+              },
+              "priceCurrency": {
+                "source": "shared",
+                "ref": "plano-founders",
+                "path": "price.currency"
+              },
+              "url": {
+                "source": "shared",
+                "ref": "plano-founders",
+                "path": "action.href"
+              },
+              "availability": {
+                "source": "fixed",
+                "value": "https://schema.org/InStock"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "faq",
+        "type": "FAQPage",
+        "properties": {
+          "url": {
+            "source": "computed",
+            "value": "canonicalUrl"
+          },
+          "mainEntity": {
+            "each": {
+              "source": "shared",
+              "ref": "faq-home",
+              "path": "items"
+            },
+            "as": "Question",
+            "properties": {
+              "name": {
+                "source": "item",
+                "field": "question"
+              },
+              "acceptedAnswer": {
+                "type": "Answer",
+                "properties": {
+                  "text": {
+                    "source": "item",
+                    "field": "answer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "notes": "Os dois planos exibidos e as respostas do FAQ, como `buildPlanListJsonLd` e `buildFaqPageJsonLd` em `website/src/pages/index.astro`."
   }
 }

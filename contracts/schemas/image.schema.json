@@ -1,0 +1,616 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/image.schema.json",
+  "title": "Imagem e manifesto de imagens do Astrofy 1.0",
+  "description": "Dois contratos de mídia (itens 48, 49 e 121). A raiz descreve o manifesto que o astrofy images grava em .astrofy/images.json, com a original, as variantes e a conferência de peso de cada perfil. O $def image descreve o objeto de imagem usado no conteúdo JSON das páginas, das landings e da biblioteca compartilhada, sempre com a chave da original no R2 do dono e alt obrigatório. Os perfis em si (larguras, formatos, qualidade, proporção e peso máximo) ficam no astrofy.toml; aqui entra só o nome do perfil.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "generatedAt",
+    "images"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Endereço do schema usado pelo editor, opcional.",
+      "type": "string"
+    },
+    "contractVersion": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+    },
+    "generatedAt": {
+      "description": "Momento em que o astrofy images gravou o manifesto.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+    },
+    "images": {
+      "description": "Uma entrada por original no R2, em qualquer ordem. A chave não se repete.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/manifestEntry"
+      }
+    },
+    "notes": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+    }
+  },
+  "$defs": {
+    "originalKey": {
+      "description": "Chave da imagem original no bucket R2 do dono do site (item 48), sempre sob originals/, em minúsculas, sem barra inicial e com a extensão do arquivo. Um caminho local (/discord/discord.png, public/ ou src/) é recusado.",
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^originals/(?:[a-z0-9][a-z0-9._-]*/)*[a-z0-9][a-z0-9._-]*\\.(?:avif|webp|png|jpe?g|gif|svg)$"
+    },
+    "variantKey": {
+      "description": "Chave de uma variante otimizada no R2, sob variants/, quando o astrofy.toml manda guardar as versões de produção também no R2.",
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^variants/(?:[a-z0-9][a-z0-9._-]*/)*[a-z0-9][a-z0-9._-]*\\.(?:avif|webp)$"
+    },
+    "localVariantPath": {
+      "description": "Caminho, a partir da raiz do site, de uma variante gerada no build pelo astro:assets, sem barra inicial, como dist/_astro/discord.Bx12.avif.",
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^(?:[A-Za-z0-9_][A-Za-z0-9._-]*/)+[A-Za-z0-9_][A-Za-z0-9._-]*\\.(?:avif|webp)$"
+    },
+    "profileName": {
+      "description": "Nome do perfil de imagem declarado no astrofy.toml (item 49): hero, card, thumb, avatar, og ou um perfil próprio do site, como capture. Este contrato guarda só o nome; as regras do perfil ficam no astrofy.toml.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+    },
+    "contentHash": {
+      "description": "Hash SHA-256 do arquivo, em hexadecimal minúsculo com o prefixo sha256:.",
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "percent": {
+      "description": "Posição ou medida em porcentagem da imagem original, de 0 a 100.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "focusPoint": {
+      "description": "Ponto de foco usado pelos recortes automáticos de cada perfil, em porcentagem a partir do canto superior esquerdo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "description": "Posição horizontal do foco, de 0 (esquerda) a 100 (direita).",
+          "$ref": "#/$defs/percent"
+        },
+        "y": {
+          "description": "Posição vertical do foco, de 0 (topo) a 100 (base).",
+          "$ref": "#/$defs/percent"
+        }
+      }
+    },
+    "crop": {
+      "description": "Recorte manual aplicado antes de gerar as variantes, em porcentagem da original.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "description": "Início horizontal do recorte.",
+          "$ref": "#/$defs/percent"
+        },
+        "y": {
+          "description": "Início vertical do recorte.",
+          "$ref": "#/$defs/percent"
+        },
+        "width": {
+          "description": "Largura do recorte, maior que zero.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "height": {
+          "description": "Altura do recorte, maior que zero.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "credit": {
+      "description": "Crédito do autor da imagem, mostrado junto dela quando a licença pede (item 121). Obrigatório nas imagens do Unsplash.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "author"
+      ],
+      "properties": {
+        "author": {
+          "description": "Nome público do autor como aparece na fonte.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "authorUrl": {
+          "description": "Página pública do autor na fonte.",
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceUrl": {
+          "description": "Página pública da imagem na fonte.",
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "description": "Licença da imagem, como Unsplash License ou uso próprio.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    },
+    "uploadOrigin": {
+      "description": "Imagem enviada pela pessoa na Biblioteca (item 85) ou trazida do site existente na migração.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem em envio próprio.",
+          "const": "upload"
+        },
+        "uploadedAt": {
+          "description": "Momento do envio da original ao R2.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        },
+        "importedFrom": {
+          "description": "Caminho antigo da imagem no site, quando ela veio da migração, como public/discord/discord.png.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    },
+    "unsplashOrigin": {
+      "description": "Imagem escolhida na busca do Unsplash (item 121). O crédito do autor é obrigatório no objeto de imagem e no manifesto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "photoId"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem no Unsplash.",
+          "const": "unsplash"
+        },
+        "photoId": {
+          "description": "Id público da foto no Unsplash.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{6,20}$"
+        }
+      }
+    },
+    "aiOrigin": {
+      "description": "Imagem gerada por IA na Biblioteca (item 121), opcional, com a chave como segredo e o custo registrado no D1.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "provider",
+        "model"
+      ],
+      "properties": {
+        "source": {
+          "description": "Fixa a origem em geração por IA.",
+          "const": "ai-generated"
+        },
+        "provider": {
+          "description": "Serviço que gerou a imagem, em kebab-case, como openai ou google.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "model": {
+          "description": "Modelo usado na geração, como aparece na API.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$",
+          "maxLength": 80
+        },
+        "generatedAt": {
+          "description": "Momento da geração.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        }
+      }
+    },
+    "origin": {
+      "description": "De onde a original veio: upload, unsplash ou ai-generated.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/uploadOrigin"
+        },
+        {
+          "$ref": "#/$defs/unsplashOrigin"
+        },
+        {
+          "$ref": "#/$defs/aiOrigin"
+        }
+      ]
+    },
+    "image": {
+      "description": "Objeto de imagem do conteúdo JSON (itens 48, 49 e 121). Aponta para a original no R2 pela chave, declara o uso (perfil do astrofy.toml) e exige alt: vazio só com decorative: true. O build e o astrofy images geram as variantes a partir daqui.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "alt",
+        "usage",
+        "origin"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/originalKey"
+        },
+        "alt": {
+          "description": "Texto alternativo no idioma do conteúdo. Vazio só quando decorative é true.",
+          "type": "string",
+          "maxLength": 300
+        },
+        "decorative": {
+          "description": "true quando a imagem é só decorativa e o alt fica vazio de propósito.",
+          "type": "boolean"
+        },
+        "usage": {
+          "$ref": "#/$defs/profileName"
+        },
+        "width": {
+          "description": "Largura da original em pixels, usada para reservar o espaço.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "description": "Altura da original em pixels, usada para reservar o espaço.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "focus": {
+          "$ref": "#/$defs/focusPoint"
+        },
+        "crop": {
+          "$ref": "#/$defs/crop"
+        },
+        "credit": {
+          "$ref": "#/$defs/credit"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decorative": {
+                "const": true
+              }
+            },
+            "required": [
+              "decorative"
+            ]
+          },
+          "then": {
+            "properties": {
+              "alt": {
+                "const": ""
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "alt": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "properties": {
+              "focus": true,
+              "crop": true
+            },
+            "required": [
+              "focus",
+              "crop"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "const": "unsplash"
+                  }
+                },
+                "required": [
+                  "source"
+                ]
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "properties": {
+              "credit": true
+            },
+            "required": [
+              "credit"
+            ]
+          }
+        }
+      ]
+    },
+    "variant": {
+      "description": "Versão otimizada gerada pelo astrofy images para um perfil: largura, formato, peso, hash e onde ficou.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "format",
+        "bytes",
+        "hash",
+        "location"
+      ],
+      "properties": {
+        "width": {
+          "description": "Largura da variante em pixels.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "description": "Altura da variante em pixels, depois da proporção do perfil.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "description": "Formato da variante: avif ou webp (item 49).",
+          "enum": [
+            "avif",
+            "webp"
+          ]
+        },
+        "bytes": {
+          "description": "Peso da variante em bytes.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "hash": {
+          "$ref": "#/$defs/contentHash"
+        },
+        "location": {
+          "description": "Onde a variante ficou, conforme o astrofy.toml (item 48): local (gerada no build) ou r2.",
+          "enum": [
+            "local",
+            "r2"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/localVariantPath"
+        },
+        "key": {
+          "$ref": "#/$defs/variantKey"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "location": {
+              "description": "Variante local: exige path e recusa key.",
+              "const": "local"
+            },
+            "path": true
+          },
+          "required": [
+            "path"
+          ],
+          "not": {
+            "properties": {
+              "key": true
+            },
+            "required": [
+              "key"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "location": {
+              "description": "Variante no R2: exige key e recusa path.",
+              "const": "r2"
+            },
+            "key": true
+          },
+          "required": [
+            "key"
+          ],
+          "not": {
+            "properties": {
+              "path": true
+            },
+            "required": [
+              "path"
+            ]
+          }
+        }
+      ]
+    },
+    "profileRendition": {
+      "description": "Variantes de uma original num perfil e a conferência do peso máximo do perfil, lido do astrofy.toml.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "maxBytes",
+        "weightCheck",
+        "variants"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/profileName"
+        },
+        "maxBytes": {
+          "description": "Peso máximo de cada variante no perfil, copiado do astrofy.toml no momento da geração.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "weightCheck": {
+          "description": "pass quando todas as variantes ficam dentro do peso máximo; fail quando alguma passa dele, e o check acusa.",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "variants": {
+          "description": "Variantes geradas, uma por largura e formato.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        }
+      }
+    },
+    "usageRef": {
+      "description": "Lugar do conteúdo que usa a imagem, para a aba Mídia mostrar onde cada imagem aparece (item 85).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "path",
+        "profile"
+      ],
+      "properties": {
+        "file": {
+          "description": "Arquivo de conteúdo ou item compartilhado, a partir da raiz do site, como src/content/pages/index.pt-BR.json.",
+          "type": "string",
+          "pattern": "^src/content/[A-Za-z0-9_./\\[\\]-]+\\.json$"
+        },
+        "path": {
+          "description": "Caminho do objeto de imagem dentro do arquivo, em notação de pontos.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/dataPath"
+        },
+        "profile": {
+          "$ref": "#/$defs/profileName"
+        }
+      }
+    },
+    "manifestEntry": {
+      "description": "Uma original no manifesto: chave, hash, medidas, origem, onde é usada e as variantes por perfil.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "hash",
+        "format",
+        "width",
+        "height",
+        "bytes",
+        "origin",
+        "usedIn",
+        "renditions"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/originalKey"
+        },
+        "hash": {
+          "$ref": "#/$defs/contentHash"
+        },
+        "format": {
+          "description": "Formato da original.",
+          "enum": [
+            "avif",
+            "webp",
+            "png",
+            "jpeg",
+            "gif",
+            "svg"
+          ]
+        },
+        "width": {
+          "description": "Largura da original em pixels.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "description": "Altura da original em pixels.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "bytes": {
+          "description": "Peso da original em bytes.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "credit": {
+          "$ref": "#/$defs/credit"
+        },
+        "usedIn": {
+          "description": "Lugares do conteúdo que usam a original.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/usageRef"
+          }
+        },
+        "renditions": {
+          "description": "Variantes por perfil. Uma original usada em dois perfis tem duas entradas.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/profileRendition"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "const": "unsplash"
+                  }
+                },
+                "required": [
+                  "source"
+                ]
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "properties": {
+              "credit": true
+            },
+            "required": [
+              "credit"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,824 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/astrofy-toml.schema.json",
+  "title": "Configuração astrofy.toml do Astrofy 1.0",
+  "description": "Contrato do arquivo astrofy.toml na raiz de cada site Astro, validado após a leitura do TOML. Reúne identificação, idiomas, caminhos, nomes públicos de D1 e R2 na conta Cloudflare do dono, hospedagem, perfis de imagem, preferências, integrações sem segredos, recursos ativáveis, roteamento de agentes, automações e limites técnicos. Qualquer campo de segredo (token, secret, apiKey, password) é recusado.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "site",
+    "paths",
+    "cloudflare",
+    "images",
+    "preferences",
+    "integrations"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Endereço do schema usado pelo editor quando o documento é inspecionado em JSON, opcional.",
+      "type": "string"
+    },
+    "contractVersion": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+    },
+    "site": {
+      "$ref": "#/$defs/siteIdentity"
+    },
+    "paths": {
+      "$ref": "#/$defs/sitePaths"
+    },
+    "cloudflare": {
+      "$ref": "#/$defs/cloudflareConfig"
+    },
+    "images": {
+      "$ref": "#/$defs/imagesConfig"
+    },
+    "preferences": {
+      "$ref": "#/$defs/sitePreferences"
+    },
+    "integrations": {
+      "$ref": "#/$defs/integrationsConfig"
+    },
+    "features": {
+      "$ref": "#/$defs/featuresConfig"
+    },
+    "agents": {
+      "$ref": "#/$defs/agentsConfig"
+    },
+    "automations": {
+      "description": "Automações agendadas do site gravadas no Git (item 67). O histórico de execuções fica no D1 do site.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/automationJob"
+      }
+    },
+    "limits": {
+      "$ref": "#/$defs/technicalLimits"
+    },
+    "notes": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+    }
+  },
+  "$defs": {
+    "relativePath": {
+      "description": "Caminho relativo à raiz do site, sem barra inicial nem retorno de pasta (..).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+    },
+    "hostname": {
+      "description": "Domínio público do site ou serviço, em minúsculas, sem protocolo nem barra.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 253,
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+    },
+    "uuid": {
+      "description": "Identificador UUID v4 usado em recursos públicos do Cloudflare.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "role": {
+      "description": "Papel de uma pessoa no site (itens 93, 106 e 186).",
+      "enum": [
+        "owner",
+        "developer",
+        "designer",
+        "editor",
+        "reviewer",
+        "client"
+      ]
+    },
+    "siteIdentity": {
+      "description": "Identificação pública do site, idiomas suportados e domínio principal (itens 18 e 42).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "domain",
+        "url",
+        "defaultLocale",
+        "locales"
+      ],
+      "properties": {
+        "id": {
+          "description": "Identificador estável do site em kebab-case.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "name": {
+          "description": "Nome público do site exibido no painel e nos relatórios.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "domain": {
+          "description": "Domínio canônico principal do site, sem protocolo.",
+          "$ref": "#/$defs/hostname"
+        },
+        "url": {
+          "description": "URL canônica base do site com protocolo HTTPS.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "defaultLocale": {
+          "description": "Idioma padrão do site. Precisa constar em locales.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "locales": {
+          "description": "Idiomas habilitados no site (item 18).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+          }
+        },
+        "trailingSlash": {
+          "description": "Política de barra final nas rotas do Astro.",
+          "enum": [
+            "always",
+            "never",
+            "ignore"
+          ]
+        },
+        "kit": {
+          "description": "Kit opcional do astrofy-starter-kit usado na criação do site (itens 42 e 43).",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        }
+      }
+    },
+    "sitePaths": {
+      "description": "Caminhos canônicos do repositório do site para specs, conteúdo, guia de design e marca (itens 8, 16, 47 e 113).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specs",
+        "content",
+        "design",
+        "brand"
+      ],
+      "properties": {
+        "specs": {
+          "description": "Diretório das specs (pages/, landings/, tasks/).",
+          "$ref": "#/$defs/relativePath"
+        },
+        "content": {
+          "description": "Diretório do conteúdo estruturado e das coleções (src/content).",
+          "$ref": "#/$defs/relativePath"
+        },
+        "design": {
+          "description": "Arquivo do guia de design na raiz do site (DESIGN.md).",
+          "$ref": "#/$defs/relativePath"
+        },
+        "brand": {
+          "description": "Diretório com a base da marca no Git (brand/).",
+          "$ref": "#/$defs/relativePath"
+        },
+        "shared": {
+          "description": "Diretório da biblioteca de conteúdo compartilhado (src/content/shared).",
+          "$ref": "#/$defs/relativePath"
+        },
+        "templates": {
+          "description": "Diretório dos templates salvos do construtor (src/content/templates).",
+          "$ref": "#/$defs/relativePath"
+        },
+        "events": {
+          "description": "Arquivo do catálogo de eventos e consentimento (src/content/events.json).",
+          "$ref": "#/$defs/relativePath"
+        },
+        "imagesManifest": {
+          "description": "Arquivo do manifesto de imagens gerado pelo astrofy images (.astrofy/images.json).",
+          "$ref": "#/$defs/relativePath"
+        }
+      }
+    },
+    "hostingConfig": {
+      "description": "Destino de hospedagem e publicação do site (itens 110 e 180).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "description": "Provedor de hospedagem: Cloudflare Workers ou Pages como padrão, ou adaptadores aceitos.",
+          "enum": [
+            "cloudflare-workers",
+            "cloudflare-pages",
+            "netlify",
+            "vercel",
+            "vps-static"
+          ]
+        },
+        "projectName": {
+          "description": "Nome público do projeto ou Worker no provedor de hospedagem.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "productionBranch": {
+          "description": "Branch usada na publicação em produção (item 180, padrão main).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9._/-]+$"
+        }
+      }
+    },
+    "cloudflareConfig": {
+      "description": "Recursos públicos do site na conta Cloudflare do dono (itens 20, 28, 31 e 110). Nunca inclui tokens nem chaves.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "d1Database",
+        "r2Bucket",
+        "hosting"
+      ],
+      "properties": {
+        "d1Database": {
+          "description": "Nome público do banco D1 exclusivo do site na conta do dono.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "d1DatabaseId": {
+          "description": "UUID público do banco D1 gravado pelo astrofy setup (item 20).",
+          "$ref": "#/$defs/uuid"
+        },
+        "r2Bucket": {
+          "description": "Nome público do bucket R2 do dono que guarda originais de mídia, capturas e relatórios.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$"
+        },
+        "r2PublicUrl": {
+          "description": "Domínio público de entrega de mídia quando variantes otimizadas ficam no R2.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "hosting": {
+          "$ref": "#/$defs/hostingConfig"
+        }
+      }
+    },
+    "imageProfile": {
+      "description": "Perfil de imagem por uso (item 49): larguras, formatos AVIF e WebP, qualidade, proporção e peso máximo conferido no manifesto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widths",
+        "formats",
+        "quality",
+        "maxBytes"
+      ],
+      "properties": {
+        "widths": {
+          "description": "Larguras em pixels geradas pelo astrofy images para este perfil.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 4096
+          }
+        },
+        "formats": {
+          "description": "Formatos otimizados gerados para o perfil: AVIF e/ou WebP.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "avif",
+              "webp"
+            ]
+          }
+        },
+        "quality": {
+          "description": "Qualidade de compressão de 1 a 100.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "aspectRatio": {
+          "description": "Proporção alvo do recorte (como 16:9, 1:1 ou 1200:630) ou auto para preservar a original.",
+          "type": "string",
+          "pattern": "^(?:auto|[1-9][0-9]*:[1-9][0-9]*)$"
+        },
+        "maxBytes": {
+          "description": "Peso máximo permitido por variante em bytes. Conferido pelo astrofy images e registrado no manifesto.",
+          "type": "integer",
+          "minimum": 1024
+        },
+        "fit": {
+          "description": "Modo de ajuste no recorte quando há aspectRatio fixo.",
+          "enum": [
+            "cover",
+            "contain",
+            "inside"
+          ]
+        }
+      }
+    },
+    "imagesConfig": {
+      "description": "Política de armazenamento e perfis de imagem do site (itens 48 e 49).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originals",
+        "variants",
+        "profiles"
+      ],
+      "properties": {
+        "originals": {
+          "description": "As originais ficam sempre no bucket R2 do dono do site (item 48).",
+          "const": "r2"
+        },
+        "variants": {
+          "description": "Onde ficam as versões de produção: local (build pelo astro:assets), r2 ou both (ambos).",
+          "enum": [
+            "local",
+            "r2",
+            "both"
+          ]
+        },
+        "profiles": {
+          "description": "Mapa de perfis por uso (hero, card, thumb, avatar, og e perfis próprios do site como capture).",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "allOf": [
+              {
+                "$ref": "https://astrofy.promovaweb.com/contracts/1.0/image.schema.json#/$defs/profileName"
+              },
+              {
+                "not": {
+                  "type": "string",
+                  "pattern": "(?:^|-)(?:token|secret|apikey|api-key|password|passwd|private-key|credential)(?:-|$)"
+                }
+              }
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/imageProfile"
+          }
+        }
+      }
+    },
+    "sitePreferences": {
+      "description": "Preferências operacionais e editoriais do site (itens 15, 80, 94, 120 e 128).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "landingNavigation"
+      ],
+      "properties": {
+        "landingNavigation": {
+          "description": "Navegação padrão das landings: focus (reduzida, padrão do item 15) ou full.",
+          "enum": [
+            "focus",
+            "full"
+          ]
+        },
+        "approvalRoles": {
+          "description": "Papéis exigidos para aprovar a publicação de uma página ou landing (item 94).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/role"
+          }
+        },
+        "leadRetentionDays": {
+          "description": "Prazo de retenção de leads na caixa opcional do D1 do site, em dias (item 120).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "auditRetentionDays": {
+          "description": "Prazo de retenção da trilha de auditoria do site, em dias (item 128).",
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 3650
+        },
+        "discordAlertChannel": {
+          "description": "Nome público do canal configurado no Discordfy para alertas do site (item 80), sem URL de webhook.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        }
+      }
+    },
+    "dataforseoIntegration": {
+      "description": "Configuração pública do DataForSEO (item 23). A chave fica cifrada no D1 da suíte (item 177).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga a coleta pelo DataForSEO neste site.",
+          "type": "boolean"
+        },
+        "locationCode": {
+          "description": "Código numérico de localização do DataForSEO (por exemplo 2076 para Brasil).",
+          "type": "integer",
+          "minimum": 1
+        },
+        "languageCode": {
+          "description": "Código de idioma usado nas consultas ao DataForSEO (por exemplo pt).",
+          "type": "string",
+          "pattern": "^[a-z]{2,3}$"
+        }
+      }
+    },
+    "pagespeedIntegration": {
+      "description": "Configuração pública do PageSpeed Insights (itens 23 e 178). A chave fica cifrada no D1 da suíte.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga a medição pós-deploy pelo PageSpeed Insights.",
+          "type": "boolean"
+        },
+        "strategy": {
+          "description": "Estratégia de medição: mobile, desktop ou both.",
+          "enum": [
+            "mobile",
+            "desktop",
+            "both"
+          ]
+        }
+      }
+    },
+    "composioIntegration": {
+      "description": "Configuração pública do Composio para GA4 e Search Console (item 190). A chave da agência fica cifrada no D1 da suíte.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga a conexão Google via Composio neste site.",
+          "type": "boolean"
+        },
+        "siteUserId": {
+          "description": "Identificador público do usuário do site dentro da conta Composio da agência.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9._:-]+$"
+        },
+        "ga4PropertyId": {
+          "description": "Id numérico público da propriedade GA4 lida pelo Composio.",
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "searchConsoleSiteUrl": {
+          "description": "Propriedade do Google Search Console (URL ou sc-domain:dominio).",
+          "type": "string",
+          "pattern": "^(?:https://.+|sc-domain:[a-z0-9.-]+)$"
+        }
+      }
+    },
+    "ga4Integration": {
+      "description": "Identificador público do GA4 ou Google Tag Manager no site (item 51).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga a camada de eventos para o GA4.",
+          "type": "boolean"
+        },
+        "via": {
+          "description": "Forma de carregamento: gtag direto ou contêiner gtm.",
+          "enum": [
+            "gtag",
+            "gtm"
+          ]
+        },
+        "measurementId": {
+          "description": "Identificador público G-XXXXXXXXXX ou GTM-XXXXXXX.",
+          "type": "string",
+          "pattern": "^(?:G-[A-Z0-9]{6,14}|GTM-[A-Z0-9]{5,10})$"
+        }
+      }
+    },
+    "resendIntegration": {
+      "description": "Configuração pública de envio de e-mail via Resend (item 138). A chave fica cifrada no D1 da suíte.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga envios de e-mail ligados a este site pelo Resend.",
+          "type": "boolean"
+        },
+        "fromDomain": {
+          "description": "Domínio remetente verificado com SPF e DKIM.",
+          "$ref": "#/$defs/hostname"
+        },
+        "fromName": {
+          "description": "Nome público exibido como remetente.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "turnstileIntegration": {
+      "description": "Proteção contra spam dos formulários pelo Cloudflare Turnstile (item 194). A chave secreta fica cifrada no D1 da suíte.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga o desafio Turnstile nos formulários do site.",
+          "type": "boolean"
+        },
+        "siteKey": {
+          "description": "Chave pública (site key) do Turnstile renderizada no navegador.",
+          "type": "string",
+          "pattern": "^0x[0-9A-Za-z_-]{16,40}$"
+        }
+      }
+    },
+    "unsplashIntegration": {
+      "description": "Busca de fotos do Unsplash na Biblioteca (item 121). A chave fica cifrada no D1 da suíte.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga a busca do Unsplash na Biblioteca deste site.",
+          "type": "boolean"
+        }
+      }
+    },
+    "aiImagesIntegration": {
+      "description": "Geração opcional de imagens por IA na Biblioteca (item 121). A chave fica cifrada no D1 da suíte.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Liga ou desliga a geração de imagens por IA na Biblioteca.",
+          "type": "boolean"
+        },
+        "provider": {
+          "description": "Fornecedor público usado para geração, como openai ou google.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "model": {
+          "description": "Nome público do modelo de imagem.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$",
+          "maxLength": 80
+        }
+      }
+    },
+    "integrationsConfig": {
+      "description": "Integrações ligadas no site, só com liga/desliga e identificadores públicos. Nenhum segredo entra aqui (item 177).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataforseo",
+        "pagespeed",
+        "composio",
+        "ga4",
+        "resend",
+        "turnstile"
+      ],
+      "properties": {
+        "dataforseo": {
+          "$ref": "#/$defs/dataforseoIntegration"
+        },
+        "pagespeed": {
+          "$ref": "#/$defs/pagespeedIntegration"
+        },
+        "composio": {
+          "$ref": "#/$defs/composioIntegration"
+        },
+        "ga4": {
+          "$ref": "#/$defs/ga4Integration"
+        },
+        "resend": {
+          "$ref": "#/$defs/resendIntegration"
+        },
+        "turnstile": {
+          "$ref": "#/$defs/turnstileIntegration"
+        },
+        "unsplash": {
+          "$ref": "#/$defs/unsplashIntegration"
+        },
+        "aiImages": {
+          "$ref": "#/$defs/aiImagesIntegration"
+        }
+      }
+    },
+    "featuresConfig": {
+      "description": "Pacote de recursos ativáveis por site (item 137), cada um com componente, schema e check.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "search": {
+          "description": "Busca estática com Pagefind.",
+          "type": "boolean"
+        },
+        "newsletter": {
+          "description": "Formulário de newsletter com destino externo.",
+          "type": "boolean"
+        },
+        "floatingWhatsapp": {
+          "description": "Botão flutuante do WhatsApp.",
+          "type": "boolean"
+        },
+        "consentBanner": {
+          "description": "Banner de consentimento LGPD.",
+          "type": "boolean"
+        },
+        "timedNotices": {
+          "description": "Avisos e faixas com data de validade.",
+          "type": "boolean"
+        },
+        "statusPage": {
+          "description": "Página de status do serviço.",
+          "type": "boolean"
+        },
+        "structuredFaq": {
+          "description": "FAQ com dados estruturados FAQPage.",
+          "type": "boolean"
+        },
+        "localBusinessMap": {
+          "description": "Mapa e horário de atendimento para negócio local.",
+          "type": "boolean"
+        },
+        "testimonials": {
+          "description": "Bloco de depoimentos autorizados.",
+          "type": "boolean"
+        },
+        "gallery": {
+          "description": "Galeria de imagens otimizadas.",
+          "type": "boolean"
+        }
+      }
+    },
+    "agentRoute": {
+      "description": "Escolha de agente, modelo e esforço para um tipo de tarefa do site (itens 61 e 87).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent",
+        "model"
+      ],
+      "properties": {
+        "agent": {
+          "description": "Agente usado no terminal do herdr-core.",
+          "enum": [
+            "claude",
+            "codex",
+            "agy",
+            "opencode"
+          ]
+        },
+        "model": {
+          "description": "Identificador público do modelo configurado para o agente.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "effort": {
+          "description": "Nível de esforço de raciocínio do modelo, quando suportado.",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "agentsConfig": {
+      "description": "Mapeamento de tipo de tarefa para agente, modelo e esforço (itens 61 e 87).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "routes"
+      ],
+      "properties": {
+        "routes": {
+          "description": "Um destino de agente por tipo de tarefa.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "design",
+              "content",
+              "code",
+              "seo",
+              "analysis",
+              "translation",
+              "speed",
+              "brand",
+              "copy",
+              "migration"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/agentRoute"
+          }
+        }
+      }
+    },
+    "automationJob": {
+      "description": "Definição de uma automação agendada do site no Git (itens 67, 87, 89, 111, 124 e 171).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "schedule",
+        "enabled"
+      ],
+      "properties": {
+        "id": {
+          "description": "Identificador único da automação no site.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "kind": {
+          "description": "Tipo da automação executada pelo servidor.",
+          "enum": [
+            "seo-collect",
+            "pagespeed-check",
+            "uptime-check",
+            "link-scan",
+            "dependency-audit",
+            "daily-capture",
+            "monthly-report",
+            "ai-analysis",
+            "scheduled-publish",
+            "landing-expiry"
+          ]
+        },
+        "schedule": {
+          "description": "Expressão cron de cinco campos em UTC ou fuso do servidor.",
+          "type": "string",
+          "pattern": "^[^\\s]+\\s+[^\\s]+\\s+[^\\s]+\\s+[^\\s]+\\s+[^\\s]+$"
+        },
+        "enabled": {
+          "description": "Indica se a automação está ativa ou pausada.",
+          "type": "boolean"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "technicalLimits": {
+      "description": "Limites técnicos do site na VPS (itens 140, 176 e 207).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxConcurrentAgents": {
+          "description": "Limite de agentes simultâneos neste site. Fixo em 1 pela fila única por site (item 176).",
+          "const": 1
+        },
+        "maxConcurrentCaptures": {
+          "description": "Quantidade máxima de capturas do Playwright ao mesmo tempo neste site.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "maxBuildMinutes": {
+          "description": "Tempo máximo permitido para o build do site antes de encerrar.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        }
+      }
+    }
+  }
+}

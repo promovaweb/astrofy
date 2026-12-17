@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "parceiro-staycloud",
+  "type": "partner",
+  "locale": "pt-BR",
+  "label": "StayCloud",
+  "name": "StayCloud",
+  "pitch": "Servidor da StayCloud em São Paulo, com acesso root e disco NVMe, para deixar seus agentes de IA rodando o dia todo.",
+  "cta": {
+    "label": "Montar minha VPS",
+    "href": "https://cart.staycloud.com/aff?aff=343&to=vps-cloud&utm_source=afiliado&utm_campaign=promovaweb",
+    "rel": "sponsored"
+  },
+  "disclosure": "Link de parceiro da Promovaweb.",
+  "notes": "Tirado de `website/src/config/setupvibeStayCloud.ts` (link de afiliado e cartão `ia-makers`) e de `website/src/components/parceiros/StayCloudFaixa.astro` (aviso de parceria)."
+}

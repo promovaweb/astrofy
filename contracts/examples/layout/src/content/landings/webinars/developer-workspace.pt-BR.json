@@ -16,10 +16,15 @@
   },
   "details": {
     "image": {
-      "src": "/webinars/imersao-developer-workspace.png",
+      "key": "originals/webinars/imersao-developer-workspace.png",
       "alt": "Webinar Developer Workspace: VS Code, Orca Build e ClickUp",
+      "usage": "card",
       "width": 1200,
-      "height": 675
+      "height": 675,
+      "origin": {
+        "source": "upload",
+        "importedFrom": "public/webinars/imersao-developer-workspace.png"
+      }
     },
     "meta": [
       {
@@ -53,7 +58,17 @@
       {
         "name": "Promovaweb",
         "role": "Treinamento e mentoria de automação de marketing",
-        "image": "/webinars/promovaweb-avatar.jpg",
+        "image": {
+          "key": "originals/webinars/promovaweb-avatar.jpg",
+          "alt": "Logo da Promovaweb",
+          "usage": "avatar",
+          "width": 900,
+          "height": 900,
+          "origin": {
+            "source": "upload",
+            "importedFrom": "public/webinars/promovaweb-avatar.jpg"
+          }
+        },
         "bio": "Treinamento e mentoria de automação de marketing com n8n, Mautic, Typebot, Chatwoot e outras ferramentas do ecossistema."
       }
     ]

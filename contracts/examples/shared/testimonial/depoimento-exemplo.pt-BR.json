@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "depoimento-exemplo",
+  "type": "testimonial",
+  "locale": "pt-BR",
+  "label": "Depoimento de exemplo",
+  "quote": "Texto de exemplo para o teste do contrato. Um depoimento real entra com o texto, o nome e a autorização registrada da pessoa.",
+  "name": "Pessoa de exemplo",
+  "role": "Aluna do Plano Martech",
+  "consentRecordedAt": "2026-12-17T09:00:00-03:00",
+  "notes": "Exemplo hipotético: os depoimentos do site são de pessoas reais e ficam fora dos exemplos públicos do contrato."
+}

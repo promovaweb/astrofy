@@ -2,10 +2,12 @@
 
 Esta pasta guarda os JSON Schemas dos contratos do Astrofy 1.0: as specs
 que descrevem páginas, landings e tarefas de um site Astro, o layout que o
-construtor grava para cada rota e os registros de widgets e templates. Os contratos
-são públicos, como as skills e o `astrofy-starter-kit`, e servem tanto ao
-Astrofy Studio quanto a qualquer ferramenta que queira ler ou gravar as
-specs de um site.
+construtor grava para cada rota, os registros de widgets e templates, a
+biblioteca de conteúdo compartilhado, o JSON-LD, as imagens, o catálogo de
+eventos, o `astrofy.toml` e os manifestos de tabelas dos bancos Cloudflare
+D1 da suíte e de cada site. Os contratos são públicos, como as skills e o
+`astrofy-starter-kit`, e servem tanto ao Astrofy Studio quanto a qualquer
+ferramenta que queira ler ou gravar as specs de um site.
 
 ## Diferença para `packages/schemas/`
 
@@ -17,26 +19,48 @@ mudam mais. Os contratos do 1.0 nascem aqui, com outro endereço
 | Pasta | Linha | Estado |
 | --- | --- | --- |
 | `packages/schemas/` | 0.14 | congelada |
-| `contracts/schemas/` | 1.0 | em construção na fase 1 |
+| `contracts/schemas/` | 1.0 | fase 1 completa |
 
 ## Estrutura
 
 ```text
 contracts/
 ├── README.md
+├── d1/
+│   ├── generate-sql.mjs
+│   ├── site.sql
+│   ├── site.tables.json
+│   ├── suite.sql
+│   └── suite.tables.json
 ├── schemas/
+│   ├── astrofy-toml.schema.json
 │   ├── core.schema.json
+│   ├── d1-site.schema.json
+│   ├── d1-suite.schema.json
+│   ├── events.schema.json
+│   ├── image.schema.json
 │   ├── landingspec.schema.json
 │   ├── layout.schema.json
 │   ├── pagespec.schema.json
+│   ├── shared.schema.json
 │   ├── sitepec.schema.json
+│   ├── structured-data.schema.json
 │   ├── template.schema.json
 │   └── widget.schema.json
 └── examples/
+    ├── astrofy-toml/
+    │   ├── astrofy-example.toml
+    │   ├── astrofy-example.toml.json
+    │   ├── promovaweb.toml
+    │   └── promovaweb.toml.json
     ├── core/
     │   ├── home.json
     │   ├── planos.json
     │   └── portal-herdrfy.json
+    ├── events/
+    │   └── events.json
+    ├── images/
+    │   └── images.json
     ├── landingspec/
     │   ├── aula-aberta-founders.json
     │   ├── imersao-ia-aplicada-a-operacao.json
@@ -56,10 +80,16 @@ contracts/
     │   ├── colecao-blog-post.json
     │   ├── home.json
     │   └── portal-herdrfy.json
+    ├── shared/
+    │   └── <tipo>/<id>.pt-BR.json (12 itens: planos, FAQs, autor, CTA,
+    │       navegação, links, parceiro, projetos e um depoimento hipotético)
     ├── sitepec/
     │   ├── 0124-blog-mcp-antigravity.json
     │   ├── 0125-n8n-migracao-v3-quatro-guias.json
     │   └── 0126-setupvibe-docs-dev94.json
+    ├── structured-data/
+    │   ├── blog.json
+    │   └── portal-herdrfy.block.json
     ├── template/
     │   ├── header-landing-reduzido.json
     │   ├── header-site-principal.json
@@ -76,7 +106,8 @@ contracts/
 Os exemplos de cada contrato ficam em `examples/<contrato>/` e são
 documentos de teste tirados de páginas reais do website da Promovaweb. O
 exemplo `aula-aberta-founders.json` é hipotético e exercita o fim em 410 e a
-navegação completa. Os exemplos de layout seguem o caminho pela rota, com o
+navegação completa; o depoimento `depoimento-exemplo` também é hipotético,
+porque os depoimentos do site são de pessoas reais. Os exemplos de layout seguem o caminho pela rota, com o
 conteúdo de cada idioma ao lado, para conferir as ligações.
 
 ## Contratos
@@ -91,6 +122,8 @@ A fase 1 entrega um contrato por lote.
 | 4 | SITEPEC | `schemas/sitepec.schema.json` | entregue |
 | 5 | Layout | `schemas/layout.schema.json` | entregue |
 | 6 | Registro de widgets e templates | `schemas/widget.schema.json`, `schemas/template.schema.json` | entregue |
+| 7 | Conteúdo compartilhado, JSON-LD, imagens e eventos | `schemas/shared.schema.json`, `schemas/structured-data.schema.json`, `schemas/image.schema.json`, `schemas/events.schema.json` | entregue |
+| 8 | `astrofy.toml` e tabelas dos dois D1 | `schemas/astrofy-toml.schema.json`, `schemas/d1-suite.schema.json`, `schemas/d1-site.schema.json` | entregue |
 
 ### Núcleo comum
 
@@ -267,6 +300,106 @@ regras de containers, widgets, ligações, estilo e movimento sem duplicação.
 | `displayConditions` | obrigatório em `header`, `footer` e `page` e proibido em `block` e `loop-card`; define `priority`, `include` e `exclude` com regras `entire-site`, `route-prefix`, `collection`, `landings` e `routes` (item 197) |
 | `sampleContent` | conteúdo de exemplo opcional marcado com `placeholder: true` e `locale`, inserido junto com blocos da gaveta para troca editorial (item 157) |
 
+### Conteúdo compartilhado
+
+`schemas/shared.schema.json` descreve um item da biblioteca em
+`src/content/shared/<tipo>/<id>.<idioma>.json` (item 47), um arquivo por
+idioma. As seções citam o item pelo id numa ligação `shared` do layout, e a
+spec o declara em `content.sharedRefs`. A raiz escolhe o tipo por `oneOf`,
+e cada tipo é um objeto fechado com os campos comuns (`contractVersion`,
+`id`, `type`, `locale`, `label` e `notes`).
+
+| Tipo | Campos próprios |
+| --- | --- |
+| `plan` | nome, descrição, preço estruturado (valor, moeda, período, parcelas), recursos, selo, destaque, ação e imagem |
+| `price` | preço avulso com condições |
+| `testimonial` | texto, nome, papel, avatar, link e a data da autorização de publicação |
+| `faq` | perguntas e respostas, com fonte opcional |
+| `cta` | título, texto e ações principal e secundária |
+| `author` | nome, papel, biografia, avatar, perfil e redes públicas (`sameAs` do JSON-LD) |
+| `navigation` | marca, itens com um nível de submenu, botão e rótulo do seletor de tema |
+| `link-list` | lista de links em cartões |
+| `partner` | parceiro com chamada, botão `rel: sponsored` e aviso de parceria |
+| `project-list` | lista de projetos com destino e documentação |
+
+Toda mídia usa o objeto de imagem de `image.schema.json`.
+
+### JSON-LD
+
+`schemas/structured-data.schema.json` tem dois documentos finais (itens 163
+e 166):
+
+| `$def` | Arquivo | Papel |
+| --- | --- | --- |
+| `collectionRule` (raiz) | `src/content/structured-data/<coleção>.json` | nós do schema.org que todo item da coleção gera, com a coleção e a rota dinâmica da PAGESPEC do modelo |
+| `pageBlock` | bloco `structuredData` do JSON de conteúdo | `nodes` liga tipos novos, `disable` desliga nós herdados da regra e `extend` completa nós herdados |
+
+Cada nó tem `id` (vira o `@id`), um tipo da lista fechada do schema.org e
+as propriedades em camelCase. O valor de uma propriedade é uma ligação
+(`content`, `shared`, `entry` e `item`, as mesmas do layout, mais `site`,
+`computed` e `fixed`), uma referência a outros nós, um nó aninhado (como o
+`Offer` de um `Product`) ou uma lista mapeada (como as perguntas de um FAQ
+viradas em `Question`). O valor fixo aceita só número, booleano, código ou
+URL sem espaços: o texto vem sempre por ligação.
+
+### Imagens
+
+`schemas/image.schema.json` reúne os contratos de mídia (itens 48, 49 e
+121):
+
+| Parte | Papel |
+| --- | --- |
+| `$defs/image` | objeto de imagem do conteúdo: chave da original no R2 (`originals/...`), `alt` obrigatório (vazio só com `decorative: true`), uso pelo nome do perfil, medidas, foco ou recorte, crédito e origem (`upload`, `unsplash` com crédito obrigatório ou `ai-generated`) |
+| raiz | manifesto que o `astrofy images` grava em `.astrofy/images.json`: por original, a chave, o hash, as medidas, a origem, onde é usada e, por perfil, o peso máximo, a conferência de peso e as variantes (largura, AVIF ou WebP, peso, hash, local ou R2) |
+
+Os perfis em si ficam no `astrofy.toml` (lote 8); aqui entra só o nome.
+
+### Eventos e consentimento
+
+`schemas/events.schema.json` descreve o catálogo em `src/content/events.json`
+(itens 50, 51 e 194):
+
+| Campo | Papel |
+| --- | --- |
+| `ga4` | destino GA4 por `gtag` (`G-...`) ou `gtm` (`GTM-...`) e o Consent Mode |
+| `consent` | rota da política de privacidade, renovação e as três categorias da LGPD: `necessary` sempre concedida, `analytics` e `marketing` negadas até o aceite |
+| `events` | nome no formato do `eventName` da LANDINGSPEC e do formulário, descrição, gatilho (`form-submit`, `outbound-click`, `click` por atributo `data-`, `scroll-depth`, `video-progress`), parâmetros tipados sem dado pessoal, destino `ga4`, categoria com `waitForConsent: true` e a marca de conversão |
+
+### `astrofy.toml`
+
+`schemas/astrofy-toml.schema.json` descreve a configuração na raiz de cada site,
+validada depois da leitura do TOML (itens 15, 18, 20, 31, 48, 49, 61, 67, 87,
+94, 110, 120, 128, 137, 140, 176, 177 e 190). Todos os objetos são fechados e
+nenhum campo de segredo (`token`, `secret`, `apiKey`, `password`) é aceito: as
+chaves de API ficam cifradas no D1 da suíte.
+
+| Bloco | Papel |
+| --- | --- |
+| `site` | id em kebab-case, nome, domínio, URL HTTPS, idioma padrão, idiomas, `trailingSlash` e kit opcional |
+| `paths` | caminhos relativos de `specs`, `content`, `design` (`DESIGN.md`), `brand` e destinos auxiliares |
+| `cloudflare` | nomes públicos do D1 e do R2 na conta do dono, domínio público opcional do R2 e `hosting` (`cloudflare-workers`, `cloudflare-pages`, `netlify`, `vercel`, `vps-static`) |
+| `images` | `originals` fixo em `r2`, `variants` (`local`, `r2` ou `both`) e `profiles` por uso (`hero`, `card`, `thumb`, `avatar`, `og` e perfis próprios) com larguras, formatos `avif` e `webp`, qualidade, proporção e `maxBytes` |
+| `preferences` | navegação padrão das landings (`focus` ou `full`), papéis de aprovação, retenção de leads e auditoria e canal público do Discordfy |
+| `integrations` | liga/desliga e identificadores públicos de `dataforseo`, `pagespeed`, `composio`, `ga4`, `resend`, `turnstile`, `unsplash` e `aiImages`, sem segredos |
+| `features`, `agents`, `automations`, `limits` | recursos ativáveis (item 137), roteamento de agentes por tipo de tarefa (itens 61 e 87), automações agendadas no Git (item 67) e limites técnicos com `maxConcurrentAgents` fixo em `1` (item 176) |
+
+### Tabelas dos bancos D1
+
+`schemas/d1-suite.schema.json` e `schemas/d1-site.schema.json` descrevem os
+manifestos de tabelas SQLite dos dois bancos Cloudflare D1 (itens 20, 26, 27 e
+129). Os dois schemas exigem chave primária em toda tabela (simples ou
+composta) e recusam nomes de tabelas de specs, conteúdo do site, layout ou
+`DESIGN.md`, preservando a fronteira entre Git e D1 do item 27.
+
+| Manifesto | Conta | Tabelas | SQL gerado |
+| --- | --- | --- | --- |
+| `d1/suite.tables.json` | agência (`ownerAccount: agency`) | 19 tabelas: clientes, pessoas, passkeys, links mágicos, sessões, tokens de API, sites, papéis por site, propostas, contratos, horas de pessoas, execuções de agentes e IA, fila de tarefas, trava por página, chaves cifradas, licença, white label, webhooks e auditoria | `d1/suite.sql` |
+| `d1/site.tables.json` | dono do site (`ownerAccount: site-owner`) | 15 tabelas: chamadas brutas, métricas extraídas, capturas no R2, violações do axe, execuções de automações, revisões do construtor (item 192), aprovações, comentários, leads com retenção, pedidos do cliente, sugestões, marcas nos gráficos, alertas, testes e relatórios mensais | `d1/site.sql` |
+
+O script `d1/generate-sql.mjs` gera `d1/suite.sql` e `d1/site.sql` de forma
+determinística a partir dos manifestos. O modo `--check` confere que o SQL
+versionado corresponde aos manifestos.
+
 ### Relações que o schema não cobre
 
 O JSON Schema não compara valores entre campos. O `astrofy check` confere:
@@ -294,7 +427,32 @@ O JSON Schema não compara valores entre campos. O `astrofy check` confere:
   compatível, toda prop em `props` pertence à aba Estilo do widget com tipo
   e opção válidos, toda ligação em `bindings` pertence à aba Conteúdo, e
   cada ligação `content` de um template com `sampleContent` existe em
-  `sampleContent.data`.
+  `sampleContent.data`;
+- no conteúdo compartilhado, cada arquivo fica no caminho do seu tipo, id e
+  idioma, todo `content.sharedRefs` das specs tem item no idioma padrão e
+  toda ligação `shared` de layouts e templates aponta para um item com o
+  caminho pedido;
+- nas imagens, toda imagem do conteúdo e da biblioteca tem entrada no
+  manifesto com o lugar em `usedIn` e variantes no perfil do uso, todo
+  `usedIn` aponta para a imagem certa e a conferência de peso bate com o
+  peso das variantes;
+- no JSON-LD, a regra é da coleção e da rota da PAGESPEC, os ids não se
+  repetem, `disable`, `extend` e as referências apontam para nós que
+  existem, as ligações `shared` constam em `content.sharedRefs`, `entry`
+  só aparece em regra de coleção, `item` só em lista mapeada, e os nós
+  montados cobrem todos os `structuredDataTypes` da spec;
+- nos eventos, nomes e parâmetros não se repetem, e toda conversão das specs
+  e todo formulário dos layouts têm evento de conversão no catálogo, com a
+  mesma ação e, no clique externo, o domínio do destino;
+- no `astrofy.toml`, `site.defaultLocale` consta em `site.locales`, `site.url`
+  corresponde a `site.domain`, cada perfil citado no manifesto de imagens
+  existe em `images.profiles` com o mesmo `maxBytes` e `integrations.ga4`
+  combina com o catálogo de eventos;
+- nos manifestos de D1, nomes de tabelas, colunas e índices não se repetem,
+  todas as colunas citadas em chaves e índices existem na tabela, toda chave
+  estrangeira aponta para tabela e coluna existentes no mesmo banco e o SQL
+  gerado por `d1/generate-sql.mjs` bate com o arquivo versionado e executa em
+  SQLite.
 
 O teste já exercita essa conferência sobre os exemplos.
 
@@ -307,6 +465,9 @@ Pela raiz do Hub:
 ```
 
 O teste compila o núcleo, a PAGESPEC, a LANDINGSPEC, a SITEPEC, o layout,
-o registro de widgets e o registro de templates no Ajv em modo estrito, com
-`ajv-formats`, valida os exemplos e confere que documentos inválidos são
-recusados. Ele também roda junto da suíte unitária (`npm test`).
+o registro de widgets, o registro de templates, a imagem, o conteúdo
+compartilhado, o JSON-LD, os eventos, o `astrofy.toml` e os manifestos dos
+dois D1 no Ajv em modo estrito, com `ajv-formats`, valida os exemplos, gera e
+executa o SQL dos D1 em memória com `node:sqlite` quando disponível e confere
+que documentos inválidos são recusados. Ele também roda junto da suíte
+unitária (`npm test`).

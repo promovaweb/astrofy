@@ -893,7 +893,7 @@
           "bindings": {
             "src": {
               "source": "content",
-              "path": "community.capture.src"
+              "path": "community.capture"
             },
             "alt": {
               "source": "content",
@@ -1040,7 +1040,7 @@
           "bindings": {
             "src": {
               "source": "content",
-              "path": "mentor.photo.src"
+              "path": "mentor.photo"
             },
             "alt": {
               "source": "content",

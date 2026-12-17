@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "navegacao-principal",
+  "type": "navigation",
+  "locale": "pt-BR",
+  "label": "Navegação principal",
+  "logo": {
+    "label": "Promovaweb",
+    "href": "/"
+  },
+  "items": [
+    {
+      "label": "Planos",
+      "href": "/planos/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    },
+    {
+      "label": "Comunidade",
+      "href": "/comunidade/"
+    },
+    {
+      "label": "Harness",
+      "href": "/harness/"
+    },
+    {
+      "label": "Ferramentas",
+      "href": "/ferramentas/"
+    },
+    {
+      "label": "Changelog",
+      "href": "/changelog/"
+    },
+    {
+      "label": "Recursos",
+      "href": "/recursos/",
+      "children": [
+        {
+          "label": "Visão geral",
+          "href": "/recursos/"
+        },
+        {
+          "label": "Links",
+          "href": "/links/"
+        },
+        {
+          "label": "Skills",
+          "href": "/skills/"
+        },
+        {
+          "label": "Projetos open source",
+          "href": "/opensource/"
+        },
+        {
+          "label": "Docs",
+          "href": "/docs/"
+        },
+        {
+          "label": "Hermes Agent",
+          "href": "/hermes/"
+        },
+        {
+          "label": "Glossário",
+          "href": "/glossario/"
+        },
+        {
+          "label": "Vulnerabilidades",
+          "href": "/vulnerabilidades/"
+        },
+        {
+          "label": "Discord",
+          "href": "/discord/"
+        }
+      ]
+    },
+    {
+      "label": "Contato",
+      "href": "/contato/"
+    }
+  ],
+  "cta": {
+    "label": "Entrar",
+    "href": "https://comunidade.promovaweb.com"
+  },
+  "themeLabel": "Alternar entre modo claro e escuro",
+  "notes": "Tirado de `website/src/config/navigation.ts` (com Blog e Changelog ligados) e do rótulo de `website/src/components/ui/ModeSwitcher.astro`."
+}

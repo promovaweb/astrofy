@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/events.schema.json",
+  "title": "Catálogo de eventos e consentimento do Astrofy 1.0",
+  "description": "Catálogo de eventos do site em src/content/events.json (itens 50, 51 e 194). Cada evento tem nome padronizado (o mesmo formato do conversion.eventName da LANDINGSPEC e do formulário do layout), descrição, parâmetros tipados, a ação que o dispara e o destino GA4. O bloco consent declara as categorias da LGPD (necessário, análise e marketing): todo evento pertence a análise ou marketing e só sai depois do consentimento da sua categoria. O check confere que toda conversão das specs e todo formulário dos layouts têm evento no catálogo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "ga4",
+    "consent",
+    "events"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Endereço do schema usado pelo editor, opcional.",
+      "type": "string"
+    },
+    "contractVersion": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+    },
+    "ga4": {
+      "$ref": "#/$defs/ga4"
+    },
+    "consent": {
+      "$ref": "#/$defs/consent"
+    },
+    "events": {
+      "description": "Eventos do site, com nomes únicos.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "notes": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+    }
+  },
+  "$defs": {
+    "eventName": {
+      "description": "Nome padronizado do evento, no mesmo formato do conversion.eventName da LANDINGSPEC e do formulário do layout: snake_case com até 40 caracteres, como inscricao_webinar.",
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json#/$defs/eventName"
+    },
+    "paramName": {
+      "description": "Nome de parâmetro em snake_case com até 40 caracteres, sem os prefixos reservados do GA4 (ga_, google_, firebase_).",
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^(?!ga_|google_|firebase_)[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+    },
+    "ga4": {
+      "description": "Destino GA4 dos eventos. O id é público (aparece no HTML) e não é segredo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "via",
+        "id"
+      ],
+      "properties": {
+        "via": {
+          "description": "Como o site carrega o GA4: gtag (direto, id G-...) ou gtm (Google Tag Manager, id GTM-...).",
+          "enum": [
+            "gtag",
+            "gtm"
+          ]
+        },
+        "id": {
+          "description": "Id de medição do GA4 ou do contêiner do Tag Manager.",
+          "type": "string",
+          "pattern": "^(?:G-[A-Z0-9]{4,12}|GTM-[A-Z0-9]{4,10})$"
+        },
+        "consentMode": {
+          "description": "true quando o site usa o Consent Mode do Google, que mantém analytics_storage e ad_storage negados até a escolha da pessoa.",
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "via": {
+                "const": "gtag"
+              }
+            },
+            "required": [
+              "via"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^G-"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "via": {
+                "const": "gtm"
+              }
+            },
+            "required": [
+              "via"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^GTM-"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consentCategory": {
+      "description": "Categoria da LGPD: necessary (funcionamento do site, sem medição), analytics (medição de uso) ou marketing (anúncios, afiliados e remarketing).",
+      "enum": [
+        "necessary",
+        "analytics",
+        "marketing"
+      ]
+    },
+    "consent": {
+      "description": "Componente de consentimento (item 51). Necessário vem sempre concedido e não liga medição; análise e marketing começam negados (opt-in) e só liberam eventos depois do aceite.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyRoute",
+        "renewAfterDays",
+        "categories"
+      ],
+      "properties": {
+        "policyRoute": {
+          "description": "Rota da política de privacidade citada no banner.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/route"
+        },
+        "renewAfterDays": {
+          "description": "Dias até pedir o consentimento de novo.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 730
+        },
+        "categories": {
+          "description": "As três categorias, sempre presentes.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "necessary",
+            "analytics",
+            "marketing"
+          ],
+          "properties": {
+            "necessary": {
+              "description": "Cookies necessários ao funcionamento. Sempre concedidos.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "description",
+                "default"
+              ],
+              "properties": {
+                "label": {
+                  "description": "Nome da categoria no banner, no idioma padrão do site.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "description": {
+                  "description": "O que a categoria permite, no idioma padrão do site.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "default": {
+                  "description": "Estado antes da escolha da pessoa: sempre granted.",
+                  "const": "granted"
+                }
+              }
+            },
+            "analytics": {
+              "description": "Medição de uso. Começa negada.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "description",
+                "default"
+              ],
+              "properties": {
+                "label": {
+                  "description": "Nome da categoria no banner, no idioma padrão do site.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "description": {
+                  "description": "O que a categoria permite, no idioma padrão do site.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "default": {
+                  "description": "Estado antes da escolha da pessoa: sempre denied (opt-in).",
+                  "const": "denied"
+                }
+              }
+            },
+            "marketing": {
+              "description": "Anúncios, afiliados e remarketing. Começa negada.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "description",
+                "default"
+              ],
+              "properties": {
+                "label": {
+                  "description": "Nome da categoria no banner, no idioma padrão do site.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "description": {
+                  "description": "O que a categoria permite, no idioma padrão do site.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "default": {
+                  "description": "Estado antes da escolha da pessoa: sempre denied (opt-in).",
+                  "const": "denied"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "eventConsent": {
+      "description": "Exigência de consentimento do evento: a categoria e a espera pelo aceite antes do envio. Evento sem consentimento não entra no catálogo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "waitForConsent"
+      ],
+      "properties": {
+        "category": {
+          "description": "Categoria da LGPD do evento: analytics ou marketing. Necessário não envia evento ao GA4.",
+          "enum": [
+            "analytics",
+            "marketing"
+          ]
+        },
+        "waitForConsent": {
+          "description": "Sempre true: o evento fica retido até a pessoa aceitar a categoria e é descartado se ela recusar.",
+          "const": true
+        }
+      }
+    },
+    "trigger": {
+      "description": "Ação que dispara o evento.",
+      "oneOf": [
+        {
+          "description": "Envio confirmado de um formulário cujo conversion.eventName é o nome deste evento (item 194).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "description": "Fixa a ação no envio de formulário.",
+              "const": "form-submit"
+            }
+          }
+        },
+        {
+          "description": "Clique num link para outro domínio.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "hosts"
+          ],
+          "properties": {
+            "action": {
+              "description": "Fixa a ação no clique externo.",
+              "const": "outbound-click"
+            },
+            "hosts": {
+              "description": "Domínios de destino que disparam o evento.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "description": "Um domínio, sem protocolo.",
+                "type": "string",
+                "pattern": "^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$"
+              }
+            }
+          }
+        },
+        {
+          "description": "Clique num elemento marcado por um atributo data-, nunca por classe de estilo.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "selector"
+          ],
+          "properties": {
+            "action": {
+              "description": "Fixa a ação no clique interno.",
+              "const": "click"
+            },
+            "selector": {
+              "description": "Seletor por atributo data-, como [data-evento=\"clique_discord\"].",
+              "type": "string",
+              "pattern": "^\\[data-[a-z][a-z0-9-]*(?:=\"[^\"]+\")?\\]$"
+            }
+          }
+        },
+        {
+          "description": "Rolagem da página até as porcentagens indicadas.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "thresholds"
+          ],
+          "properties": {
+            "action": {
+              "description": "Fixa a ação na rolagem.",
+              "const": "scroll-depth"
+            },
+            "thresholds": {
+              "description": "Porcentagens que disparam o evento, uma vez cada.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "description": "Porcentagem de rolagem.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        {
+          "description": "Progresso de um vídeo do widget vídeo (item 199).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "thresholds"
+          ],
+          "properties": {
+            "action": {
+              "description": "Fixa a ação no progresso do vídeo.",
+              "const": "video-progress"
+            },
+            "thresholds": {
+              "description": "Porcentagens assistidas que disparam o evento.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "description": "Porcentagem assistida.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
+      ]
+    },
+    "param": {
+      "description": "Parâmetro enviado com o evento. Dado pessoal nunca entra: o lead fica no destino externo e na caixa opcional do D1 (itens 50 e 120).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "description",
+        "required",
+        "personalData"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/paramName"
+        },
+        "type": {
+          "description": "Tipo do valor: string, number, integer ou boolean.",
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean"
+          ]
+        },
+        "description": {
+          "description": "O que o parâmetro carrega.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "required": {
+          "description": "true quando o evento sempre leva o parâmetro.",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "De onde o valor sai: route (rota da página), link-url, link-host, form-id, campaign (utm_campaign), percent (rolagem ou vídeo), element (valor do atributo data-) ou fixed.",
+          "enum": [
+            "route",
+            "link-url",
+            "link-host",
+            "form-id",
+            "campaign",
+            "percent",
+            "element",
+            "fixed"
+          ]
+        },
+        "personalData": {
+          "description": "Sempre false: parâmetros não levam dado pessoal (nome, e-mail, telefone).",
+          "const": false
+        }
+      }
+    },
+    "event": {
+      "description": "Um evento do catálogo (item 51).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description",
+        "trigger",
+        "params",
+        "destinations",
+        "consent",
+        "conversion"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/eventName"
+        },
+        "description": {
+          "description": "O que a pessoa fez quando o evento sai.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "trigger": {
+          "$ref": "#/$defs/trigger"
+        },
+        "params": {
+          "description": "Parâmetros do evento, com nomes únicos.",
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "$ref": "#/$defs/param"
+          }
+        },
+        "destinations": {
+          "description": "Destinos do evento. Na linha 1.0, só ga4.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "description": "Um destino.",
+            "enum": [
+              "ga4"
+            ]
+          }
+        },
+        "consent": {
+          "$ref": "#/$defs/eventConsent"
+        },
+        "conversion": {
+          "description": "true quando o evento é a conversão de uma spec e vira evento principal no GA4.",
+          "type": "boolean"
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    }
+  }
+}

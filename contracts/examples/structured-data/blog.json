@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/structured-data.schema.json",
+  "contractVersion": "1.0.0",
+  "collection": "blog",
+  "route": "/blog/[...id]/",
+  "nodes": [
+    {
+      "id": "artigo",
+      "type": "BlogPosting",
+      "properties": {
+        "headline": {
+          "source": "entry",
+          "field": "data.title"
+        },
+        "description": {
+          "source": "entry",
+          "field": "data.description"
+        },
+        "datePublished": {
+          "source": "entry",
+          "field": "data.pubDate"
+        },
+        "dateModified": {
+          "source": "computed",
+          "value": "publishedAt"
+        },
+        "image": {
+          "source": "entry",
+          "field": "data.image"
+        },
+        "keywords": {
+          "source": "entry",
+          "field": "data.tags"
+        },
+        "url": {
+          "source": "computed",
+          "value": "canonicalUrl"
+        },
+        "mainEntityOfPage": {
+          "source": "computed",
+          "value": "canonicalUrl"
+        },
+        "inLanguage": {
+          "source": "computed",
+          "value": "locale"
+        },
+        "author": {
+          "nodes": [
+            "autor"
+          ]
+        },
+        "publisher": {
+          "source": "site",
+          "field": "organization"
+        }
+      }
+    },
+    {
+      "id": "autor",
+      "type": "Person",
+      "properties": {
+        "name": {
+          "source": "shared",
+          "ref": "autor-luiz-eduardo",
+          "path": "name"
+        },
+        "jobTitle": {
+          "source": "shared",
+          "ref": "autor-luiz-eduardo",
+          "path": "role"
+        },
+        "url": {
+          "source": "shared",
+          "ref": "autor-luiz-eduardo",
+          "path": "profileHref"
+        },
+        "image": {
+          "source": "shared",
+          "ref": "autor-luiz-eduardo",
+          "path": "avatar"
+        },
+        "sameAs": {
+          "each": {
+            "source": "shared",
+            "ref": "autor-luiz-eduardo",
+            "path": "social"
+          },
+          "value": {
+            "source": "item",
+            "field": "url"
+          }
+        }
+      }
+    },
+    {
+      "id": "trilha",
+      "type": "BreadcrumbList",
+      "properties": {
+        "itemListElement": {
+          "source": "computed",
+          "value": "breadcrumb"
+        }
+      }
+    }
+  ],
+  "notes": "Todo post do blog gera BlogPosting, Person e BreadcrumbList, os tipos esperados na PAGESPEC `colecao-blog-post.json`. O autor vem do item compartilhado `autor-luiz-eduardo`, o mesmo de `author: luizeof` nos posts de `website/src/content/blog/`."
+}

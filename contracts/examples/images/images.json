@@ -1,0 +1,276 @@
+{
+  "$schema": "../../schemas/image.schema.json",
+  "contractVersion": "1.0.0",
+  "generatedAt": "2026-12-17T10:00:00-03:00",
+  "images": [
+    {
+      "key": "originals/discord/discord.png",
+      "hash": "sha256:c1ea756a62aad15e908d207a850f2b6d6159b4d4701906acfd7ec30c62b0b450",
+      "format": "png",
+      "width": 3678,
+      "height": 2088,
+      "bytes": 2792597,
+      "origin": {
+        "source": "upload",
+        "importedFrom": "public/discord/discord.png"
+      },
+      "usedIn": [
+        {
+          "file": "src/content/pages/index.pt-BR.json",
+          "path": "community.capture",
+          "profile": "capture"
+        }
+      ],
+      "renditions": [
+        {
+          "profile": "capture",
+          "maxBytes": 250000,
+          "weightCheck": "pass",
+          "variants": [
+            {
+              "width": 1280,
+              "height": 727,
+              "format": "avif",
+              "bytes": 98000,
+              "hash": "sha256:aa3ff6d5d605f0c87af724912b0b269ee402457949b954684d8bf68772c5a9fc",
+              "location": "local",
+              "path": "dist/_astro/discord.capture-1280.avif"
+            },
+            {
+              "width": 1280,
+              "height": 727,
+              "format": "webp",
+              "bytes": 141000,
+              "hash": "sha256:4e394bbda0998f93835cd40369404e3a07a36a2eea0ca000be856eb32fb6ee84",
+              "location": "local",
+              "path": "dist/_astro/discord.capture-1280.webp"
+            },
+            {
+              "width": 1920,
+              "height": 1090,
+              "format": "avif",
+              "bytes": 176000,
+              "hash": "sha256:2027297f64b8bdaed425591510e8d9e008210bc1099b24f9e48b851d7aa8641f",
+              "location": "local",
+              "path": "dist/_astro/discord.capture-1920.avif"
+            },
+            {
+              "width": 1920,
+              "height": 1090,
+              "format": "webp",
+              "bytes": 238000,
+              "hash": "sha256:bba86837379a0d7d533f472acb484bdf3df403a5bff9e541e85e74899923906e",
+              "location": "local",
+              "path": "dist/_astro/discord.capture-1920.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "originals/pessoas/luizeof2.jpg",
+      "hash": "sha256:815e9dc74e9ddd78a04c8a13a21d04519447ca9e87985e43def113b5bbec694a",
+      "format": "jpeg",
+      "width": 1760,
+      "height": 1765,
+      "bytes": 984321,
+      "origin": {
+        "source": "upload",
+        "importedFrom": "public/luizeof2.jpg"
+      },
+      "usedIn": [
+        {
+          "file": "src/content/pages/index.pt-BR.json",
+          "path": "mentor.photo",
+          "profile": "card"
+        },
+        {
+          "file": "src/content/shared/author/autor-luiz-eduardo.pt-BR.json",
+          "path": "avatar",
+          "profile": "avatar"
+        }
+      ],
+      "renditions": [
+        {
+          "profile": "card",
+          "maxBytes": 120000,
+          "weightCheck": "pass",
+          "variants": [
+            {
+              "width": 480,
+              "height": 480,
+              "format": "avif",
+              "bytes": 31000,
+              "hash": "sha256:9fb502aedf68f65ac42a710eafe89683cdf02926293a4e68caaf15f8c89c3329",
+              "location": "local",
+              "path": "dist/_astro/luizeof2.card-480.avif"
+            },
+            {
+              "width": 480,
+              "height": 480,
+              "format": "webp",
+              "bytes": 44000,
+              "hash": "sha256:fd8000200e9aa5bdce5a060c39988900413beb59ae98ad43bb745bbacd93bbdd",
+              "location": "local",
+              "path": "dist/_astro/luizeof2.card-480.webp"
+            },
+            {
+              "width": 800,
+              "height": 800,
+              "format": "avif",
+              "bytes": 68000,
+              "hash": "sha256:773800c39340b9c2eaf6767a4235b309628843bf95231bcf4b0ebf9506fa3863",
+              "location": "local",
+              "path": "dist/_astro/luizeof2.card-800.avif"
+            },
+            {
+              "width": 800,
+              "height": 800,
+              "format": "webp",
+              "bytes": 97000,
+              "hash": "sha256:d4f3c6e6b438d259a3c7b5b5c3fd15bf95827108bfd94c5e3d0bd3130ad62adc",
+              "location": "local",
+              "path": "dist/_astro/luizeof2.card-800.webp"
+            }
+          ]
+        },
+        {
+          "profile": "avatar",
+          "maxBytes": 30000,
+          "weightCheck": "pass",
+          "variants": [
+            {
+              "width": 160,
+              "height": 160,
+              "format": "avif",
+              "bytes": 6200,
+              "hash": "sha256:89967f95233ae0fbb851fcf3afbd1f806cab73bcc7097ec50f0ce3ad7fdbf8a1",
+              "location": "local",
+              "path": "dist/_astro/luizeof2.avatar-160.avif"
+            },
+            {
+              "width": 160,
+              "height": 160,
+              "format": "webp",
+              "bytes": 8900,
+              "hash": "sha256:d65cd580b7bb779f35dabbc91af1fb57657c3f20fad2a7f6b8ba11fdcecf6196",
+              "location": "local",
+              "path": "dist/_astro/luizeof2.avatar-160.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "originals/webinars/imersao-developer-workspace.png",
+      "hash": "sha256:0847d5eb247fd6b26105b25789e245276dca584fe02c62a3f7e414fe7f0236ed",
+      "format": "png",
+      "width": 1200,
+      "height": 675,
+      "bytes": 343662,
+      "origin": {
+        "source": "upload",
+        "importedFrom": "public/webinars/imersao-developer-workspace.png"
+      },
+      "usedIn": [
+        {
+          "file": "src/content/landings/webinars/developer-workspace.pt-BR.json",
+          "path": "details.image",
+          "profile": "card"
+        }
+      ],
+      "renditions": [
+        {
+          "profile": "card",
+          "maxBytes": 120000,
+          "weightCheck": "pass",
+          "variants": [
+            {
+              "width": 480,
+              "height": 270,
+              "format": "avif",
+              "bytes": 22000,
+              "hash": "sha256:b02a58c2e56e904f88981cdb61dfda32e23b6b1bb4b26d86e786a582ee6e40ac",
+              "location": "r2",
+              "key": "variants/webinars/imersao-developer-workspace.card-480.avif"
+            },
+            {
+              "width": 480,
+              "height": 270,
+              "format": "webp",
+              "bytes": 34000,
+              "hash": "sha256:d4e1df9768e4134d18f1420b9d4c969a1ceb82ba7320230e16c2c26e95b77149",
+              "location": "r2",
+              "key": "variants/webinars/imersao-developer-workspace.card-480.webp"
+            },
+            {
+              "width": 800,
+              "height": 450,
+              "format": "avif",
+              "bytes": 51000,
+              "hash": "sha256:287ee5cd9e41d426e24b1fa2a43d5097f5a7c31e7c2fddea98a4cd333a06b76f",
+              "location": "r2",
+              "key": "variants/webinars/imersao-developer-workspace.card-800.avif"
+            },
+            {
+              "width": 800,
+              "height": 450,
+              "format": "webp",
+              "bytes": 79000,
+              "hash": "sha256:430852568fe48e570ea1c7794e18dcdb441d3d00e46256d1c05ddfa6609d7532",
+              "location": "r2",
+              "key": "variants/webinars/imersao-developer-workspace.card-800.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "originals/webinars/promovaweb-avatar.jpg",
+      "hash": "sha256:f92d4423ede4c9a44219089659272af5e78c661998ba0a30cd54c1f92a993037",
+      "format": "jpeg",
+      "width": 900,
+      "height": 900,
+      "bytes": 21406,
+      "origin": {
+        "source": "upload",
+        "importedFrom": "public/webinars/promovaweb-avatar.jpg"
+      },
+      "usedIn": [
+        {
+          "file": "src/content/landings/webinars/developer-workspace.pt-BR.json",
+          "path": "details.presenters.0.image",
+          "profile": "avatar"
+        }
+      ],
+      "renditions": [
+        {
+          "profile": "avatar",
+          "maxBytes": 30000,
+          "weightCheck": "pass",
+          "variants": [
+            {
+              "width": 160,
+              "height": 160,
+              "format": "avif",
+              "bytes": 3900,
+              "hash": "sha256:2f4404630c0b612a0483fb46ee306d5496847a7eb63a83f9b3f7e061d115ba50",
+              "location": "r2",
+              "key": "variants/webinars/promovaweb-avatar.avatar-160.avif"
+            },
+            {
+              "width": 160,
+              "height": 160,
+              "format": "webp",
+              "bytes": 5600,
+              "hash": "sha256:d301dd9503d6211b3acf269c261c819c135b650478db40818634d8c995543d8e",
+              "location": "r2",
+              "key": "variants/webinars/promovaweb-avatar.avatar-160.webp"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "Originais tiradas de `website/public/` (hash e peso reais). As variantes são ilustrativas: larguras, pesos e hashes mostram o formato do manifesto, sem arquivo gerado. A Home guarda as variantes localmente; a landing as guarda também no R2."
+}

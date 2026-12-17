@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "faq-home",
+  "type": "faq",
+  "locale": "pt-BR",
+  "label": "FAQ da Home",
+  "title": "Dúvidas frequentes",
+  "items": [
+    {
+      "question": "Qual plano devo escolher primeiro?",
+      "answer": "O Plano Martech é indicado para automação, marketing, atendimento e relatórios. O Plano IA Makers acrescenta criação de sistemas e agentes de IA e inclui todo o conteúdo do Martech. O Plano Founders é independente e atende negócios de tecnologia que precisam organizar gestão, contratos e precificação."
+    },
+    {
+      "question": "As aulas são gravadas ou ao vivo?",
+      "answer": "Os planos combinam conteúdo gravado e encontros ao vivo. A agenda central informa as atividades de cada plano e confirma as próximas datas e horários."
+    },
+    {
+      "question": "Preciso saber programar para começar?",
+      "answer": "Depende do objetivo. O Martech parte de ferramentas LowCode e infraestrutura guiada. O IA Makers ensina desenvolvimento assistido por IA, mas também trabalha especificação, lógica e revisão técnica. O Founders não exige experiência em programação."
+    },
+    {
+      "question": "O suporte é realmente ao vivo?",
+      "answer": "Sim. A comunidade mantém encontros ao vivo de acordo com cada plano. Consulte a agenda central para confirmar o formato, a data e o horário. O fórum e os recursos de apoio complementam os encontros."
+    },
+    {
+      "question": "Como funcionam pagamento, cancelamento e reembolso?",
+      "answer": "Todos os planos têm cobrança anual. Martech e IA Makers usam a Hotmart. O Plano Founders usa checkout próprio. Prazos de arrependimento, cancelamento e reembolso seguem as condições apresentadas no checkout e nos Termos de Serviço."
+    },
+    {
+      "question": "A comunidade está incluída nos planos?",
+      "answer": "Sim. Todos os planos incluem acesso à comunidade, fórum, agentes de IA e espaços de acompanhamento. O Discord público continua gratuito, mas não substitui as áreas e os recursos exclusivos de alunos."
+    }
+  ],
+  "notes": "Tirado de `website/src/data/json-files/homeFAQ.json`, a mesma fonte do FAQPage da Home."
+}

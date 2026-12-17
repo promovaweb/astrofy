@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/d1-site.schema.json",
+  "title": "Manifesto de tabelas do D1 de cada site do Astrofy 1.0",
+  "description": "Schema do manifesto de tabelas do banco Cloudflare D1 exclusivo de cada site, mantido na conta Cloudflare do dono (itens 20, 26, 27 e 129). Guarda chamadas brutas e métricas extraídas, índice de capturas no R2, violações do axe, execuções de automações, revisões do construtor, aprovações, comentários, caixa de leads com retenção, pedidos do cliente, sugestões, marcas nos gráficos, alertas, execuções de testes e relatórios mensais. Recusa tabelas de specs, conteúdo, layout ou DESIGN.md (item 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "database",
+    "ownerAccount",
+    "description",
+    "tables"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Endereço do schema usado pelo editor, opcional.",
+      "type": "string"
+    },
+    "contractVersion": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+    },
+    "database": {
+      "description": "Identifica este manifesto como o banco D1 de um site.",
+      "const": "site"
+    },
+    "ownerAccount": {
+      "description": "Conta Cloudflare onde o banco vive: sempre a conta do dono do site (itens 20 e 129).",
+      "const": "site-owner"
+    },
+    "description": {
+      "description": "Resumo da finalidade do banco D1 do site em português do Brasil.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    },
+    "tables": {
+      "description": "Lista ordenada das tabelas do D1 do site, em ordem compatível com chaves estrangeiras.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tableDef"
+      }
+    },
+    "notes": {
+      "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+    }
+  },
+  "$defs": {
+    "sqlIdentifier": {
+      "description": "Identificador SQLite em snake_case: letras minúsculas, números e sublinhado, começando por letra.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "tableName": {
+      "description": "Nome da tabela em snake_case. Recusa nomes de specs, conteúdo do site, layout ou guia de design (fronteira Git x D1 do item 27).",
+      "allOf": [
+        {
+          "$ref": "#/$defs/sqlIdentifier"
+        },
+        {
+          "not": {
+            "type": "string",
+            "pattern": "^(?:pagespecs?|landingspecs?|sitepecs?|specs?|page_contents?|landing_contents?|site_contents?|contents?|layouts?|page_layouts?|design_md|design_guides?|shared_contents?|templates?|widgets?)$"
+          }
+        }
+      ]
+    },
+    "sqliteType": {
+      "description": "Tipo de coluna SQLite usado no Cloudflare D1.",
+      "enum": [
+        "TEXT",
+        "INTEGER",
+        "REAL",
+        "BLOB"
+      ]
+    },
+    "foreignKeyRef": {
+      "description": "Chave estrangeira para uma tabela e coluna existentes no mesmo banco D1.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table",
+        "column"
+      ],
+      "properties": {
+        "table": {
+          "description": "Nome da tabela referenciada no mesmo banco.",
+          "$ref": "#/$defs/tableName"
+        },
+        "column": {
+          "description": "Nome da coluna referenciada na tabela de destino.",
+          "$ref": "#/$defs/sqlIdentifier"
+        },
+        "onDelete": {
+          "description": "Ação SQLite ao remover a linha referenciada.",
+          "enum": [
+            "CASCADE",
+            "SET NULL",
+            "RESTRICT",
+            "NO ACTION"
+          ]
+        }
+      }
+    },
+    "columnDef": {
+      "description": "Definição de uma coluna SQLite no manifesto de tabelas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "nullable",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "description": "Nome da coluna em snake_case.",
+          "$ref": "#/$defs/sqlIdentifier"
+        },
+        "type": {
+          "$ref": "#/$defs/sqliteType"
+        },
+        "nullable": {
+          "description": "true quando a coluna aceita NULL; false gera NOT NULL.",
+          "type": "boolean"
+        },
+        "default": {
+          "description": "Valor padrão literal (texto, número ou booleano convertido para 0/1).",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "number" },
+            { "type": "boolean" }
+          ]
+        },
+        "defaultExpr": {
+          "description": "Expressão SQLite padrão segura, sem ponto e vírgula, como CURRENT_TIMESTAMP.",
+          "enum": [
+            "CURRENT_TIMESTAMP",
+            "CURRENT_DATE",
+            "CURRENT_TIME"
+          ]
+        },
+        "primaryKey": {
+          "description": "true quando a coluna é a chave primária simples da tabela.",
+          "type": "boolean"
+        },
+        "unique": {
+          "description": "true quando a coluna exige unicidade individual.",
+          "type": "boolean"
+        },
+        "check": {
+          "description": "Expressão CHECK SQLite opcional sem ponto e vírgula.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240,
+          "pattern": "^[^;]+$"
+        },
+        "references": {
+          "$ref": "#/$defs/foreignKeyRef"
+        },
+        "description": {
+          "description": "Finalidade da coluna em português do Brasil.",
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "properties": {
+              "default": true,
+              "defaultExpr": true
+            },
+            "required": [
+              "default",
+              "defaultExpr"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "primaryKey": {
+                "const": true
+              }
+            },
+            "required": [
+              "primaryKey"
+            ]
+          },
+          "then": {
+            "properties": {
+              "nullable": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "indexDef": {
+      "description": "Definição de um índice SQLite sobre colunas da tabela.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "columns",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "description": "Nome do índice começando por idx_.",
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 80,
+          "pattern": "^idx_[a-z0-9_]+$"
+        },
+        "columns": {
+          "description": "Colunas que compõem o índice, na ordem de busca.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/sqlIdentifier"
+          }
+        },
+        "unique": {
+          "description": "true para gerar CREATE UNIQUE INDEX.",
+          "type": "boolean"
+        },
+        "where": {
+          "description": "Cláusula WHERE opcional de índice parcial SQLite, sem ponto e vírgula.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "pattern": "^[^;]+$"
+        },
+        "description": {
+          "description": "Finalidade do índice em português do Brasil.",
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        }
+      }
+    },
+    "retentionPolicy": {
+      "description": "Política de retenção de registros da tabela (como leads no item 120).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "configurable",
+        "defaultDays"
+      ],
+      "properties": {
+        "configurable": {
+          "description": "true quando o site pode ajustar o prazo de retenção no astrofy.toml.",
+          "type": "boolean"
+        },
+        "defaultDays": {
+          "description": "Prazo padrão de retenção em dias.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        }
+      }
+    },
+    "tableDef": {
+      "description": "Definição completa de uma tabela no D1 do site: finalidade, itens do plano, colunas, chave primária obrigatória, unicidade composta e índices.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "purpose",
+        "planItems",
+        "columns",
+        "indexes"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/tableName"
+        },
+        "purpose": {
+          "description": "Finalidade da tabela em português do Brasil.",
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "planItems": {
+          "description": "Números dos itens do plano-astrofy-1.0.md que originam esta tabela.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "columns": {
+          "description": "Colunas da tabela em ordem de declaração.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/columnDef"
+          }
+        },
+        "primaryKey": {
+          "description": "Chave primária composta no nível da tabela, quando não declarada em coluna única.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/sqlIdentifier"
+          }
+        },
+        "uniqueConstraints": {
+          "description": "Restrições UNIQUE compostas sobre duas ou mais colunas.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/sqlIdentifier"
+            }
+          }
+        },
+        "indexes": {
+          "description": "Índices SQLite da tabela.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indexDef"
+          }
+        },
+        "retention": {
+          "$ref": "#/$defs/retentionPolicy"
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "primaryKey": true
+          },
+          "required": [
+            "primaryKey"
+          ]
+        },
+        {
+          "properties": {
+            "columns": {
+              "description": "Exige ao menos uma coluna marcada com primaryKey: true quando primaryKey da tabela não for informado.",
+              "type": "array",
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "primaryKey": {
+                    "description": "Marca a coluna como chave primária.",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "primaryKey"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

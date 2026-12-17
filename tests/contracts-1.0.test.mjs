@@ -1,4 +1,4 @@
-/** Testa os contratos do Astrofy 1.0 (núcleo comum, PAGESPEC, LANDINGSPEC, SITEPEC e layout): compila schemas, valida exemplos e recusa documentos inválidos. */
+/** Testa os contratos do Astrofy 1.0 (núcleo comum, PAGESPEC, LANDINGSPEC, SITEPEC, layout, widgets, templates, imagem, conteúdo compartilhado, JSON-LD, eventos, astrofy.toml e tabelas dos D1): compila schemas, valida exemplos, faz as conferências cruzadas e recusa documentos inválidos. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
@@ -1153,4 +1153,732 @@ test('documentos inválidos de widget e template são recusados e a conferência
   assert.ok(crossErrors.some((msg) => msg.includes('valor fora de options em hero-cta-planos.variant')), crossErrors.join('\n'));
   assert.ok(crossErrors.some((msg) => msg.includes('ligação fora da aba Conteúdo: hero-lead.subtitulo')), crossErrors.join('\n'));
   assert.ok(crossErrors.some((msg) => msg.includes('template sem registro: ferramentas -> template-inexistente')), crossErrors.join('\n'));
+});
+
+const IMAGE_ID = 'https://astrofy.promovaweb.com/contracts/1.0/image.schema.json';
+const SHARED_ID = 'https://astrofy.promovaweb.com/contracts/1.0/shared.schema.json';
+const STRUCTURED_DATA_ID = 'https://astrofy.promovaweb.com/contracts/1.0/structured-data.schema.json';
+const EVENTS_ID = 'https://astrofy.promovaweb.com/contracts/1.0/events.schema.json';
+
+/** Monta o Ajv em modo estrito com núcleo, layout e os quatro contratos do lote 7, e devolve os validadores. */
+async function lote7Validators() {
+  const ajv = new Ajv2020({ strict: true, allErrors: true });
+  addFormats(ajv);
+  for (const name of ['core', 'layout', 'image', 'shared', 'structured-data', 'events']) {
+    ajv.addSchema(await readJson(path.join(contracts, `schemas/${name}.schema.json`)));
+  }
+  return {
+    ajv,
+    manifest: ajv.getSchema(IMAGE_ID),
+    image: ajv.getSchema(`${IMAGE_ID}#/$defs/image`),
+    shared: ajv.getSchema(SHARED_ID),
+    rule: ajv.getSchema(STRUCTURED_DATA_ID),
+    block: ajv.getSchema(`${STRUCTURED_DATA_ID}#/$defs/pageBlock`),
+    events: ajv.getSchema(EVENTS_ID),
+  };
+}
+
+/** Lê os itens compartilhados de exemplo em examples/shared/<tipo>/<id>.<idioma>.json, com o caminho que teriam no site. */
+async function sharedExamples() {
+  const dir = path.join(contracts, 'examples/shared');
+  const list = [];
+  for (const type of (await readdir(dir)).sort()) {
+    for (const name of (await readdir(path.join(dir, type))).filter((file) => file.endsWith('.json')).sort()) {
+      list.push({ name: `${type}/${name}`, site: `src/content/shared/${type}/${name}`, doc: await readJson(path.join(dir, type, name)) });
+    }
+  }
+  return list;
+}
+
+/** Junta as specs de exemplo (núcleo, PAGESPEC e LANDINGSPEC) com o nome do arquivo. */
+async function allSpecExamples() {
+  return [...(await examples('core')), ...(await examples('pagespec')), ...(await examples('landingspec'))];
+}
+
+/** Procura objetos de imagem (com key sob originals/) num JSON e devolve o caminho de cada um. */
+function findImages(data, prefix = '') {
+  const found = [];
+  if (Array.isArray(data)) data.forEach((value, index) => found.push(...findImages(value, prefix ? `${prefix}.${index}` : String(index))));
+  else if (data && typeof data === 'object') {
+    if (typeof data.key === 'string' && data.key.startsWith('originals/')) found.push({ path: prefix, image: data });
+    else for (const [key, value] of Object.entries(data)) found.push(...findImages(value, prefix ? `${prefix}.${key}` : key));
+  }
+  return found;
+}
+
+/**
+ * Confere os itens compartilhados: arquivo no caminho do tipo, id e idioma,
+ * ids únicos por idioma, toda referência das specs e toda ligação shared de
+ * layouts e templates apontando para um item que existe, com o caminho
+ * resolvido dentro dele.
+ */
+function sharedCrossCheck({ items, specs, trees }) {
+  const problems = [];
+  const byId = new Map();
+  for (const { site, doc } of items) {
+    const expected = `src/content/shared/${doc.type}/${doc.id}.${doc.locale}.json`;
+    if (site !== expected) problems.push(`item fora do caminho: ${site} (esperado ${expected})`);
+    const key = `${doc.id}.${doc.locale}`;
+    if (byId.has(key)) problems.push(`item com id repetido: ${key}`);
+    byId.set(key, doc);
+  }
+  for (const { name, doc } of specs) {
+    for (const ref of doc.content.sharedRefs ?? []) {
+      if (!byId.has(`${ref}.${doc.defaultLocale}`)) problems.push(`${name}: sharedRef sem item: ${ref}`);
+    }
+  }
+  for (const { name, tree } of trees) {
+    walkLayout(tree, (node) => {
+      for (const { where, binding } of nodeBindings(node)) {
+        if (binding.source !== 'shared') continue;
+        const item = byId.get(`${binding.ref}.pt-BR`);
+        if (!item) problems.push(`${name}: ligação shared sem item: ${where} -> ${binding.ref}`);
+        else if (binding.path && resolvePath(item, binding.path) === undefined) problems.push(`${name}: caminho ausente no item ${binding.ref}: ${binding.path}`);
+      }
+    });
+  }
+  return problems;
+}
+
+/**
+ * Confere o manifesto de imagens contra o conteúdo: toda imagem do conteúdo
+ * tem entrada com a mesma chave, o lugar em usedIn e o perfil em renditions;
+ * todo usedIn aponta para uma imagem que existe; a conferência de peso bate
+ * com o peso das variantes; as chaves não se repetem.
+ */
+function imageCrossCheck(manifest, sources) {
+  const problems = [];
+  const byKey = new Map();
+  for (const entry of manifest.images) {
+    if (byKey.has(entry.key)) problems.push(`chave repetida no manifesto: ${entry.key}`);
+    byKey.set(entry.key, entry);
+    for (const rendition of entry.renditions) {
+      const over = rendition.variants.some((variant) => variant.bytes > rendition.maxBytes);
+      if (over && rendition.weightCheck === 'pass') problems.push(`peso acima do perfil marcado como pass: ${entry.key} (${rendition.profile})`);
+      if (!over && rendition.weightCheck === 'fail') problems.push(`weightCheck fail sem variante acima do peso: ${entry.key} (${rendition.profile})`);
+    }
+    for (const use of entry.usedIn) {
+      const source = sources.get(use.file);
+      const image = source && resolvePath(source, use.path);
+      if (!image || image.key !== entry.key) problems.push(`usedIn sem a imagem: ${use.file} -> ${use.path}`);
+    }
+  }
+  for (const [file, data] of sources) {
+    for (const { path: where, image } of findImages(data)) {
+      const entry = byKey.get(image.key);
+      if (!entry) { problems.push(`imagem fora do manifesto: ${file} -> ${where}`); continue; }
+      if (!entry.usedIn.some((use) => use.file === file && use.path === where && use.profile === image.usage)) problems.push(`usedIn não registra: ${file} -> ${where}`);
+      if (!entry.renditions.some((rendition) => rendition.profile === image.usage)) problems.push(`perfil sem variantes: ${image.key} (${image.usage})`);
+    }
+  }
+  return problems;
+}
+
+/** Percorre um mapa de propriedades de JSON-LD e chama visit(valor, dentroDeLista) para cada valor. */
+function walkStructuredProperties(properties, visit, inList = false) {
+  for (const value of Object.values(properties)) {
+    visit(value, inList);
+    if (value.type && value.properties) walkStructuredProperties(value.properties, visit, inList);
+    if (value.each) {
+      visit(value.each, inList);
+      if (value.properties) walkStructuredProperties(value.properties, visit, true);
+      if (value.value) visit(value.value, true);
+    }
+  }
+}
+
+/**
+ * Confere o grafo montado por uma regra de coleção e um bloco structuredData:
+ * ids únicos, referências e desligamentos para nós existentes, ligações
+ * shared citadas na spec e resolvidas no item, content resolvida no conteúdo,
+ * entry só com regra de coleção, item só dentro de lista mapeada, e todos os
+ * tipos esperados da spec cobertos.
+ */
+function structuredDataCrossCheck({ spec, rule, block, content, shared }) {
+  const problems = [];
+  if (rule && spec.collection?.name !== rule.collection) problems.push('regra de outra coleção');
+  if (rule && spec.route !== rule.route) problems.push('regra com rota diferente da spec');
+  const ruleIds = new Set((rule?.nodes ?? []).map((node) => node.id));
+  const disabled = new Set(block?.disable ?? []);
+  for (const id of disabled) if (!ruleIds.has(id)) problems.push(`disable de nó inexistente: ${id}`);
+  for (const extension of block?.extend ?? []) if (!ruleIds.has(extension.node)) problems.push(`extend de nó inexistente: ${extension.node}`);
+  const nodes = [...(rule?.nodes ?? []).filter((node) => !disabled.has(node.id)), ...(block?.nodes ?? [])];
+  const ids = new Set();
+  for (const node of nodes) {
+    if (ids.has(node.id)) problems.push(`nó com id repetido: ${node.id}`);
+    ids.add(node.id);
+  }
+  const types = new Set();
+  const sharedRefs = new Set(spec.content.sharedRefs ?? []);
+  const check = (value, inList) => {
+    if (value.nodes) for (const id of value.nodes) if (!ids.has(id)) problems.push(`referência a nó inexistente: ${id}`);
+    if (value.type && value.properties) types.add(value.type);
+    if (value.as) types.add(value.as);
+    if (value.source === 'shared') {
+      if (!sharedRefs.has(value.ref)) problems.push(`item compartilhado fora de sharedRefs: ${value.ref}`);
+      const item = shared.get(value.ref);
+      if (!item) problems.push(`item compartilhado sem arquivo: ${value.ref}`);
+      else if (value.path && resolvePath(item, value.path) === undefined) problems.push(`caminho ausente no item ${value.ref}: ${value.path}`);
+    }
+    if (value.source === 'content' && (!content || resolvePath(content, value.path) === undefined)) problems.push(`ligação sem conteúdo: ${value.path}`);
+    if (value.source === 'entry' && !rule) problems.push(`ligação entry fora de regra de coleção: ${value.field}`);
+    if (value.source === 'item' && !inList) problems.push(`ligação item fora de lista mapeada: ${value.field}`);
+  };
+  for (const node of nodes) {
+    types.add(node.type);
+    walkStructuredProperties(node.properties, check);
+  }
+  for (const extension of block?.extend ?? []) walkStructuredProperties(extension.properties, check);
+  for (const [locale, seo] of Object.entries(spec.seo)) {
+    for (const type of seo.structuredDataTypes) if (!types.has(type)) problems.push(`tipo esperado sem nó em ${locale}: ${type}`);
+  }
+  return problems;
+}
+
+/**
+ * Confere o catálogo de eventos: nomes e parâmetros únicos, toda conversão de
+ * spec e todo formulário de layout com evento no catálogo, marcado como
+ * conversão, com a mesma ação e, no clique externo, o domínio do destino.
+ */
+function eventsCrossCheck(catalog, { specs, layouts }) {
+  const problems = [];
+  const byName = new Map();
+  for (const event of catalog.events) {
+    if (byName.has(event.name)) problems.push(`evento repetido: ${event.name}`);
+    byName.set(event.name, event);
+    const params = new Set();
+    for (const param of event.params) {
+      if (params.has(param.name)) problems.push(`parâmetro repetido em ${event.name}: ${param.name}`);
+      params.add(param.name);
+    }
+  }
+  for (const { name, doc } of specs) {
+    if (!doc.conversion) continue;
+    const event = byName.get(doc.conversion.eventName);
+    if (!event) { problems.push(`${name}: conversão sem evento no catálogo: ${doc.conversion.eventName}`); continue; }
+    if (!event.conversion) problems.push(`${name}: evento ${event.name} não está marcado como conversão`);
+    if (event.trigger.action !== doc.conversion.action) problems.push(`${name}: ação do evento ${event.name} difere da conversão`);
+    if (doc.conversion.action === 'outbound-click' && !event.trigger.hosts.includes(new URL(doc.conversion.destination.url).hostname)) {
+      problems.push(`${name}: domínio do destino fora de ${event.name}`);
+    }
+  }
+  for (const { name, doc } of layouts) {
+    walkLayout(doc.tree, (node) => {
+      if (!node.form) return;
+      const event = byName.get(node.form.conversion.eventName);
+      if (!event) problems.push(`${name}: formulário sem evento no catálogo: ${node.id} -> ${node.form.conversion.eventName}`);
+      else if (event.trigger.action !== 'form-submit') problems.push(`${name}: evento do formulário ${node.id} não dispara no envio`);
+    });
+  }
+  return problems;
+}
+
+/** Confere que todo objeto com propriedades é fechado e que toda propriedade tem descrição. */
+function assertClosedAndDescribed(schema, label) {
+  const visit = (node, where) => {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'object' && node.properties && Object.values(node.properties).some((value) => value !== true)) {
+      assert.equal(node.additionalProperties, false, `${where} precisa ser fechado`);
+    }
+    for (const [key, value] of Object.entries(node.properties ?? {})) {
+      if (value === true) continue;
+      assert.ok(value.description || value.$ref, `${where}.${key} sem description`);
+      visit(value, `${where}.${key}`);
+    }
+    for (const keyword of ['oneOf', 'anyOf', 'allOf']) (node[keyword] ?? []).forEach((entry, index) => visit(entry, `${where}.${keyword}[${index}]`));
+    if (node.items) visit(node.items, `${where}[]`);
+    if (node.additionalProperties && typeof node.additionalProperties === 'object') visit(node.additionalProperties, `${where}{}`);
+  };
+  visit(schema, `${label}.root`);
+  for (const [name, def] of Object.entries(schema.$defs ?? {})) {
+    assert.ok(def.description, `${label}.$defs.${name} sem description`);
+    visit(def, `${label}.${name}`);
+  }
+}
+
+/** Reúne os exemplos do lote 7 já com as fontes de conteúdo para as conferências cruzadas. */
+async function lote7Fixtures() {
+  const items = await sharedExamples();
+  const specs = await allSpecExamples();
+  const layouts = await layoutExamples();
+  const templates = await examples('template');
+  const manifest = await readJson(path.join(contracts, 'examples/images/images.json'));
+  const catalog = await readJson(path.join(contracts, 'examples/events/events.json'));
+  const rule = await readJson(path.join(contracts, 'examples/structured-data/blog.json'));
+  const herdrfyBlock = await readJson(path.join(contracts, 'examples/structured-data/portal-herdrfy.block.json'));
+  const sources = new Map();
+  for (const { spec, contents } of layouts) {
+    for (const [locale, content] of Object.entries(contents)) sources.set(spec.content.files[locale], content);
+  }
+  for (const { site, doc } of items) sources.set(site, doc);
+  const sharedById = new Map(items.filter(({ doc }) => doc.locale === 'pt-BR').map(({ doc }) => [doc.id, doc]));
+  return { items, specs, layouts, templates, manifest, catalog, rule, herdrfyBlock, sources, sharedById };
+}
+
+test('imagem, compartilhado, JSON-LD e eventos compilam em modo estrito, fecham os objetos e descrevem toda propriedade', async () => {
+  const validators = await lote7Validators();
+  for (const name of ['manifest', 'image', 'shared', 'rule', 'block', 'events']) assert.equal(typeof validators[name], 'function', `falta o validador ${name}`);
+  const schemas = {
+    image: validators.ajv.getSchema(IMAGE_ID).schema,
+    shared: validators.ajv.getSchema(SHARED_ID).schema,
+    'structured-data': validators.ajv.getSchema(STRUCTURED_DATA_ID).schema,
+    events: validators.ajv.getSchema(EVENTS_ID).schema,
+  };
+  assert.equal(schemas.image.additionalProperties, false, 'o manifesto precisa fechar a raiz');
+  assert.equal(schemas.events.additionalProperties, false, 'o catálogo de eventos precisa fechar a raiz');
+  assert.equal(schemas['structured-data'].$ref, '#/$defs/collectionRule', 'a raiz do JSON-LD é a regra de coleção');
+  assert.ok(schemas['structured-data'].$defs.pageBlock, 'falta o $def pageBlock');
+  assert.ok(schemas.image.$defs.image, 'falta o $def image');
+  for (const [label, schema] of Object.entries(schemas)) assertClosedAndDescribed(schema, label);
+  for (const ref of schemas.shared.oneOf) {
+    const def = schemas.shared.$defs[ref.$ref.split('/').pop()];
+    assert.equal(def.additionalProperties, false, `${ref.$ref} precisa ser fechado`);
+    for (const field of ['contractVersion', 'id', 'type', 'locale', 'label']) assert.ok(def.required.includes(field), `${ref.$ref} sem ${field} obrigatório`);
+  }
+});
+
+test('os exemplos do lote 7 são válidos e batem com specs, layouts, templates e conteúdo', async () => {
+  const validators = await lote7Validators();
+  const fx = await lote7Fixtures();
+  assert.ok(fx.items.length >= 10, 'são esperados pelo menos dez itens compartilhados');
+  for (const { name, doc } of fx.items) assert.equal(validators.shared(doc), true, `shared ${name}: ${JSON.stringify(validators.shared.errors)}`);
+  const types = new Set(fx.items.map(({ doc }) => doc.type));
+  for (const type of ['plan', 'faq', 'testimonial', 'author', 'cta']) assert.ok(types.has(type), `falta item compartilhado do tipo ${type}`);
+  const trees = [
+    ...fx.layouts.map(({ name, doc }) => ({ name, tree: doc.tree })),
+    ...fx.templates.map(({ name, doc }) => ({ name: `template:${name}`, tree: doc.tree })),
+  ];
+  assert.deepEqual(sharedCrossCheck({ items: fx.items, specs: fx.specs, trees }), []);
+
+  assert.equal(validators.manifest(fx.manifest), true, `manifesto: ${JSON.stringify(validators.manifest.errors)}`);
+  for (const [file, data] of fx.sources) {
+    for (const { path: where, image } of findImages(data)) assert.equal(validators.image(image), true, `imagem ${file} -> ${where}: ${JSON.stringify(validators.image.errors)}`);
+  }
+  assert.ok([...fx.sources.values()].flatMap((data) => findImages(data)).length >= 4, 'são esperadas pelo menos quatro imagens no conteúdo');
+  assert.deepEqual(imageCrossCheck(fx.manifest, fx.sources), []);
+
+  assert.equal(validators.rule(fx.rule), true, `regra: ${JSON.stringify(validators.rule.errors)}`);
+  const home = fx.layouts.find(({ name }) => name === 'src/content/pages/index.layout.json');
+  const homeBlock = home.contents['pt-BR'].structuredData;
+  assert.equal(validators.block(homeBlock), true, `bloco da home: ${JSON.stringify(validators.block.errors)}`);
+  assert.equal(validators.block(fx.herdrfyBlock), true, `bloco do Herdrfy: ${JSON.stringify(validators.block.errors)}`);
+  const spec = (file) => fx.specs.find(({ name, doc }) => name === file && doc.kind === 'page').doc;
+  const pagespecs = await examples('pagespec');
+  const byName = (file) => pagespecs.find(({ name }) => name === file).doc;
+  assert.deepEqual(structuredDataCrossCheck({ spec: byName('colecao-blog-post.json'), rule: fx.rule, shared: fx.sharedById }), []);
+  assert.deepEqual(structuredDataCrossCheck({ spec: byName('home.json'), block: homeBlock, content: home.contents['pt-BR'], shared: fx.sharedById }), []);
+  assert.deepEqual(structuredDataCrossCheck({ spec: byName('portal-herdrfy.json'), block: fx.herdrfyBlock, shared: fx.sharedById }), []);
+  assert.ok(spec('home.json'), 'a spec da home precisa existir nos exemplos');
+
+  assert.equal(validators.events(fx.catalog), true, `eventos: ${JSON.stringify(validators.events.errors)}`);
+  const categories = new Set(fx.catalog.events.map((event) => event.consent.category));
+  assert.ok(categories.has('analytics') && categories.has('marketing'), 'o catálogo precisa ter eventos de análise e de marketing');
+  assert.deepEqual(eventsCrossCheck(fx.catalog, { specs: fx.specs, layouts: fx.layouts }), []);
+});
+
+test('documentos inválidos do lote 7 são recusados e as conferências cruzadas pegam referências quebradas', async () => {
+  const validators = await lote7Validators();
+  const fx = await lote7Fixtures();
+  const edit = (base, mutate) => () => {
+    const doc = structuredClone(base);
+    mutate(doc);
+    return doc;
+  };
+  const author = fx.items.find(({ doc }) => doc.id === 'autor-luiz-eduardo').doc;
+  const plan = fx.items.find(({ doc }) => doc.id === 'plano-founders').doc;
+  const faq = fx.items.find(({ doc }) => doc.id === 'faq-home').doc;
+  const image = author.avatar;
+  const homeBlock = fx.layouts.find(({ name }) => name === 'src/content/pages/index.layout.json').contents['pt-BR'].structuredData;
+  const cases = [
+    ['image', 'imagem sem alt', edit(image, (doc) => { delete doc.alt; })],
+    ['image', 'imagem com alt vazio sem decorative', edit(image, (doc) => { doc.alt = ''; })],
+    ['image', 'imagem decorativa com alt preenchido', edit(image, (doc) => { doc.decorative = true; })],
+    ['image', 'imagem com caminho local no lugar da chave do R2', edit(image, (doc) => { doc.key = '/luizeof2.jpg'; })],
+    ['image', 'imagem com caminho de public/ no lugar da chave do R2', edit(image, (doc) => { doc.key = 'public/luizeof2.jpg'; })],
+    ['image', 'imagem com foco e recorte ao mesmo tempo', edit(image, (doc) => { doc.focus = { x: 50, y: 50 }; })],
+    ['image', 'imagem do Unsplash sem crédito', edit(image, (doc) => { doc.origin = { source: 'unsplash', photoId: 'QckxruozjRg' }; })],
+    ['image', 'imagem gerada por IA sem modelo', edit(image, (doc) => { doc.origin = { source: 'ai-generated', provider: 'openai' }; })],
+    ['manifest', 'variante em formato fora de AVIF e WebP', edit(fx.manifest, (doc) => { doc.images[0].renditions[0].variants[0].format = 'png'; })],
+    ['manifest', 'variante local sem caminho', edit(fx.manifest, (doc) => { delete doc.images[0].renditions[0].variants[0].path; })],
+    ['manifest', 'variante no R2 com caminho local', edit(fx.manifest, (doc) => { doc.images[2].renditions[0].variants[0].path = 'dist/_astro/x.avif'; })],
+    ['manifest', 'original sem hash', edit(fx.manifest, (doc) => { delete doc.images[0].hash; })],
+    ['shared', 'item compartilhado sem id', edit(plan, (doc) => { delete doc.id; })],
+    ['shared', 'item compartilhado de tipo desconhecido', edit(plan, (doc) => { doc.type = 'banner'; })],
+    ['shared', 'campo de outro tipo no plano', edit(plan, (doc) => { doc.quote = 'texto'; })],
+    ['shared', 'plano sem preço estruturado', edit(plan, (doc) => { doc.price = 'R$ 2.190'; })],
+    ['shared', 'FAQ sem perguntas', edit(faq, (doc) => { doc.items = []; })],
+    ['shared', 'autor com avatar em caminho local', edit(author, (doc) => { doc.avatar = '/luizeof2.jpg'; })],
+    ['rule', 'regra de JSON-LD com tipo desconhecido', edit(fx.rule, (doc) => { doc.nodes[0].type = 'BlogPost'; })],
+    ['rule', 'regra com frase como valor fixo', edit(fx.rule, (doc) => { doc.nodes[0].properties.headline = { source: 'fixed', value: 'Um título copiado na regra' }; })],
+    ['rule', 'regra sem rota dinâmica', edit(fx.rule, (doc) => { doc.route = '/blog/'; })],
+    ['rule', 'propriedade com nome fora do camelCase', edit(fx.rule, (doc) => { doc.nodes[0].properties['Date-Published'] = { source: 'entry', field: 'data.pubDate' }; })],
+    ['block', 'bloco com texto copiado no lugar da ligação', edit(homeBlock, (doc) => { doc.nodes[0].properties.name = 'Dois planos para aprender ao vivo'; })],
+    ['block', 'lista mapeada com tipo e valor simples ao mesmo tempo', edit(homeBlock, (doc) => { doc.nodes[3].properties.mainEntity.value = { source: 'item', field: 'question' }; })],
+    ['events', 'evento de marketing sem consentimento', edit(fx.catalog, (doc) => { delete doc.events.find((event) => event.consent.category === 'marketing').consent; })],
+    ['events', 'evento que não espera o consentimento', edit(fx.catalog, (doc) => { doc.events[0].consent.waitForConsent = false; })],
+    ['events', 'categoria de marketing concedida por padrão', edit(fx.catalog, (doc) => { doc.consent.categories.marketing.default = 'granted'; })],
+    ['events', 'nome de evento fora do padrão', edit(fx.catalog, (doc) => { doc.events[0].name = 'InscricaoWebinar'; })],
+    ['events', 'nome de evento com mais de 40 caracteres', edit(fx.catalog, (doc) => { doc.events[0].name = 'inscricao_no_webinar_developer_workspace_2026'; })],
+    ['events', 'parâmetro com dado pessoal', edit(fx.catalog, (doc) => { doc.events[0].params.push({ name: 'email', type: 'string', description: 'E-mail do lead.', required: true, source: 'fixed', personalData: true }); })],
+    ['events', 'parâmetro com prefixo reservado do GA4', edit(fx.catalog, (doc) => { doc.events[0].params[0].name = 'ga_formulario'; })],
+    ['events', 'destino fora do GA4', edit(fx.catalog, (doc) => { doc.events[0].destinations = ['meta-pixel']; })],
+    ['events', 'clique por classe de estilo', edit(fx.catalog, (doc) => { doc.events.find((event) => event.trigger.action === 'click').trigger.selector = '.btn-discord'; })],
+    ['events', 'id do GA4 que não combina com o gtm', edit(fx.catalog, (doc) => { doc.ga4.id = 'G-ABC1234'; })],
+  ];
+  assert.ok(cases.length >= 12, 'são esperados pelo menos doze documentos inválidos');
+  for (const [validator, label, build] of cases) {
+    assert.equal(validators[validator](build()), false, `${validator} deveria recusar: ${label}`);
+  }
+  const decorative = edit(image, (doc) => { doc.decorative = true; doc.alt = ''; })();
+  assert.equal(validators.image(decorative), true, 'imagem decorativa com alt vazio é válida');
+  const unsplash = edit(image, (doc) => { delete doc.crop; doc.origin = { source: 'unsplash', photoId: 'QckxruozjRg' }; doc.credit = { author: 'Autor no Unsplash', license: 'Unsplash License' }; })();
+  assert.equal(validators.image(unsplash), true, `imagem do Unsplash com crédito é válida: ${JSON.stringify(validators.image.errors)}`);
+
+  const items = structuredClone(fx.items);
+  items.find(({ doc }) => doc.id === 'faq-home').doc.id = 'faq-inicio';
+  const brokenShared = sharedCrossCheck({ items, specs: fx.specs, trees: [] });
+  assert.ok(brokenShared.includes('item fora do caminho: src/content/shared/faq/faq-home.pt-BR.json (esperado src/content/shared/faq/faq-inicio.pt-BR.json)'), brokenShared.join('\n'));
+  assert.ok(brokenShared.some((msg) => msg.endsWith('sharedRef sem item: faq-home')), brokenShared.join('\n'));
+
+  const manifest = structuredClone(fx.manifest);
+  manifest.images[0].renditions[0].variants[0].bytes = 999999;
+  manifest.images[1].usedIn.pop();
+  manifest.images.splice(3, 1);
+  assert.deepEqual(imageCrossCheck(manifest, fx.sources), [
+    'peso acima do perfil marcado como pass: originals/discord/discord.png (capture)',
+    'imagem fora do manifesto: src/content/landings/webinars/developer-workspace.pt-BR.json -> details.presenters.0.image',
+    'usedIn não registra: src/content/shared/author/autor-luiz-eduardo.pt-BR.json -> avatar',
+  ]);
+
+  const pagespecs = await examples('pagespec');
+  const homeSpec = pagespecs.find(({ name }) => name === 'home.json').doc;
+  const blogSpec = pagespecs.find(({ name }) => name === 'colecao-blog-post.json').doc;
+  const block = structuredClone(homeBlock);
+  block.nodes.splice(3, 1);
+  block.nodes[0].properties.itemListElement.nodes.push('plano-martech');
+  block.nodes[1].properties.description = { source: 'shared', ref: 'cta-comercial', path: 'title' };
+  block.nodes[2].properties.name = { source: 'entry', field: 'data.title' };
+  block.disable = ['artigo'];
+  assert.deepEqual(structuredDataCrossCheck({ spec: homeSpec, block, content: { plans: { title: 'x' } }, shared: fx.sharedById }), [
+    'disable de nó inexistente: artigo',
+    'referência a nó inexistente: plano-martech',
+    'item compartilhado fora de sharedRefs: cta-comercial',
+    'ligação entry fora de regra de coleção: data.title',
+    'tipo esperado sem nó em pt-BR: FAQPage',
+  ]);
+  const rule = structuredClone(fx.rule);
+  rule.nodes.pop();
+  rule.nodes[1].properties.name = { source: 'item', field: 'name' };
+  assert.deepEqual(structuredDataCrossCheck({ spec: blogSpec, rule, shared: fx.sharedById }), [
+    'ligação item fora de lista mapeada: name',
+    'tipo esperado sem nó em pt-BR: BreadcrumbList',
+  ]);
+
+  const catalog = structuredClone(fx.catalog);
+  catalog.events = catalog.events.filter((event) => event.name !== 'inscricao_webinar');
+  catalog.events.find((event) => event.name === 'contato_founders').trigger.hosts = ['wa.me'];
+  catalog.events.find((event) => event.name === 'inscricao_imersao_luma').conversion = false;
+  assert.deepEqual(eventsCrossCheck(catalog, { specs: fx.specs, layouts: fx.layouts }), [
+    'aula-aberta-founders.json: domínio do destino fora de contato_founders',
+    'imersao-ia-aplicada-a-operacao.json: evento inscricao_imersao_luma não está marcado como conversão',
+    'webinar-developer-workspace.json: conversão sem evento no catálogo: inscricao_webinar',
+    'src/content/landings/webinars/developer-workspace.layout.json: formulário sem evento no catálogo: inscricao-formulario -> inscricao_webinar',
+  ]);
+});
+
+const ASTROFY_TOML_ID = 'https://astrofy.promovaweb.com/contracts/1.0/astrofy-toml.schema.json';
+const D1_SUITE_ID = 'https://astrofy.promovaweb.com/contracts/1.0/d1-suite.schema.json';
+const D1_SITE_ID = 'https://astrofy.promovaweb.com/contracts/1.0/d1-site.schema.json';
+
+/** Monta o Ajv em modo estrito com núcleo, imagem, astrofy.toml e os dois manifestos de D1. */
+async function lote8Validators() {
+  const ajv = new Ajv2020({ strict: true, allErrors: true });
+  addFormats(ajv);
+  for (const file of [
+    'schemas/core.schema.json',
+    'schemas/layout.schema.json',
+    'schemas/image.schema.json',
+    'schemas/astrofy-toml.schema.json',
+    'schemas/d1-suite.schema.json',
+    'schemas/d1-site.schema.json',
+  ]) {
+    ajv.addSchema(await readJson(path.join(contracts, file)));
+  }
+  return {
+    ajv,
+    toml: ajv.getSchema(ASTROFY_TOML_ID),
+    d1Suite: ajv.getSchema(D1_SUITE_ID),
+    d1Site: ajv.getSchema(D1_SITE_ID),
+  };
+}
+
+/**
+ * Interpreta o subconjunto de TOML usado nos exemplos de astrofy.toml (tabelas,
+ * arrays de tabelas, strings, inteiros, booleanos e arrays inline) sem exigir
+ * dependência externa.
+ */
+function parseSimpleToml(source) {
+  const result = {};
+  let current = result;
+  const parseValue = (raw) => {
+    const trimmed = raw.trim();
+    if (trimmed === 'true') return true;
+    if (trimmed === 'false') return false;
+    if (/^-?[0-9]+$/.test(trimmed)) return Number.parseInt(trimmed, 10);
+    if (trimmed.startsWith('"') && trimmed.endsWith('"')) return JSON.parse(trimmed);
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+      const inner = trimmed.slice(1, -1).trim();
+      if (!inner) return [];
+      const items = [];
+      let buf = '';
+      let inString = false;
+      for (let i = 0; i < inner.length; i += 1) {
+        const ch = inner[i];
+        if (ch === '"' && inner[i - 1] !== '\\') inString = !inString;
+        if (ch === ',' && !inString) {
+          items.push(parseValue(buf));
+          buf = '';
+        } else {
+          buf += ch;
+        }
+      }
+      if (buf.trim()) items.push(parseValue(buf));
+      return items;
+    }
+    throw new Error(`Valor TOML não suportado: ${trimmed}`);
+  };
+  const ensurePath = (parts) => {
+    let cursor = result;
+    for (const part of parts) {
+      if (!(part in cursor)) cursor[part] = {};
+      cursor = cursor[part];
+    }
+    return cursor;
+  };
+  for (const rawLine of source.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    if (line.startsWith('[[') && line.endsWith(']]')) {
+      const parts = line.slice(2, -2).trim().split('.');
+      const parent = ensurePath(parts.slice(0, -1));
+      const key = parts[parts.length - 1];
+      if (!Array.isArray(parent[key])) parent[key] = [];
+      const item = {};
+      parent[key].push(item);
+      current = item;
+      continue;
+    }
+    if (line.startsWith('[') && line.endsWith(']')) {
+      current = ensurePath(line.slice(1, -1).trim().split('.'));
+      continue;
+    }
+    const eq = line.indexOf('=');
+    if (eq === -1) throw new Error(`Linha TOML inválida: ${line}`);
+    const key = line.slice(0, eq).trim();
+    const value = line.slice(eq + 1);
+    current[key] = parseValue(value);
+  }
+  return result;
+}
+
+/**
+ * Confere relações do astrofy.toml que o schema não compara entre campos:
+ * idioma padrão listado, URL compatível com domínio, perfis e maxBytes
+ * compatíveis com o manifesto de imagens e id do GA4 igual ao catálogo de eventos.
+ */
+function astrofyTomlCrossCheck(config, { manifest, catalog } = {}) {
+  const problems = [];
+  if (!config.site.locales.includes(config.site.defaultLocale)) {
+    problems.push('site.defaultLocale fora de site.locales');
+  }
+  if (new URL(config.site.url).hostname !== config.site.domain) {
+    problems.push('site.url não corresponde a site.domain');
+  }
+  if (manifest) {
+    for (const entry of manifest.images) {
+      for (const rendition of entry.renditions) {
+        const profile = config.images.profiles[rendition.profile];
+        if (!profile) {
+          problems.push(`perfil ausente no astrofy.toml: ${rendition.profile}`);
+        } else if (profile.maxBytes !== rendition.maxBytes) {
+          problems.push(`maxBytes divergente no perfil ${rendition.profile}: toml=${profile.maxBytes}, manifesto=${rendition.maxBytes}`);
+        }
+      }
+    }
+  }
+  if (catalog && config.integrations.ga4.enabled && config.integrations.ga4.measurementId !== catalog.ga4.id) {
+    problems.push(`ga4.measurementId difere de events.json: ${config.integrations.ga4.measurementId} != ${catalog.ga4.id}`);
+  }
+  return problems;
+}
+
+/**
+ * Confere integridade relacional de um manifesto de tabelas D1: nomes únicos
+ * de tabelas, colunas e índices, colunas declaradas em chaves e índices, e
+ * chaves estrangeiras apontando para tabela e coluna existentes no mesmo banco.
+ */
+function d1ManifestCrossCheck(manifest) {
+  const problems = [];
+  const tables = new Map();
+  const indexNames = new Set();
+  for (const table of manifest.tables) {
+    if (tables.has(table.name)) problems.push(`tabela repetida: ${table.name}`);
+    const cols = new Set();
+    for (const col of table.columns) {
+      if (cols.has(col.name)) problems.push(`coluna repetida em ${table.name}: ${col.name}`);
+      cols.add(col.name);
+    }
+    tables.set(table.name, cols);
+  }
+  for (const table of manifest.tables) {
+    const cols = tables.get(table.name);
+    for (const colName of table.primaryKey ?? []) {
+      if (!cols.has(colName)) problems.push(`primaryKey aponta para coluna inexistente em ${table.name}: ${colName}`);
+    }
+    for (const group of table.uniqueConstraints ?? []) {
+      for (const colName of group) {
+        if (!cols.has(colName)) problems.push(`uniqueConstraint aponta para coluna inexistente em ${table.name}: ${colName}`);
+      }
+    }
+    for (const idx of table.indexes) {
+      if (indexNames.has(idx.name)) problems.push(`índice repetido no banco: ${idx.name}`);
+      indexNames.add(idx.name);
+      for (const colName of idx.columns) {
+        if (!cols.has(colName)) problems.push(`índice ${idx.name} aponta para coluna inexistente em ${table.name}: ${colName}`);
+      }
+    }
+    for (const col of table.columns) {
+      if (!col.references) continue;
+      const targetCols = tables.get(col.references.table);
+      if (!targetCols) {
+        problems.push(`chave estrangeira em ${table.name}.${col.name} para tabela inexistente: ${col.references.table}`);
+      } else if (!targetCols.has(col.references.column)) {
+        problems.push(`chave estrangeira em ${table.name}.${col.name} para coluna inexistente: ${col.references.table}.${col.references.column}`);
+      }
+    }
+  }
+  return problems;
+}
+
+test('astrofy.toml e os dois manifestos de D1 compilam em modo estrito, fecham os objetos e descrevem toda propriedade', async () => {
+  const validators = await lote8Validators();
+  for (const name of ['toml', 'd1Suite', 'd1Site']) {
+    assert.equal(typeof validators[name], 'function', `falta o validador ${name}`);
+  }
+  const schemas = {
+    'astrofy-toml': validators.ajv.getSchema(ASTROFY_TOML_ID).schema,
+    'd1-suite': validators.ajv.getSchema(D1_SUITE_ID).schema,
+    'd1-site': validators.ajv.getSchema(D1_SITE_ID).schema,
+  };
+  for (const [label, schema] of Object.entries(schemas)) {
+    assert.equal(schema.additionalProperties, false, `${label} precisa fechar a raiz`);
+    assertClosedAndDescribed(schema, label);
+  }
+});
+
+test('exemplos de astrofy.toml, manifestos D1, SQL gerado e execução em node:sqlite são válidos e coerentes', async () => {
+  const validators = await lote8Validators();
+  const { generateSql } = await import('../contracts/d1/generate-sql.mjs');
+
+  for (const base of ['promovaweb', 'astrofy-example']) {
+    const tomlRaw = await readFile(path.join(contracts, `examples/astrofy-toml/${base}.toml`), 'utf8');
+    const parsed = parseSimpleToml(tomlRaw);
+    const companion = await readJson(path.join(contracts, `examples/astrofy-toml/${base}.toml.json`));
+    const { $schema: _ignored, ...companionWithoutSchema } = companion;
+    assert.deepEqual(parsed, companionWithoutSchema, `${base}.toml diverge de ${base}.toml.json`);
+    assert.equal(validators.toml(parsed), true, `${base}.toml inválido: ${JSON.stringify(validators.toml.errors)}`);
+    assert.equal(validators.toml(companion), true, `${base}.toml.json inválido: ${JSON.stringify(validators.toml.errors)}`);
+  }
+
+  const promovaweb = parseSimpleToml(await readFile(path.join(contracts, 'examples/astrofy-toml/promovaweb.toml'), 'utf8'));
+  const manifest = await readJson(path.join(contracts, 'examples/images/images.json'));
+  const catalog = await readJson(path.join(contracts, 'examples/events/events.json'));
+  assert.deepEqual(astrofyTomlCrossCheck(promovaweb, { manifest, catalog }), []);
+
+  const astrofyExample = parseSimpleToml(await readFile(path.join(contracts, 'examples/astrofy-toml/astrofy-example.toml'), 'utf8'));
+  assert.deepEqual(astrofyTomlCrossCheck(astrofyExample), []);
+
+  let sqliteModule = null;
+  try {
+    sqliteModule = await import('node:sqlite');
+  } catch {
+    sqliteModule = null;
+  }
+
+  for (const [kind, validator] of [['suite', validators.d1Suite], ['site', validators.d1Site]]) {
+    const d1Manifest = await readJson(path.join(contracts, `d1/${kind}.tables.json`));
+    assert.equal(validator(d1Manifest), true, `d1/${kind}.tables.json inválido: ${JSON.stringify(validator.errors)}`);
+    assert.deepEqual(d1ManifestCrossCheck(d1Manifest), []);
+    const expectedSql = generateSql(d1Manifest);
+    const versionedSql = await readFile(path.join(contracts, `d1/${kind}.sql`), 'utf8');
+    assert.equal(versionedSql, expectedSql, `d1/${kind}.sql diverge do SQL gerado a partir de ${kind}.tables.json`);
+    if (sqliteModule?.DatabaseSync) {
+      const db = new sqliteModule.DatabaseSync(':memory:');
+      try {
+        db.exec(versionedSql);
+        const created = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all().map((row) => row.name);
+        const expectedTables = d1Manifest.tables.map((t) => t.name).sort();
+        assert.deepEqual(created, expectedTables, `tabelas criadas em memória para ${kind} diferem do manifesto`);
+      } finally {
+        db.close();
+      }
+    }
+  }
+});
+
+test('documentos inválidos do lote 8 são recusados e as conferências cruzadas pegam desvios', async () => {
+  const validators = await lote8Validators();
+  const promovaweb = await readJson(path.join(contracts, 'examples/astrofy-toml/promovaweb.toml.json'));
+  const suiteManifest = await readJson(path.join(contracts, 'd1/suite.tables.json'));
+  const siteManifest = await readJson(path.join(contracts, 'd1/site.tables.json'));
+  const imagesManifest = await readJson(path.join(contracts, 'examples/images/images.json'));
+  const eventsCatalog = await readJson(path.join(contracts, 'examples/events/events.json'));
+
+  const edit = (base, mutate) => () => {
+    const doc = structuredClone(base);
+    mutate(doc);
+    return doc;
+  };
+
+  const cases = [
+    ['toml', 'token na raiz do astrofy.toml', edit(promovaweb, (doc) => { doc.token = 'cf-secret-token'; })],
+    ['toml', 'apiKey dentro de cloudflare', edit(promovaweb, (doc) => { doc.cloudflare.apiKey = 'abc123'; })],
+    ['toml', 'secret dentro de integrations.resend', edit(promovaweb, (doc) => { doc.integrations.resend.secret = 're_123'; })],
+    ['toml', 'password dentro de integrations.dataforseo', edit(promovaweb, (doc) => { doc.integrations.dataforseo.password = 'segredo'; })],
+    ['toml', 'perfil de imagem sem formatos', edit(promovaweb, (doc) => { doc.images.profiles.card.formats = []; })],
+    ['toml', 'perfil de imagem com formato fora de avif e webp', edit(promovaweb, (doc) => { doc.images.profiles.card.formats = ['png']; })],
+    ['toml', 'originais de imagem fora do R2', edit(promovaweb, (doc) => { doc.images.originals = 'local'; })],
+    ['toml', 'mais de um agente simultâneo por site', edit(promovaweb, (doc) => { doc.limits.maxConcurrentAgents = 2; })],
+    ['d1Suite', 'tabela sem chave primária no D1 da suíte', edit(suiteManifest, (doc) => { delete doc.tables[0].columns[0].primaryKey; })],
+    ['d1Site', 'tabela sem chave primária no D1 do site', edit(siteManifest, (doc) => { delete doc.tables[0].columns[0].primaryKey; })],
+    ['d1Site', 'tabela de spec no D1 do site (item 27)', edit(siteManifest, (doc) => { doc.tables.push({ name: 'pagespecs', purpose: 'Tentativa proibida de guardar spec no D1.', planItems: [27], columns: [{ name: 'id', type: 'TEXT', nullable: false, primaryKey: true, description: 'Id da spec.' }], indexes: [] }); })],
+    ['d1Suite', 'tabela de layout no D1 da suíte (item 27)', edit(suiteManifest, (doc) => { doc.tables.push({ name: 'layouts', purpose: 'Tentativa proibida de guardar layout no D1.', planItems: [27], columns: [{ name: 'id', type: 'TEXT', nullable: false, primaryKey: true, description: 'Id do layout.' }], indexes: [] }); })],
+    ['d1Suite', 'chave primária anulável', edit(suiteManifest, (doc) => { doc.tables[0].columns[0].nullable = true; })],
+    ['d1Site', 'coluna com default literal e defaultExpr juntos', edit(siteManifest, (doc) => { doc.tables[0].columns[8].default = 'now'; })],
+    ['d1Suite', 'D1 da suíte atribuído à conta do dono do site', edit(suiteManifest, (doc) => { doc.ownerAccount = 'site-owner'; })],
+    ['d1Site', 'D1 do site marcado como database suite', edit(siteManifest, (doc) => { doc.database = 'suite'; })],
+  ];
+
+  assert.ok(cases.length >= 10, 'são esperados pelo menos dez documentos inválidos no lote 8');
+  for (const [validator, label, build] of cases) {
+    assert.equal(validators[validator](build()), false, `${validator} deveria recusar: ${label}`);
+  }
+
+  const brokenFk = edit(suiteManifest, (doc) => {
+    doc.tables[2].columns[1].references = { table: 'tabela_fantasma', column: 'id' };
+    doc.tables[0].indexes[0].columns = ['coluna_inexistente'];
+  })();
+  const fkProblems = d1ManifestCrossCheck(brokenFk);
+  assert.ok(fkProblems.includes('chave estrangeira em user_passkeys.user_id para tabela inexistente: tabela_fantasma'), fkProblems.join('\n'));
+  assert.ok(fkProblems.includes('índice idx_clients_status aponta para coluna inexistente em clients: coluna_inexistente'), fkProblems.join('\n'));
+
+  const brokenToml = edit(promovaweb, (doc) => {
+    delete doc.images.profiles.capture;
+    doc.images.profiles.card.maxBytes = 99999;
+    doc.integrations.ga4.measurementId = 'GTM-OUTRO01';
+  })();
+  const tomlProblems = astrofyTomlCrossCheck(brokenToml, { manifest: imagesManifest, catalog: eventsCatalog });
+  assert.ok(tomlProblems.includes('perfil ausente no astrofy.toml: capture'), tomlProblems.join('\n'));
+  assert.ok(tomlProblems.includes('maxBytes divergente no perfil card: toml=99999, manifesto=120000'), tomlProblems.join('\n'));
+  assert.ok(tomlProblems.includes('ga4.measurementId difere de events.json: GTM-OUTRO01 != GTM-5D24GSW'), tomlProblems.join('\n'));
 });

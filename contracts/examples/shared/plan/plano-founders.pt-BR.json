@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "plano-founders",
+  "type": "plan",
+  "locale": "pt-BR",
+  "label": "Plano Founders",
+  "name": "Plano Founders",
+  "description": "Plano anual para fazer um projeto de tecnologia avançar, com mentoria intensiva durante os 12 meses. R$ 2.190 em até 10x de R$ 219 sem juros no cartão.",
+  "price": {
+    "amount": 2190,
+    "currency": "BRL",
+    "period": "year",
+    "display": "R$ 2.190",
+    "installments": {
+      "count": 10,
+      "amount": 219,
+      "interestFree": true
+    }
+  },
+  "features": [
+    "12 meses de acesso ao Founders",
+    "Mentoria intensiva nos 12 meses, um encontro por dia útil",
+    "Dia de conteúdo (terça e quinta) e War Room (segunda, quarta e sexta)",
+    "Formação Vibe Coding incluída no plano anual",
+    "Consultoria individual de até duas horas (bônus)"
+  ],
+  "highlighted": false,
+  "action": {
+    "label": "Conhecer o plano",
+    "href": "/planos/founders/"
+  },
+  "notes": "Tirado de `website/src/data/json-files/pricingThreeColumns.json`, o comparativo oficial dos planos. O preço vira `priceValue` para servir à tela e ao Offer do JSON-LD."
+}

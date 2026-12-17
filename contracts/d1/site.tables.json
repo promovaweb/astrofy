@@ -1,0 +1,344 @@
+{
+  "$schema": "../schemas/d1-site.schema.json",
+  "contractVersion": "1.0.0",
+  "database": "site",
+  "ownerAccount": "site-owner",
+  "description": "Banco Cloudflare D1 exclusivo de cada site na conta do dono: chamadas brutas às integrações, métricas extraídas, índice de capturas no R2, violações do axe, execuções de automações, revisões do construtor, aprovações, comentários, caixa de leads com retenção, pedidos do cliente, sugestões, marcas nos gráficos, alertas, testes e relatórios mensais.",
+  "tables": [
+    {
+      "name": "integration_calls",
+      "purpose": "Registro bruto de cada chamada a DataForSEO, PageSpeed, GA4, Search Console, Unsplash e IA, com custo e resposta para reprocessamento.",
+      "planItems": [23, 26, 32, 121],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da chamada." },
+        { "name": "source", "type": "TEXT", "nullable": false, "check": "source IN ('dataforseo', 'pagespeed', 'ga4', 'search-console', 'unsplash', 'ai-images')", "description": "Fornecedor consultado." },
+        { "name": "endpoint", "type": "TEXT", "nullable": false, "description": "Endpoint ou operação chamada no fornecedor." },
+        { "name": "request_hash", "type": "TEXT", "nullable": false, "description": "Hash dos parâmetros públicos da requisição para rastreamento." },
+        { "name": "status_code", "type": "INTEGER", "nullable": false, "description": "Código HTTP retornado pelo fornecedor." },
+        { "name": "cost_usd", "type": "REAL", "nullable": false, "default": 0, "description": "Custo registrado da chamada em dólares (item 32)." },
+        { "name": "payload_json", "type": "TEXT", "nullable": false, "description": "Resposta bruta em JSON preservada para reprocessamento." },
+        { "name": "duration_ms", "type": "INTEGER", "nullable": true, "description": "Tempo de resposta em milissegundos." },
+        { "name": "called_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da chamada em ISO 8601." }
+      ],
+      "indexes": [
+        { "name": "idx_integration_calls_source_called", "columns": ["source", "called_at"], "description": "Consulta custo e histórico de chamadas por fornecedor e período." }
+      ]
+    },
+    {
+      "name": "metrics",
+      "purpose": "Série histórica de métricas extraídas por data, rota, consulta, aparelho e fonte, lida pelo painel, pela PAGESPEC e pelo bloco measurement.",
+      "planItems": [23, 26, 62, 178],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do ponto de métrica." },
+        { "name": "call_id", "type": "TEXT", "nullable": true, "references": { "table": "integration_calls", "column": "id", "onDelete": "SET NULL" }, "description": "Chamada bruta de onde a métrica foi extraída." },
+        { "name": "metric_date", "type": "TEXT", "nullable": false, "description": "Data de referência da métrica no formato AAAA-MM-DD." },
+        { "name": "route", "type": "TEXT", "nullable": true, "description": "Rota da página quando a métrica é por URL; nulo para métrica do site inteiro." },
+        { "name": "query", "type": "TEXT", "nullable": true, "description": "Consulta de busca quando a métrica vem do Search Console ou DataForSEO." },
+        { "name": "device", "type": "TEXT", "nullable": true, "check": "device IS NULL OR device IN ('desktop', 'tablet', 'mobile')", "description": "Aparelho medido quando aplicável." },
+        { "name": "source", "type": "TEXT", "nullable": false, "check": "source IN ('dataforseo', 'pagespeed', 'ga4', 'search-console', 'uptime')", "description": "Fonte da métrica." },
+        { "name": "metric_name", "type": "TEXT", "nullable": false, "description": "Nome padronizado da métrica (clicks, impressions, position, lcp_ms, sessions, conversions)." },
+        { "name": "metric_value", "type": "REAL", "nullable": false, "description": "Valor numérico da métrica." },
+        { "name": "unit", "type": "TEXT", "nullable": true, "description": "Unidade de medida (count, ms, pct, score, rank)." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de gravação da métrica." }
+      ],
+      "indexes": [
+        { "name": "idx_metrics_route_date_name", "columns": ["route", "metric_date", "metric_name"], "description": "Acelera gráficos por página e janela de measurement." },
+        { "name": "idx_metrics_source_date", "columns": ["source", "metric_date"], "description": "Agrupa números do site inteiro por período na área Dados." }
+      ]
+    },
+    {
+      "name": "captures",
+      "purpose": "Índice das capturas (PNG, HTML e DOM) gravadas pelo Playwright no bucket R2 do dono, incluindo prints diários da cápsula do tempo.",
+      "planItems": [28, 56, 159, 171],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da captura." },
+        { "name": "route", "type": "TEXT", "nullable": false, "description": "Rota capturada." },
+        { "name": "locale", "type": "TEXT", "nullable": false, "description": "Idioma renderizado na captura." },
+        { "name": "device", "type": "TEXT", "nullable": false, "check": "device IN ('desktop', 'tablet', 'mobile')", "description": "Aparelho simulado na captura." },
+        { "name": "kind", "type": "TEXT", "nullable": false, "check": "kind IN ('before', 'after', 'daily', 'preview', 'import')", "description": "Momento da captura: antes, depois, print diário, prévia ou importação." },
+        { "name": "task_id", "type": "TEXT", "nullable": true, "description": "Id da SITEPEC ligada à captura, quando houver." },
+        { "name": "deploy_id", "type": "TEXT", "nullable": true, "description": "Identificador do deploy associado, quando houver." },
+        { "name": "png_r2_key", "type": "TEXT", "nullable": false, "description": "Chave da imagem PNG no bucket R2 do dono." },
+        { "name": "html_r2_key", "type": "TEXT", "nullable": true, "description": "Chave do HTML salvo no bucket R2." },
+        { "name": "dom_r2_key", "type": "TEXT", "nullable": true, "description": "Chave do resumo de DOM salvo no bucket R2." },
+        { "name": "axe_critical_count", "type": "INTEGER", "nullable": false, "default": 0, "description": "Quantidade de violações críticas do axe-core nesta captura." },
+        { "name": "axe_serious_count", "type": "INTEGER", "nullable": false, "default": 0, "description": "Quantidade de violações graves do axe-core nesta captura." },
+        { "name": "axe_moderate_count", "type": "INTEGER", "nullable": false, "default": 0, "description": "Quantidade de violações moderadas do axe-core nesta captura." },
+        { "name": "axe_minor_count", "type": "INTEGER", "nullable": false, "default": 0, "description": "Quantidade de violações leves do axe-core nesta captura." },
+        { "name": "captured_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da captura em ISO 8601." }
+      ],
+      "indexes": [
+        { "name": "idx_captures_route_device_date", "columns": ["route", "device", "captured_at"], "description": "Monta a cápsula do tempo e a galeria de capturas por página." },
+        { "name": "idx_captures_task_id", "columns": ["task_id"], "description": "Lista capturas antes e depois de uma SITEPEC." }
+      ]
+    },
+    {
+      "name": "axe_violations",
+      "purpose": "Violações de acessibilidade reportadas pelo axe-core em cada captura para o portão de qualidade e o mapa do site.",
+      "planItems": [56, 182],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da violação." },
+        { "name": "capture_id", "type": "TEXT", "nullable": false, "references": { "table": "captures", "column": "id", "onDelete": "CASCADE" }, "description": "Captura em que a violação foi encontrada." },
+        { "name": "rule_id", "type": "TEXT", "nullable": false, "description": "Identificador da regra do axe-core (por exemplo color-contrast ou image-alt)." },
+        { "name": "impact", "type": "TEXT", "nullable": false, "check": "impact IN ('critical', 'serious', 'moderate', 'minor')", "description": "Gravidade da violação." },
+        { "name": "selector", "type": "TEXT", "nullable": false, "description": "Seletor CSS do elemento afetado." },
+        { "name": "help_text", "type": "TEXT", "nullable": false, "description": "Descrição resumida da correção necessária." },
+        { "name": "nodes_count", "type": "INTEGER", "nullable": false, "default": 1, "description": "Quantidade de elementos afetados por esta regra." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de gravação da violação." }
+      ],
+      "indexes": [
+        { "name": "idx_axe_violations_capture_impact", "columns": ["capture_id", "impact"], "description": "Confere violações graves e críticas no portão de qualidade." }
+      ]
+    },
+    {
+      "name": "automation_runs",
+      "purpose": "Histórico de execuções das automações agendadas do site, incluindo atrasos recuperados e monitoramento de produção.",
+      "planItems": [22, 67, 111, 206],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da execução." },
+        { "name": "job_id", "type": "TEXT", "nullable": false, "description": "Id da automação declarada no astrofy.toml." },
+        { "name": "job_kind", "type": "TEXT", "nullable": false, "description": "Tipo da automação (seo-collect, uptime-check, landing-expiry e outros)." },
+        { "name": "trigger_source", "type": "TEXT", "nullable": false, "check": "trigger_source IN ('schedule', 'manual', 'catchup', 'deploy')", "description": "Como a execução foi disparada." },
+        { "name": "status", "type": "TEXT", "nullable": false, "check": "status IN ('running', 'success', 'failed', 'skipped')", "description": "Resultado da execução." },
+        { "name": "delayed_seconds", "type": "INTEGER", "nullable": false, "default": 0, "description": "Atraso em segundos quando executada em recuperação após reinício." },
+        { "name": "summary", "type": "TEXT", "nullable": true, "description": "Resumo curto do resultado para o calendário." },
+        { "name": "error_message", "type": "TEXT", "nullable": true, "description": "Mensagem de erro quando status for failed." },
+        { "name": "started_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Início da execução." },
+        { "name": "finished_at", "type": "TEXT", "nullable": true, "description": "Fim da execução." }
+      ],
+      "indexes": [
+        { "name": "idx_automation_runs_job_started", "columns": ["job_id", "started_at"], "description": "Mostra histórico por automação no calendário." }
+      ]
+    },
+    {
+      "name": "builder_revisions",
+      "purpose": "Revisões gravadas a cada Salvar do construtor na branch da tarefa, permitindo restaurar antes do commit.",
+      "planItems": [192],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da revisão." },
+        { "name": "route", "type": "TEXT", "nullable": false, "description": "Rota editada no construtor." },
+        { "name": "locale", "type": "TEXT", "nullable": false, "description": "Idioma editado." },
+        { "name": "task_id", "type": "TEXT", "nullable": false, "description": "Id da SITEPEC da branch ativa." },
+        { "name": "author_user_id", "type": "TEXT", "nullable": false, "description": "Id da pessoa que clicou em Salvar." },
+        { "name": "author_name", "type": "TEXT", "nullable": false, "description": "Nome da pessoa no momento da revisão." },
+        { "name": "summary", "type": "TEXT", "nullable": false, "description": "Resumo legível do que mudou nesta gravação." },
+        { "name": "diff_json", "type": "TEXT", "nullable": false, "description": "Diff estruturado por campo (antes e depois) para visualização e restauração." },
+        { "name": "capture_id", "type": "TEXT", "nullable": true, "references": { "table": "captures", "column": "id", "onDelete": "SET NULL" }, "description": "Captura tirada no momento do Salvar, quando houver." },
+        { "name": "committed_sha", "type": "TEXT", "nullable": true, "description": "SHA do commit que incorporou esta revisão quando a tarefa foi para revisão." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento do Salvar." }
+      ],
+      "indexes": [
+        { "name": "idx_builder_revisions_route_created", "columns": ["route", "created_at"], "description": "Lista histórico de revisões de uma página no construtor." },
+        { "name": "idx_builder_revisions_task_id", "columns": ["task_id"], "description": "Agrupa revisões para compor a mensagem de commit da tarefa." }
+      ]
+    },
+    {
+      "name": "reviews",
+      "purpose": "Aprovações, pedidos de revisão e reprovações item a item de páginas, landings, stories de widgets, tema, layout e conteúdo.",
+      "planItems": [94, 158, 165],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da revisão." },
+        { "name": "target_type", "type": "TEXT", "nullable": false, "check": "target_type IN ('page', 'landing', 'widget-story', 'theme', 'layout', 'content')", "description": "Tipo do item avaliado na tela de revisão." },
+        { "name": "target_id", "type": "TEXT", "nullable": false, "description": "Identificador do item avaliado (rota, id da story ou arquivo)." },
+        { "name": "route", "type": "TEXT", "nullable": true, "description": "Rota relacionada quando o item pertence a uma página ou landing." },
+        { "name": "locale", "type": "TEXT", "nullable": true, "description": "Idioma avaliado quando a revisão é de conteúdo." },
+        { "name": "task_id", "type": "TEXT", "nullable": true, "description": "Id da SITEPEC que gerou a revisão." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "pending", "check": "status IN ('pending', 'approved', 'changes-requested', 'rejected')", "description": "Estado da avaliação humana." },
+        { "name": "reviewer_user_id", "type": "TEXT", "nullable": true, "description": "Id da pessoa que avaliou (nunca agente)." },
+        { "name": "reviewer_name", "type": "TEXT", "nullable": true, "description": "Nome da pessoa que avaliou." },
+        { "name": "capture_id", "type": "TEXT", "nullable": true, "references": { "table": "captures", "column": "id", "onDelete": "SET NULL" }, "description": "Captura usada na avaliação." },
+        { "name": "notes", "type": "TEXT", "nullable": true, "description": "Comentário da aprovação ou justificativa de ajuste." },
+        { "name": "decided_at", "type": "TEXT", "nullable": true, "description": "Momento do parecer final." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de abertura da pendência de revisão." }
+      ],
+      "indexes": [
+        { "name": "idx_reviews_status_target", "columns": ["status", "target_type"], "description": "Lista pendências de revisão na área do cliente e no portão de qualidade." },
+        { "name": "idx_reviews_task_id", "columns": ["task_id"], "description": "Confere aprovações exigidas antes do merge da tarefa." }
+      ]
+    },
+    {
+      "name": "comments",
+      "purpose": "Comentários de revisor e cliente presos a uma seção ou nó na prévia, com aparelho e captura do momento.",
+      "planItems": [94, 165, 183],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do comentário." },
+        { "name": "route", "type": "TEXT", "nullable": false, "description": "Rota comentada." },
+        { "name": "locale", "type": "TEXT", "nullable": false, "description": "Idioma visualizado no comentário." },
+        { "name": "node_id", "type": "TEXT", "nullable": false, "description": "Id estável do container ou widget no layout." },
+        { "name": "device", "type": "TEXT", "nullable": false, "check": "device IN ('desktop', 'tablet', 'mobile')", "description": "Aparelho ativo quando o comentário foi escrito." },
+        { "name": "capture_id", "type": "TEXT", "nullable": true, "references": { "table": "captures", "column": "id", "onDelete": "SET NULL" }, "description": "Captura do momento do comentário." },
+        { "name": "review_id", "type": "TEXT", "nullable": true, "references": { "table": "reviews", "column": "id", "onDelete": "SET NULL" }, "description": "Revisão associada ao comentário, quando houver." },
+        { "name": "author_user_id", "type": "TEXT", "nullable": false, "description": "Id da pessoa autora do comentário." },
+        { "name": "author_name", "type": "TEXT", "nullable": false, "description": "Nome exibido ao lado do comentário." },
+        { "name": "body", "type": "TEXT", "nullable": false, "description": "Texto do comentário." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "open", "check": "status IN ('open', 'resolved', 'converted-to-task')", "description": "Estado do comentário." },
+        { "name": "converted_task_id", "type": "TEXT", "nullable": true, "description": "Id da SITEPEC aberta a partir deste comentário." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de publicação do comentário." },
+        { "name": "resolved_at", "type": "TEXT", "nullable": true, "description": "Momento em que o comentário foi resolvido." }
+      ],
+      "indexes": [
+        { "name": "idx_comments_route_status", "columns": ["route", "status"], "description": "Carrega comentários abertos no painel lateral do construtor." }
+      ]
+    },
+    {
+      "name": "leads",
+      "purpose": "Caixa de leads opcional gravada pelo Worker do site no D1 do dono, com consentimento LGPD, reenvio por webhook e retenção configurável.",
+      "planItems": [50, 120, 194],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do lead." },
+        { "name": "route", "type": "TEXT", "nullable": false, "description": "Rota da página ou landing onde o formulário foi enviado." },
+        { "name": "form_id", "type": "TEXT", "nullable": false, "description": "Id estável do widget de formulário no layout." },
+        { "name": "event_name", "type": "TEXT", "nullable": false, "description": "Nome do evento de conversão associado ao envio." },
+        { "name": "utm_campaign", "type": "TEXT", "nullable": true, "description": "Parâmetro utm_campaign capturado na visita." },
+        { "name": "utm_source", "type": "TEXT", "nullable": true, "description": "Parâmetro utm_source capturado na visita." },
+        { "name": "utm_medium", "type": "TEXT", "nullable": true, "description": "Parâmetro utm_medium capturado na visita." },
+        { "name": "payload_json", "type": "TEXT", "nullable": false, "description": "Campos preenchidos no formulário em JSON." },
+        { "name": "consent_granted", "type": "INTEGER", "nullable": false, "check": "consent_granted IN (0, 1)", "description": "1 quando o consentimento LGPD foi marcado." },
+        { "name": "consent_recorded_at", "type": "TEXT", "nullable": false, "description": "Data e hora do registro do consentimento LGPD." },
+        { "name": "external_status", "type": "TEXT", "nullable": true, "description": "Resultado do envio para o destino externo (Luma, CRM, n8n)." },
+        { "name": "webhook_sent_at", "type": "TEXT", "nullable": true, "description": "Último reenvio confirmado por webhook." },
+        { "name": "is_test", "type": "INTEGER", "nullable": false, "default": 0, "check": "is_test IN (0, 1)", "description": "1 para envios de teste gerados pelo monitoramento (item 194)." },
+        { "name": "expires_at", "type": "TEXT", "nullable": false, "description": "Data limite calculada pela política de retenção para descarte." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de recebimento do lead." }
+      ],
+      "indexes": [
+        { "name": "idx_leads_route_created", "columns": ["route", "created_at"], "description": "Lista leads por página ou landing no painel e na área do cliente." },
+        { "name": "idx_leads_campaign_created", "columns": ["utm_campaign", "created_at"], "description": "Agrupa leads por campanha." },
+        { "name": "idx_leads_expires_at", "columns": ["expires_at"], "description": "Localiza leads vencidos para remoção automática pela retenção." }
+      ],
+      "retention": {
+        "configurable": true,
+        "defaultDays": 180,
+        "notes": "Prazo configurável em preferences.leadRetentionDays no astrofy.toml (item 120)."
+      }
+    },
+    {
+      "name": "client_requests",
+      "purpose": "Pedidos abertos pelo cliente na área dele (texto, página, ponto na prévia e anexos), sujeitos à triagem da equipe antes de virar tarefa.",
+      "planItems": [202],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do pedido." },
+        { "name": "route", "type": "TEXT", "nullable": true, "description": "Rota relacionada ao pedido, quando o cliente indicou uma página." },
+        { "name": "node_id", "type": "TEXT", "nullable": true, "description": "Id do elemento marcado na prévia, quando houver." },
+        { "name": "title", "type": "TEXT", "nullable": false, "description": "Título curto do pedido." },
+        { "name": "description", "type": "TEXT", "nullable": false, "description": "Descrição detalhada enviada pelo cliente." },
+        { "name": "attachments_json", "type": "TEXT", "nullable": true, "description": "Lista JSON de chaves de anexos e prints no R2 do site." },
+        { "name": "capture_id", "type": "TEXT", "nullable": true, "references": { "table": "captures", "column": "id", "onDelete": "SET NULL" }, "description": "Captura tirada no momento do pedido, quando houver." },
+        { "name": "requested_by_user_id", "type": "TEXT", "nullable": false, "description": "Id da pessoa do cliente que abriu o pedido." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "inbox", "check": "status IN ('inbox', 'needs-details', 'accepted', 'rejected', 'completed')", "description": "Etapa do pedido na caixa de entrada e triagem da equipe." },
+        { "name": "triage_notes", "type": "TEXT", "nullable": true, "description": "Resposta da equipe na triagem (motivo de recusa ou pedido de detalhes)." },
+        { "name": "triaged_by_user_id", "type": "TEXT", "nullable": true, "description": "Id da pessoa da equipe que fez a triagem." },
+        { "name": "estimated_minutes", "type": "INTEGER", "nullable": true, "description": "Estimativa de tempo em minutos descontada do contrato ao aceitar." },
+        { "name": "task_id", "type": "TEXT", "nullable": true, "description": "Id da SITEPEC criada quando o pedido foi aceito." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de abertura do pedido." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última atualização de status." }
+      ],
+      "indexes": [
+        { "name": "idx_client_requests_status_created", "columns": ["status", "created_at"], "description": "Alimenta a caixa de entrada da equipe e o acompanhamento do cliente." }
+      ]
+    },
+    {
+      "name": "suggestions",
+      "purpose": "Fila de sugestões de melhoria geradas por regras fixas após coletas ou pelo agente de análise semanal.",
+      "planItems": [86, 87],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da sugestão." },
+        { "name": "source", "type": "TEXT", "nullable": false, "check": "source IN ('rule', 'agent')", "description": "Origem da sugestão: regra fixa do Astrofy ou agente de análise." },
+        { "name": "rule_id", "type": "TEXT", "nullable": true, "description": "Identificador da regra fixa quando source for rule." },
+        { "name": "route", "type": "TEXT", "nullable": true, "description": "Rota alvo da sugestão; nulo quando vale para o site inteiro." },
+        { "name": "title", "type": "TEXT", "nullable": false, "description": "Resumo curto da oportunidade." },
+        { "name": "description", "type": "TEXT", "nullable": false, "description": "Explicação prática da mudança proposta." },
+        { "name": "proof_json", "type": "TEXT", "nullable": false, "description": "Números e comparações que sustentam a sugestão em JSON." },
+        { "name": "period_start", "type": "TEXT", "nullable": true, "description": "Início do período analisado." },
+        { "name": "period_end", "type": "TEXT", "nullable": true, "description": "Fim do período analisado." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "open", "check": "status IN ('open', 'converted-to-task', 'dismissed')", "description": "Estado da sugestão na fila." },
+        { "name": "task_id", "type": "TEXT", "nullable": true, "description": "Id da SITEPEC aberta a partir da sugestão." },
+        { "name": "dismissed_reason", "type": "TEXT", "nullable": true, "description": "Motivo registrado quando a sugestão foi descartada." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de geração da sugestão." },
+        { "name": "updated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento da última alteração de estado." }
+      ],
+      "indexes": [
+        { "name": "idx_suggestions_status_route", "columns": ["status", "route"], "description": "Exibe sugestões abertas no início e no painel lateral da página." }
+      ]
+    },
+    {
+      "name": "chart_annotations",
+      "purpose": "Marcas verticais exibidas nos gráficos de dados e na cápsula do tempo (deploys, tarefas, landings, importações e eventos manuais).",
+      "planItems": [88, 159, 178],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da marca." },
+        { "name": "kind", "type": "TEXT", "nullable": false, "check": "kind IN ('deploy', 'task', 'landing', 'import', 'manual')", "description": "Tipo do marco exibido no gráfico." },
+        { "name": "route", "type": "TEXT", "nullable": true, "description": "Rota atingida; nulo quando a marca é do site inteiro." },
+        { "name": "ref_id", "type": "TEXT", "nullable": true, "description": "Id da tarefa, landing ou deploy para abrir ao clicar." },
+        { "name": "label", "type": "TEXT", "nullable": false, "description": "Rótulo curto exibido no eixo do gráfico." },
+        { "name": "description", "type": "TEXT", "nullable": true, "description": "Detalhe opcional exibido ao passar o ponteiro." },
+        { "name": "occurred_at", "type": "TEXT", "nullable": false, "description": "Momento do acontecimento marcado no gráfico." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de gravação da marca." }
+      ],
+      "indexes": [
+        { "name": "idx_chart_annotations_occurred", "columns": ["occurred_at"], "description": "Carrega marcas dentro do período selecionado nos gráficos." }
+      ]
+    },
+    {
+      "name": "alerts",
+      "purpose": "Alertas do site sobre queda de posição ou desempenho, landing vencendo, falha de automação, violação grave de axe e indisponibilidade.",
+      "planItems": [80, 111, 142, 186, 206],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do alerta." },
+        { "name": "kind", "type": "TEXT", "nullable": false, "description": "Categoria do alerta (ranking-drop, pagespeed-drop, landing-expiring, automation-failed, axe-critical, uptime-down, approval-pending)." },
+        { "name": "severity", "type": "TEXT", "nullable": false, "check": "severity IN ('info', 'warning', 'critical')", "description": "Gravidade do alerta." },
+        { "name": "audience", "type": "TEXT", "nullable": false, "default": "team", "check": "audience IN ('team', 'all')", "description": "team para alertas técnicos restritos à equipe; all quando também aparece para o cliente (item 186)." },
+        { "name": "route", "type": "TEXT", "nullable": true, "description": "Rota associada para exibir selo no mapa do site." },
+        { "name": "title", "type": "TEXT", "nullable": false, "description": "Título curto do alerta." },
+        { "name": "message", "type": "TEXT", "nullable": false, "description": "Descrição clara do ocorrido e da ação recomendada." },
+        { "name": "status", "type": "TEXT", "nullable": false, "default": "open", "check": "status IN ('open', 'acknowledged', 'resolved')", "description": "Estado atual do alerta." },
+        { "name": "channels_sent_json", "type": "TEXT", "nullable": false, "default": "[]", "description": "Canais em que o alerta já foi entregue (panel, os, browser, discord)." },
+        { "name": "created_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de disparo do alerta." },
+        { "name": "resolved_at", "type": "TEXT", "nullable": true, "description": "Momento de resolução do alerta." }
+      ],
+      "indexes": [
+        { "name": "idx_alerts_status_audience", "columns": ["status", "audience", "created_at"], "description": "Filtra alertas abertos no topo do painel e na área do cliente." }
+      ]
+    },
+    {
+      "name": "test_runs",
+      "purpose": "Histórico das execuções da suíte de testes e do portão de qualidade por tarefa e por página.",
+      "planItems": [115, 161, 172],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único da execução de testes." },
+        { "name": "task_id", "type": "TEXT", "nullable": true, "description": "Id da SITEPEC quando a execução faz parte do portão de qualidade." },
+        { "name": "suite_kind", "type": "TEXT", "nullable": false, "check": "suite_kind IN ('unit', 'component', 'e2e', 'links', 'axe', 'visual-regression', 'pagespeed', 'quality-gate')", "description": "Tipo da suíte executada." },
+        { "name": "route", "type": "TEXT", "nullable": true, "description": "Rota testada quando a execução é focada em uma página." },
+        { "name": "status", "type": "TEXT", "nullable": false, "check": "status IN ('pass', 'fail', 'flaky')", "description": "Resultado consolidado da execução." },
+        { "name": "passed_count", "type": "INTEGER", "nullable": false, "default": 0, "description": "Quantidade de verificações aprovadas." },
+        { "name": "failed_count", "type": "INTEGER", "nullable": false, "default": 0, "description": "Quantidade de verificações que falharam." },
+        { "name": "summary_json", "type": "TEXT", "nullable": true, "description": "Resumo estruturado das falhas sem armazenar logs longos." },
+        { "name": "started_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Início da execução." },
+        { "name": "finished_at", "type": "TEXT", "nullable": true, "description": "Fim da execução." }
+      ],
+      "indexes": [
+        { "name": "idx_test_runs_task_started", "columns": ["task_id", "started_at"], "description": "Exibe o histórico de portão de qualidade na tarefa e no PR." }
+      ]
+    },
+    {
+      "name": "monthly_reports",
+      "purpose": "Índice dos relatórios mensais gerados em PDF e página HTML no bucket R2 do dono, com link compartilhável.",
+      "planItems": [89, 200],
+      "columns": [
+        { "name": "id", "type": "TEXT", "nullable": false, "primaryKey": true, "description": "Identificador único do relatório." },
+        { "name": "period_month", "type": "TEXT", "nullable": false, "description": "Mês de referência no formato AAAA-MM ou custom para período avulso." },
+        { "name": "period_start", "type": "TEXT", "nullable": false, "description": "Data inicial coberta pelo relatório (AAAA-MM-DD)." },
+        { "name": "period_end", "type": "TEXT", "nullable": false, "description": "Data final coberta pelo relatório (AAAA-MM-DD)." },
+        { "name": "pdf_r2_key", "type": "TEXT", "nullable": false, "description": "Chave do arquivo PDF no bucket R2 do dono." },
+        { "name": "html_r2_key", "type": "TEXT", "nullable": false, "description": "Chave da página compartilhável no bucket R2 do dono." },
+        { "name": "share_token_hash", "type": "TEXT", "nullable": false, "unique": true, "description": "Hash do token do link privado sem login." },
+        { "name": "generated_by", "type": "TEXT", "nullable": false, "description": "Origem da geração: automation ou id da pessoa." },
+        { "name": "generated_at", "type": "TEXT", "nullable": false, "defaultExpr": "CURRENT_TIMESTAMP", "description": "Momento de geração do relatório." }
+      ],
+      "indexes": [
+        { "name": "idx_monthly_reports_period", "columns": ["period_month", "generated_at"], "description": "Lista relatórios por mês no painel e na área do cliente." }
+      ]
+    }
+  ],
+  "notes": "Manifesto canônico do D1 de cada site (conta do dono). Nenhuma tabela armazena specs, conteúdo JSON, layout ou DESIGN.md, preservando a fronteira do item 27."
+}

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.14.13] - 2026-12-17
+
+- Fecha a fase 1 do Astrofy Studio 1.0 com os contratos de conteúdo compartilhado, JSON-LD (regra por coleção e bloco por página), imagem com `alt` obrigatório e manifesto de variantes, catálogo de eventos com consentimento LGPD e `astrofy.toml`, que recusa qualquer campo de segredo.
+- Acrescenta os manifestos das tabelas do D1 da suíte (19 tabelas) e do D1 de cada site (15 tabelas), com o SQL de criação gerado por `contracts/d1/generate-sql.mjs` e conferido num banco em memória.
+
 ## [0.14.12] - 2026-12-17
 
 - Acrescenta aos contratos do Astrofy Studio 1.0 o schema do layout (`<rota>.layout.json`), com containers, widgets e templates de ids estáveis, texto só por ligação ao conteúdo, estilo por aparelho sem CSS guardado, Movimento com versão reduzida, Loop, Formulário e vídeo por incorporação.

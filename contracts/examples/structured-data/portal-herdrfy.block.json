@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "id": "faq",
+      "type": "FAQPage",
+      "properties": {
+        "url": {
+          "source": "computed",
+          "value": "canonicalUrl"
+        },
+        "mainEntity": {
+          "each": {
+            "source": "shared",
+            "ref": "faq-herdrfy",
+            "path": "items"
+          },
+          "as": "Question",
+          "properties": {
+            "name": {
+              "source": "item",
+              "field": "question"
+            },
+            "acceptedAnswer": {
+              "type": "Answer",
+              "properties": {
+                "text": {
+                  "source": "item",
+                  "field": "answer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "trilha",
+      "type": "BreadcrumbList",
+      "properties": {
+        "itemListElement": {
+          "source": "computed",
+          "value": "breadcrumb"
+        }
+      }
+    }
+  ],
+  "notes": "Bloco `structuredData` do conteúdo de `/herdrfy/` (`src/content/pages/herdrfy.pt-BR.json`), coerente com a PAGESPEC `portal-herdrfy.json`. O FAQ vem de `website/src/data/herdrfy-faq.json`."
+}

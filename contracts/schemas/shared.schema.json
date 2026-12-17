@@ -1,0 +1,980 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrofy.promovaweb.com/contracts/1.0/shared.schema.json",
+  "title": "Item da biblioteca de conteúdo compartilhado do Astrofy 1.0",
+  "description": "Um arquivo src/content/shared/<tipo>/<id>.<idioma>.json (item 47): plano, preço, depoimento, FAQ, CTA, autor, navegação, lista de links, parceiro ou lista de projetos. As seções citam o item pelo id, numa ligação shared do layout, e a spec o declara em content.sharedRefs; o check acusa referência quebrada. Cada tipo é um objeto fechado escolhido pelo campo type. Toda mídia usa o objeto de imagem de image.schema.json.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/planItem"
+    },
+    {
+      "$ref": "#/$defs/priceItem"
+    },
+    {
+      "$ref": "#/$defs/testimonialItem"
+    },
+    {
+      "$ref": "#/$defs/faqItem"
+    },
+    {
+      "$ref": "#/$defs/ctaItem"
+    },
+    {
+      "$ref": "#/$defs/authorItem"
+    },
+    {
+      "$ref": "#/$defs/navigationItem"
+    },
+    {
+      "$ref": "#/$defs/linkListItem"
+    },
+    {
+      "$ref": "#/$defs/partnerItem"
+    },
+    {
+      "$ref": "#/$defs/projectListItem"
+    }
+  ],
+  "$defs": {
+    "sharedType": {
+      "description": "Tipos de item da biblioteca: plan, price, testimonial, faq, cta, author, navigation, link-list, partner e project-list. O tipo dá nome à pasta em src/content/shared/.",
+      "enum": [
+        "plan",
+        "price",
+        "testimonial",
+        "faq",
+        "cta",
+        "author",
+        "navigation",
+        "link-list",
+        "partner",
+        "project-list"
+      ]
+    },
+    "href": {
+      "description": "Destino de um link: rota do site (começa com /), âncora da página (começa com #) ou URL absoluta http ou https.",
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^(?:/[^\\s]*|#[A-Za-z][A-Za-z0-9_-]*|https?://[^\\s]+)$"
+    },
+    "link": {
+      "description": "Link com texto e destino.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "href"
+      ],
+      "properties": {
+        "label": {
+          "description": "Texto do link ou do botão.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "href": {
+          "$ref": "#/$defs/href"
+        },
+        "rel": {
+          "description": "Relação do link, quando o destino pede: sponsored para parceria, nofollow ou external.",
+          "enum": [
+            "sponsored",
+            "nofollow",
+            "external"
+          ]
+        }
+      }
+    },
+    "priceValue": {
+      "description": "Preço estruturado, usado na tela e no JSON-LD (Offer).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency",
+        "period",
+        "display"
+      ],
+      "properties": {
+        "amount": {
+          "description": "Valor numérico, sem separador de milhar, como 997.",
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "description": "Moeda em ISO 4217, como BRL.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "period": {
+          "description": "Período da cobrança: one-time (pagamento único), month (mensal) ou year (anual).",
+          "enum": [
+            "one-time",
+            "month",
+            "year"
+          ]
+        },
+        "display": {
+          "description": "Preço como aparece na página, como R$ 997.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "compareAt": {
+          "description": "Valor anterior, mostrado riscado, quando há desconto.",
+          "type": "number",
+          "minimum": 0
+        },
+        "installments": {
+          "description": "Parcelamento oferecido.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "amount"
+          ],
+          "properties": {
+            "count": {
+              "description": "Número de parcelas.",
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 24
+            },
+            "amount": {
+              "description": "Valor de cada parcela.",
+              "type": "number",
+              "minimum": 0
+            },
+            "interestFree": {
+              "description": "true quando as parcelas não têm juros.",
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "planItem": {
+      "description": "Plano comercial com preço, recursos e ação de contratação.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "name",
+        "description",
+        "price",
+        "features",
+        "action"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em plan. A pasta do arquivo é src/content/shared/plan/.",
+          "const": "plan"
+        },
+        "name": {
+          "description": "Nome do plano.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "description": "Para quem é o plano e o que ele entrega, em Markdown curto.",
+          "type": "string",
+          "minLength": 1
+        },
+        "price": {
+          "$ref": "#/$defs/priceValue"
+        },
+        "features": {
+          "description": "O que o plano inclui, em ordem de exibição.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "Um recurso incluído.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "badge": {
+          "description": "Selo curto do plano, como Inclui Martech + DevOps.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "highlighted": {
+          "description": "true quando o plano aparece em destaque na comparação.",
+          "type": "boolean"
+        },
+        "action": {
+          "description": "Botão principal do plano.",
+          "$ref": "#/$defs/link"
+        },
+        "image": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/image.schema.json#/$defs/image"
+        }
+      }
+    },
+    "priceItem": {
+      "description": "Preço avulso reutilizado por várias seções, como uma condição de lançamento.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "name",
+        "price"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em price. A pasta do arquivo é src/content/shared/price/.",
+          "const": "price"
+        },
+        "name": {
+          "description": "Nome do preço, como aparece perto do valor.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "price": {
+          "$ref": "#/$defs/priceValue"
+        },
+        "conditions": {
+          "description": "Condições do preço, em Markdown curto.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "testimonialItem": {
+      "description": "Depoimento de cliente ou aluno, com autorização registrada.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "quote",
+        "name",
+        "consentRecordedAt"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em testimonial. A pasta do arquivo é src/content/shared/testimonial/.",
+          "const": "testimonial"
+        },
+        "quote": {
+          "description": "Texto do depoimento, como a pessoa escreveu.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "Nome da pessoa como ela autorizou a publicação.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "description": "Cargo, empresa ou contexto da pessoa.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "avatar": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/image.schema.json#/$defs/image"
+        },
+        "link": {
+          "description": "Página pública da pessoa, quando ela autorizou o link.",
+          "$ref": "#/$defs/href"
+        },
+        "consentRecordedAt": {
+          "description": "Momento em que a autorização de publicação foi registrada.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/dateTime"
+        }
+      }
+    },
+    "faqItem": {
+      "description": "Grupo de perguntas e respostas, citado por seções de FAQ e pelo JSON-LD FAQPage.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "items"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em faq. A pasta do arquivo é src/content/shared/faq/.",
+          "const": "faq"
+        },
+        "title": {
+          "description": "Título do grupo, quando a seção o mostra.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "items": {
+          "description": "Perguntas em ordem de exibição.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "Uma pergunta e a resposta.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question",
+              "answer"
+            ],
+            "properties": {
+              "question": {
+                "description": "Pergunta como a pessoa faria.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "answer": {
+                "description": "Resposta em Markdown.",
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceUrl": {
+                "description": "Fonte pública que comprova a resposta, quando existe.",
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ctaItem": {
+      "description": "Chamada para ação reutilizada em várias páginas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "title",
+        "primary"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em cta. A pasta do arquivo é src/content/shared/cta/.",
+          "const": "cta"
+        },
+        "title": {
+          "description": "Título da chamada.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "text": {
+          "description": "Texto de apoio, em Markdown curto.",
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "description": "Ação principal.",
+          "$ref": "#/$defs/link"
+        },
+        "secondary": {
+          "description": "Ação secundária, opcional.",
+          "$ref": "#/$defs/link"
+        }
+      }
+    },
+    "authorItem": {
+      "description": "Autor ou pessoa pública citada nas páginas, nos posts e no JSON-LD Person.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "name",
+        "role",
+        "bio"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em author. A pasta do arquivo é src/content/shared/author/.",
+          "const": "author"
+        },
+        "name": {
+          "description": "Nome completo público.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "displayName": {
+          "description": "Nome curto usado na assinatura.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "description": "Papel da pessoa, como Fundador e Mentor.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "bio": {
+          "description": "Biografia curta em Markdown.",
+          "type": "string",
+          "minLength": 1
+        },
+        "avatar": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/image.schema.json#/$defs/image"
+        },
+        "profileHref": {
+          "description": "Página do perfil no site.",
+          "$ref": "#/$defs/href"
+        },
+        "social": {
+          "description": "Perfis públicos, usados nos links e no sameAs do JSON-LD.",
+          "type": "array",
+          "items": {
+            "description": "Um perfil público.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "network",
+              "url"
+            ],
+            "properties": {
+              "network": {
+                "description": "Rede do perfil.",
+                "enum": [
+                  "github",
+                  "linkedin",
+                  "instagram",
+                  "x",
+                  "youtube",
+                  "website",
+                  "other"
+                ]
+              },
+              "url": {
+                "description": "Endereço público do perfil.",
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      }
+    },
+    "navigationItem": {
+      "description": "Navegação principal usada pelos modelos de cabeçalho (item 197).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "logo",
+        "items"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em navigation. A pasta do arquivo é src/content/shared/navigation/.",
+          "const": "navigation"
+        },
+        "logo": {
+          "description": "Texto acessível e destino da marca.",
+          "$ref": "#/$defs/link"
+        },
+        "items": {
+          "description": "Itens do menu em ordem.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "Um item do menu, com submenu opcional.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "href"
+            ],
+            "properties": {
+              "label": {
+                "description": "Texto do item.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "href": {
+                "$ref": "#/$defs/href"
+              },
+              "children": {
+                "description": "Submenu, um nível só.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/link"
+                }
+              }
+            }
+          }
+        },
+        "cta": {
+          "description": "Botão de ação do cabeçalho.",
+          "$ref": "#/$defs/link"
+        },
+        "themeLabel": {
+          "description": "Rótulo acessível do seletor de tema.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      }
+    },
+    "linkListItem": {
+      "description": "Lista de links em cartões, como os canais oficiais.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Rótulo acessível ou chamada curta acima da lista.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em link-list. A pasta do arquivo é src/content/shared/link-list/.",
+          "const": "link-list"
+        },
+        "title": {
+          "description": "Título da lista.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "items": {
+          "description": "Links em ordem de exibição.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "Um link em cartão.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "href"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id do cartão, usado na medição do clique.",
+                "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+              },
+              "group": {
+                "description": "Grupo do cartão, como Grupos do WhatsApp.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "title": {
+                "description": "Título do cartão.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "text": {
+                "description": "Descrição curta.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "href": {
+                "$ref": "#/$defs/href"
+              }
+            }
+          }
+        }
+      }
+    },
+    "partnerItem": {
+      "description": "Parceiro comercial com chamada e aviso de parceria.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "name",
+        "pitch",
+        "cta",
+        "disclosure"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Nome interno do item na aba Compartilhado da Biblioteca (item 85). Não aparece no site.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em partner. A pasta do arquivo é src/content/shared/partner/.",
+          "const": "partner"
+        },
+        "name": {
+          "description": "Nome do parceiro.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "pitch": {
+          "description": "Texto da chamada do parceiro.",
+          "type": "string",
+          "minLength": 1
+        },
+        "cta": {
+          "description": "Botão para o parceiro, com rel sponsored quando é link de afiliado.",
+          "$ref": "#/$defs/link"
+        },
+        "disclosure": {
+          "description": "Aviso de parceria mostrado perto do botão.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "logo": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/image.schema.json#/$defs/image"
+        }
+      }
+    },
+    "projectListItem": {
+      "description": "Lista de projetos ou produtos com destino de cada um.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "type",
+        "locale",
+        "label",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "$schema": {
+          "description": "Endereço do schema usado pelo editor, opcional.",
+          "type": "string"
+        },
+        "contractVersion": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/contractVersion"
+        },
+        "id": {
+          "description": "Id estável do item, citado pelas ligações shared do layout e por content.sharedRefs das specs (item 47). É também o nome do arquivo, antes do idioma.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+        },
+        "locale": {
+          "description": "Idioma do arquivo. Cada idioma do item tem o seu arquivo <id>.<idioma>.json.",
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/locale"
+        },
+        "label": {
+          "description": "Rótulo acessível da lista.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/markdownNotes"
+        },
+        "type": {
+          "description": "Fixa o tipo do item em project-list. A pasta do arquivo é src/content/shared/project-list/.",
+          "const": "project-list"
+        },
+        "title": {
+          "description": "Título da lista.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "text": {
+          "description": "Texto de apoio.",
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "description": "Projetos em ordem de exibição.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "Um projeto.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "summary",
+              "href"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id do projeto.",
+                "$ref": "https://astrofy.promovaweb.com/contracts/1.0/core.schema.json#/$defs/slugId"
+              },
+              "name": {
+                "description": "Nome do projeto.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "summary": {
+                "description": "Função do projeto em uma frase.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "href": {
+                "$ref": "#/$defs/href"
+              },
+              "docsHref": {
+                "description": "Documentação do projeto.",
+                "$ref": "#/$defs/href"
+              },
+              "logo": {
+                "$ref": "https://astrofy.promovaweb.com/contracts/1.0/image.schema.json#/$defs/image"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schemas/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "autor-luiz-eduardo",
+  "type": "author",
+  "locale": "pt-BR",
+  "label": "Luiz Eduardo",
+  "name": "Luiz Eduardo Oliveira Fonseca",
+  "displayName": "Luiz Eduardo",
+  "role": "Fundador e Mentor",
+  "bio": "Programador há mais de 20 anos, fundador da Powertic e da Promovaweb. Embaixador do n8n no Brasil e da Baserow, Chatwoot, Miro e Kestra. Membro do Product Team do Mautic.",
+  "avatar": {
+    "key": "originals/pessoas/luizeof2.jpg",
+    "alt": "Luiz Eduardo Oliveira Fonseca",
+    "usage": "avatar",
+    "width": 1760,
+    "height": 1765,
+    "crop": {
+      "x": 20,
+      "y": 5,
+      "width": 60,
+      "height": 60
+    },
+    "origin": {
+      "source": "upload",
+      "importedFrom": "public/luizeof2.jpg"
+    }
+  },
+  "profileHref": "/luizeof",
+  "social": [
+    {
+      "network": "x",
+      "url": "https://twitter.com/luizeof"
+    },
+    {
+      "network": "instagram",
+      "url": "https://instagram.com/luizeof"
+    },
+    {
+      "network": "linkedin",
+      "url": "https://linkedin.com/in/luizeof"
+    },
+    {
+      "network": "github",
+      "url": "https://github.com/luizeof"
+    }
+  ],
+  "notes": "Tirado de `website/src/config/profiles.ts` (perfil público). O e-mail de contato do perfil fica fora: não entra em item compartilhado."
+}
