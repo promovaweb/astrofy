@@ -1,0 +1,90 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/pagespec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/docs/[...id]/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "pageType": "collection-template",
+  "collection": {
+    "name": "docs",
+    "kind": "docs",
+    "contentFormat": "mdx",
+    "notes": "Documentação técnica em MDX; componentes permitidos ficam restritos a Callout, CodeTabs e Steps."
+  },
+  "templates": {
+    "headerId": "header-docs",
+    "footerId": "footer-principal",
+    "pageTemplateId": "template-docs-pagina"
+  },
+  "expectedSections": [
+    {
+      "sectionType": "hero",
+      "required": true,
+      "purpose": "Título da página, trilha da seção e resumo curto do guia."
+    },
+    {
+      "sectionType": "article-body",
+      "required": true,
+      "purpose": "Navegação lateral da coleção, corpo MDX renderizado e índice de headings."
+    },
+    {
+      "sectionType": "related",
+      "required": true,
+      "purpose": "Links de página anterior e próxima dentro da seção."
+    },
+    {
+      "sectionType": "cta",
+      "required": false,
+      "purpose": "Encaminhamento para suporte ou comunidade ao fim do guia."
+    }
+  ],
+  "migration": {
+    "status": "native"
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/docs/[...id].pt-BR.json"
+    },
+    "layout": "src/content/pages/docs/[...id].layout.json",
+    "sharedRefs": ["cta-comunidade"]
+  },
+  "design": {
+    "rules": ["tipo-01", "layout-01", "a11y-01"],
+    "mood": "Técnico, limpo e de leitura rápida, com código e tabelas legíveis no celular.",
+    "motion": {
+      "level": "subtle",
+      "reducedMotion": "static"
+    },
+    "references": [],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {
+          "query": "documentação guia de uso",
+          "priority": "primary"
+        }
+      ],
+      "searchIntent": "informational",
+      "canonicalPattern": "https://exemplo.com/docs/[...id]/",
+      "indexable": true,
+      "structuredDataTypes": ["Article", "BreadcrumbList"],
+      "internalLinks": [
+        {
+          "route": "/docs/",
+          "direction": "outbound",
+          "anchorHint": "Índice da documentação"
+        }
+      ]
+    }
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "history": {
+    "createdAt": "2026-12-17T09:00:00-03:00",
+    "updatedAt": "2026-12-17T09:00:00-03:00"
+  }
+}

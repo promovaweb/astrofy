@@ -2,135 +2,79 @@
 
 Uma página pode ter o conteúdo aprovado e ainda precisar de ajustes na
 composição. O título ocupa espaço demais no celular, as seções parecem iguais
-ou o botão principal perde destaque entre os outros elementos. O Astrofy
-Design examina essa página, explica os problemas ou implementa uma nova
-composição, conforme o trabalho que você indicar.
+ou o botão principal perde destaque. A skill `astrofy-design` cuida da direção
+visual do site em regras que podem ser conferidas: ela escreve o guia
+`DESIGN.md`, registra a intenção de design de cada página na spec e conduz a
+revisão do que aparece na tela.
 
-A skill `astrofy-design` orienta o agente na organização dos elementos, na
-tipografia, nas cores e nas interações. Ela consulta os componentes e os tokens
-existentes antes de propor mudanças. Num site com várias páginas, a identidade
-compartilhada continua orientando o resultado, mesmo quando uma seção recebe
-uma composição diferente.
+Os valores visuais (cores, fontes, espaçamentos) não moram nela: ficam no tema
+do Tailwind 4, mantido pela `astrofy-theme`. A estrutura da página fica no
+`<rota>.layout.json`, mantido pela `astrofy-layout`. O `astrofy-design` diz o
+que deve valer; as outras skills aplicam.
 
-## Escolher entre examinar e alterar
+A skill trabalha em quatro modos. Você não precisa nomear o modo: descreva o
+trabalho e o agente escolhe.
 
-Para entender o que precisa melhorar numa página existente, comece por
-`audit`. O agente examina os arquivos indicados e apresenta os problemas
-localizados, com sugestões de correção. Esse modo entrega o diagnóstico na
-conversa e preserva os arquivos do projeto.
+## Guia (`DESIGN.md`)
 
-Uma instrução possível: “Use astrofy-design audit na página de produto.
-Confira a hierarquia dos títulos, o destaque da ação principal e o
-comportamento no celular. Explique o que encontrou sem editar os arquivos.”
-Com o caminho da página, o agente delimita a análise. Se a conferência depender de abrir o
-navegador e isso não for possível, a entrega deve indicar o que ficou pendente.
+O `DESIGN.md` fica na raiz do site e reúne as regras de design com um id
+estável cada, como `cor-01` ou `hero.dobra`. Cada regra traz a origem
+(`@pessoa`, `@agente` ou `@revisão`) e uma ação que dá para conferir numa
+captura ou no código. Regra registrada por você só muda com o seu aceite.
 
-Quando você já pretende mudar a aparência, use `redesign` e descreva o que
-quer preservar. Uma instrução como “Reorganize a página de produto mantendo os
-textos, o formulário e as cores da marca” autoriza uma mudança visual dentro
-desse escopo. O agente precisa considerar os componentes que a página usa
-para evitar que o ajuste altere outras rotas sem necessidade.
+Num site novo, o guia nasce antes da primeira página, a partir de `brand/`,
+do tema e de no máximo três perguntas sobre personalidade, densidade e nível
+de movimento. Num site que já existe, ele descreve o que o site já faz, sem
+mudar nada.
 
-Os nomes `audit` e `redesign` fazem parte da conversa com o agente. Eles não
-são comandos que você executa no terminal. O CLI instala a skill e oferece
-verificações técnicas, enquanto o agente conduz a análise ou a implementação
-solicitada.
+Uma instrução possível: “Crie o DESIGN.md deste site a partir da marca e do
+tema atual. Pergunte só o que não estiver nos arquivos.”
 
-## Criar uma página ou um componente
+## Intenção na spec
 
-Use `build` para implementar uma interface nova no projeto Astro.
-Informe a finalidade da página, o conteúdo aprovado e o destino esperado para
-a ação principal. O agente consulta os componentes disponíveis e apresenta a
-composição antes de escrever o código, quando ainda houver escolhas abertas.
+Cada PAGESPEC e LANDINGSPEC tem um bloco `design` com a intenção da página:
+os ids de regra do `DESIGN.md` que valem para ela, o clima (`mood`), o nível
+de movimento com a versão reduzida e as referências visuais. O bloco nunca
+guarda mapa de containers ou estilos; isso é papel do layout.
 
-Por exemplo: “Use astrofy-design build para criar uma página
-de produto com este conteúdo aprovado. Reaproveite o cabeçalho, os botões e os
-tokens do site. A ação principal deve abrir o formulário de demonstração.”
-Essa instrução relaciona a composição com elementos existentes no projeto. Se o
-formulário ainda não existir, o agente precisa informar isso antes de tratar
-a ação como funcional.
+Uma instrução possível: “Defina a intenção de design da página de preços:
+pouca animação, foco na tabela de planos e as regras de cor do guia.”
 
-O mesmo modo atende a um componente isolado. Ao solicitar uma tabela de preços,
-você pode delimitar a mudança à tabela e aos estados de seus botões, para
-avaliar a leitura dos planos sem redesenhar o cabeçalho, o rodapé e
-as outras seções da página. Confira também onde esse componente é usado,
-pois uma alteração compartilhada pode aparecer em mais de uma rota.
+## Catálogo de widgets
 
-A skill não completa informações comerciais ausentes. Preços, depoimentos,
-quantidades de clientes e resultados precisam vir do conteúdo aprovado.
-Quando falta uma imagem, você pode fornecer um arquivo ou solicitar sua
-produção. Os caminhos ilustrativos da biblioteca não são imagens prontas
-para entrar no site.
+Com o Astrofy Studio, os widgets do site são renderizados isolados pela
+Container API do Astro, em cada variante, estado e aparelho. O agente usa
+esse catálogo como roteiro: confere se cada widget da página tem exemplos
+completos e revisa cada exemplo antes de levar à sua aprovação.
 
-## Estudar uma referência visual
+## Revisão item a item
 
-O modo `study` recebe uma URL ou uma imagem e descreve como os elementos se
-organizam. Ele mostra por que uma composição funciona, para você aplicar a
-mesma lógica ao seu próprio conteúdo depois. O estudo examina
-hierarquia, distribuição do espaço, papéis tipográficos e cores, sem alterar
-a página do projeto.
+A revisão olha capturas reais: celular primeiro, depois desktop e tablet,
+modo escuro e movimento reduzido. Cada achado sai com endereço (captura,
+região e regra ferida), gravidade e a skill que vai corrigir. A revisão não
+edita a interface; ela devolve o item à skill dona e confere de novo na
+rodada seguinte, em no máximo três rodadas por tela.
 
-Uma instrução possível é: “Use astrofy-design study nesta captura. Explique como
-o título, a imagem e a ação principal se relacionam e o que muda numa tela
-estreita.” Uma captura registra apenas o estado visível. Ela não comprova
-como um menu abre, como a página reage ao teclado ou qual fonte foi usada.
-Essas informações precisam permanecer identificadas como não verificadas.
+Só o grave trava o merge: texto ilegível, controle sem nome acessível,
+imagem sem `alt`, erro de script ou estouro horizontal severo. O resto vira
+aviso. A aprovação final é sempre sua; o agente prepara o relatório e
+registra a aprovação depois que você confirmar.
 
-Uma URL pode permitir a leitura do HTML e do CSS, dependendo do acesso e das
-ferramentas disponíveis. Se o endereço exigir autenticação ou devolver apenas
-uma estrutura vazia que depende de JavaScript, o agente deve explicar a
-limitação. O estudo não deve apresentar uma descrição visual inventada para
-compensar a falta da página renderizada.
+Uma instrução possível: “Revise a página de produto no celular e no modo
+escuro. Liste o que trava e o que é aviso, sem editar os arquivos.”
 
-Depois da análise, você pode encerrar o trabalho, solicitar uma composição para
-seu conteúdo ou solicitar um `design.md` portátil. Esse arquivo registra o
-sistema visual que será usado no seu projeto. Estudar uma página externa não
-transfere seus textos, logos, fotografias ou outros ativos para o seu site.
+## O que conferir na entrega
 
-## Manter a identidade entre páginas
+O relato do agente traz o modo executado, o caminho do `DESIGN.md` ou da spec
+atualizada, os ids de regra criados ou citados, o veredito da revisão (graves,
+avisos, itens devolvidos e itens prontos para aprovação) e a lista “Sem
+conferir” quando o Studio não estava instalado. Achado que pode se repetir em
+outras páginas vira regra nova no guia, com origem `@revisão`.
 
-Num redesign de várias rotas, o agente começa pelo contrato visual comum.
-A página de produto e a página de preços podem distribuir o conteúdo de formas
-diferentes, mas precisam continuar compartilhando as fontes, as cores e os
-estados dos componentes definidos para a marca. Trocar o tema em cada rota
-prejudicaria essa continuidade.
+## Classificação
 
-Uma instrução possível: “Use astrofy-design redesign nas páginas de produto e preços.
-Mantenha a identidade atual e aplique o mesmo padrão de botões e títulos nas
-duas. Preserve os formulários, as URLs e os textos aprovados.” O agente deve
-apresentar os arquivos envolvidos e conferir os componentes compartilhados
-antes de implementar as mudanças.
-
-Os tokens concentram valores reutilizados, como cores e espaçamentos. No
-Astrofy, os caminhos do arquivo de design e do CSS gerado vêm da configuração
-do projeto. A mudança começa na fonte dos tokens e passa pelo gerador. Editar
-somente o CSS gerado faria o ajuste desaparecer na próxima geração.
-
-A skill conserva um histórico das composições em `.astrofy/design/log.json`,
-com até vinte entradas recentes para consultar trabalhos anteriores. Ele não
-substitui o Git nem registra automaticamente uma aprovação. Os modos de
-estudo e auditoria não gravam nada nele.
-
-## Conferir a entrega
-
-Abra a página em larguras de celular e desktop. Confira se o título cabe,
-se os elementos mantêm a ordem de leitura e se a ação principal continua
-acessível. Uma composição pode parecer correta numa captura larga e ainda
-produzir rolagem horizontal ou esconder parte do formulário numa tela estreita.
-
-A conferência precisa incluir teclado, foco visível e os estados que o
-componente oferece. Se houver animação, verifique a alternativa para redução
-de movimento. Num site com temas claro e escuro, confira as cores em ambos.
-O relatório deve distinguir o que foi observado no navegador do que foi
-conferido apenas pela leitura dos arquivos.
-
-Execute os scripts de validação e build declarados pelo projeto. Em uma
-instalação inicializada do Astrofy, os comandos de tokens ajudam a conferir
-se a fonte e o CSS gerado continuam sincronizados. Esses resultados precisam
-acompanhar a inspeção visual, porque a validade do arquivo não comprova que o
-botão funciona ou que a página mantém uma leitura confortável.
-
-Para consultar as entradas de cada modo, os arquivos envolvidos e mais
-exemplos de instruções, use a [referência do Astrofy Design](12-astrofy-design-referencia.md).
-O capítulo de [execução e validação](05-execucao-e-validacao.md) explica como
-registrar as verificações do projeto depois da implementação.
+| Campo | Valor |
+| --- | --- |
+| Natureza | Normativo |
+| Escopo | Uso da skill `astrofy-design` |
+| Autoridade | `skills/astrofy-design/` e o contrato `core.schema.json` |

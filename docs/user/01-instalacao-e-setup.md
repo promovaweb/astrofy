@@ -55,11 +55,11 @@ O agente lê a sua instrução e escolhe o caminho:
   `.astrofy/setup-state.json` para que uma nova execução saiba o que já
   foi feito e o que mudou desde então.
 - **Página específica** ("quero uma página para X") encaminha
-  direto para `astrofy-page-planner` (capítulo 2), sem passar por setup:
+  direto para `astrofy-pages` (capítulo 2), sem passar por setup:
   a menos que o projeto ainda não tenha os contratos básicos, caso em
   que o agente prepara isso primeiro, sem perguntar.
 - **Tarefa pontual** ("ajuste o contraste do botão", "corrija esse link
-  quebrado") encaminha para `astrofy-sitespec-create` (capítulo 8).
+  quebrado") encaminha para `astrofy-tasks` (capítulo 8).
 
 Em nenhum desses três caminhos você precisa saber de antemão qual comando
 do CLI corresponde à etapa. Conforme a conversa avança, o agente executa os

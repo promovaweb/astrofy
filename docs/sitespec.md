@@ -6,31 +6,31 @@ O contrato existe para que uma tarefa seja editável por uma pessoa no editor
 e, ao mesmo tempo, lida de forma confiável por `astrofy sitespec list` e pela
 aba Specs da TUI.
 
+A partir do 0.15, a skill `astrofy-tasks` escreve as tarefas no formato da
+SITEPEC do Astrofy 1.0, em `specs/tasks/<id>-<slug>.json`, pelo contrato de
+`contracts/`. Este documento descreve o formato `.sitespec/` do 0.14, que o CLI
+continua lendo (`astrofy sitespec list`, `astrofy plan`, `astrofy apply` e a aba
+Specs). A migração de `.sitespec/` para `specs/tasks/` está em
+`skills/astrofy-setup/references/migracao-014.md`.
+
 `.sitespec/` não substitui `.astrofy/pages/<slug>/`: a entrevista e o
 conteúdo aprovado de uma página continuam lá, em `interview.json` e
 `page-spec.json`. O que muda é a tarefa técnica derivada desse conteúdo —
 `.astrofy/plans/<slug>/implementation-plan.json` não existe mais.
-`astrofy-implementation-planner` (via `astrofy plan`) gera, para cada
+`astrofy plan` gera, para cada
 página, três sitespecs — `route`, `content`, `check` — com `page` e `task`
 no front matter apontando de volta para a página. `astrofy apply` avança
 essas tarefas pelo mesmo mecanismo de `status` e `dependsOn`/`blockedBy`
 usado por qualquer sitespec. Uma tarefa pontual (ajuste de componente,
 correção, melhoria técnica, SEO, acessibilidade) continua sendo criada
-diretamente por `astrofy-sitespec-create`, sem `page`/`task` e sem exigir a
+diretamente pelo agente, sem `page`/`task` e sem exigir a
 entrevista inteira. `astrofy sitespec progress` e a aba Specs da TUI mostram
 os dois tipos juntos, no mesmo resumo.
 
-Criação e execução são skills, não comandos de escrita do CLI: a skill
-`astrofy-sitespec-create` escreve o arquivo seguindo este contrato e a skill
-`astrofy-sitespec-implement` o altera conforme o trabalho avança (marca itens,
-muda `status`, registra notas). Veja `skills/astrofy-sitespec-create/SKILL.md`
-e `skills/astrofy-sitespec-implement/SKILL.md`. `astrofy sitespec list` é
-leitura: valida o contrato e resolve dependências, mas não grava nada.
-
-Antes de escrever o arquivo, `astrofy-sitespec-create` mapeia as skills
-relacionadas ao pedido e só pergunta o que sobrar sem resposta — zero
-perguntas é o resultado mais comum; no máximo três quando o pedido é
-realmente ambíguo. Não é uma entrevista fixa.
+Criação e execução não são comandos de escrita do CLI: o agente escreve o
+arquivo seguindo este contrato e o altera conforme o trabalho avança (marca
+itens, muda `status`, registra notas). `astrofy sitespec list` é leitura:
+valida o contrato e resolve dependências, mas não grava nada.
 
 ## Estrutura de diretórios
 
@@ -158,16 +158,16 @@ trabalho é a skill ou a pessoa executando.
 ## Relação com as skills do Astrofy
 
 `primarySkill` e `reviewSkills` apontam para nomes do catálogo em
-`skills/catalog.json`, no padrão `astrofy-*`. Um nome ausente do catálogo
-recusa a leitura do arquivo, do mesmo jeito que o catálogo de skills já
-recusa nomes desconhecidos na seleção de instalação.
+`skills/catalog.json`, no padrão `astrofy-*`. O schema confere só o padrão do
+nome: um `.sitespec/` antigo que cita uma skill do 0.14 continua legível, e a
+[correspondência entre as skills](skills.md#correspondência-entre-as-skills)
+indica a skill nova.
 
-`astrofy-sitespec-create` consulta `SKILL.md` e `references/technical.md` das
-skills listadas em `reviewSkills` para derivar os itens da checklist — por
-exemplo, uma tarefa que toca acessibilidade consulta `astrofy-accessibility`
-antes de escrever os itens, em vez de inventar critérios soltos.
-`astrofy-sitespec-implement` executa o trabalho descrito na `## Descrição`
-usando `primarySkill` e atualiza o arquivo a cada item concluído.
+O agente consulta o `SKILL.md` das skills listadas em `reviewSkills` para
+derivar os itens da checklist (uma tarefa que toca acessibilidade consulta
+`astrofy-accessibility` antes de escrever os itens) e executa o trabalho
+descrito na `## Descrição` usando `primarySkill`, atualizando o arquivo a
+cada item concluído.
 
 ## Tarefas de página (`page` e `task`)
 

@@ -1,0 +1,28 @@
+{
+  "title": "Planos e preços",
+  "description": "Compare os planos Inicial e Equipe, veja o que está incluído em cada um e as respostas sobre cobrança, troca de plano e cancelamento.",
+  "hero": {
+    "title": "Planos com preço fechado por mês",
+    "lead": "Valores em reais, cobrados mensalmente, com troca de plano a qualquer momento."
+  },
+  "pricing": {
+    "title": "Escolha o plano",
+    "badge": "Mais escolhido",
+    "note": "Preços com impostos inclusos. O valor do plano novo vale a partir da próxima cobrança."
+  },
+  "logos": {
+    "label": "Equipes que usam os planos",
+    "items": ["Loja Exemplo", "Estúdio Exemplo", "Consultoria Exemplo", "Escola Exemplo"]
+  },
+  "faq": {
+    "title": "Perguntas sobre cobrança"
+  },
+  "cta": {
+    "title": "Ainda em dúvida entre os dois?",
+    "text": "Conte quantos sites a sua equipe mantém e indicamos o plano.",
+    "action": {
+      "label": "Falar com a equipe comercial",
+      "href": "/contato/"
+    }
+  }
+}

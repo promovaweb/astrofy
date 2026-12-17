@@ -1,0 +1,69 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0021",
+  "slug": "desempenho-lcp-planos",
+  "title": "Reduzir o LCP do celular na página de planos",
+  "summary": "A medição depois do deploy de 2027-01-20 mostrou LCP de laboratório de 3,4 s no celular em /planos/, acima do orçamento de 2,5 s. Corrigir a imagem do hero e a fonte do título e acompanhar o LCP de campo por 28 dias.",
+  "status": "draft",
+  "priority": "high",
+  "tags": ["desempenho", "lcp", "pagespeed"],
+  "createdAt": "2027-01-20T15:00:00-03:00",
+  "updatedAt": "2027-01-20T15:00:00-03:00",
+  "scope": {
+    "workTypes": ["design", "content", "code"],
+    "pageRoutes": ["/planos/"],
+    "files": [
+      "src/content/pages/planos.layout.json",
+      "src/content/pages/planos.pt-BR.json",
+      "astrofy.toml"
+    ]
+  },
+  "checklist": [
+    {
+      "id": "pf01",
+      "text": "Trocar a imagem do hero por objeto de imagem com perfil hero, sizes coerente com o layout e fetchpriority high",
+      "status": "pending"
+    },
+    {
+      "id": "pf02",
+      "text": "Fazer preload só da fonte do título e ajustar a fonte de reserva para evitar deslocamento",
+      "status": "pending"
+    },
+    {
+      "id": "pf03",
+      "text": "Mudar a ilha do comparador de planos para client:visible",
+      "status": "pending"
+    },
+    {
+      "id": "md01",
+      "text": "Medir /planos/ depois do deploy com três amostras e comparar com a linha de base",
+      "status": "pending"
+    },
+    {
+      "id": "md02",
+      "text": "Consolidar o LCP de campo no p75 ao fim da janela de 28 dias",
+      "status": "pending"
+    }
+  ],
+  "measurement": {
+    "status": "planned",
+    "metric": {
+      "name": "lcp_p75",
+      "source": "pagespeed",
+      "unit": "ms"
+    },
+    "baseline": {
+      "start": "2026-12-23T00:00:00-03:00",
+      "end": "2027-01-19T23:59:59-03:00",
+      "value": 3100
+    },
+    "window": {
+      "start": "2027-01-22T00:00:00-03:00",
+      "end": "2027-02-18T23:59:59-03:00",
+      "durationDays": 28
+    },
+    "expectedEffect": "LCP de campo do celular em /planos/ abaixo de 2,5 s no p75, sem piora de CLS."
+  },
+  "notes": "Medição de laboratório guardada em `.astrofy/medicoes/planos-2027-01-20.json`. Plano autorizado nas linhas 1 a 3."
+}

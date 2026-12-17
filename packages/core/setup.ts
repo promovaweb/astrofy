@@ -17,7 +17,7 @@ interface SetupState {schemaVersion:string;workflowVersion:string;createdAt:stri
 
 const stateFile='.astrofy/setup-state.json';
 const cacheFile='.astrofy/cache/file-hashes.json';
-const workflowFile=fileURLToPath(new URL('../../skills/astrofy-setup/references/workflow.json',import.meta.url));
+const workflowFile=fileURLToPath(new URL('../../skills/astrofy/references/workflow.json',import.meta.url));
 const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
 interface CacheEntry {mtimeMs:number;size:number;hash:string}
 type FileHashCache=Record<string,CacheEntry>;
@@ -55,13 +55,8 @@ async function snapshot(root:string,files:string[],cache:FileHashCache):Promise<
   return {files:result,cache:nextCache};
 }
 
-const applicable=(skill:string,features:Record<string,boolean>):boolean=>{
-  if(skill==='astrofy-react')return !!features.react;
-  if(['astrofy-blog','astrofy-blog-post','astrofy-blog-archives','astrofy-mdx'].includes(skill))return !!features.blog;
-  if(skill==='astrofy-i18n')return !!features.i18n;
-  if(skill==='astrofy-forms')return !!features.forms;
-  return true;
-};
+/** Coleções só se aplicam quando o site já tem conteúdo em MDX; as demais áreas valem para todo site. */
+const applicable=(skill:string,features:Record<string,boolean>):boolean=>skill==='astrofy-collections'?!!features.blog:true;
 
 /** Prepara ou retoma o setup, preservando marcos registrados e listando arquivos alterados. */
 export async function setupProject(root:string,options:RunOptions={}):Promise<SetupState>{
@@ -79,7 +74,7 @@ export async function setupProject(root:string,options:RunOptions={}):Promise<Se
     const previousSteps=new Map(previous?.steps.map(step=>[step.skill,step]));
     const steps=workflow.steps.map(step=>{
       const old=previousSteps.get(step.skill);
-      const status:StepStatus=!applicable(step.skill,info.features)?'not_applicable':step.skill==='astrofy-setup'||step.skill==='astrofy-init'?'completed':old?.status??'pending';
+      const status:StepStatus=!applicable(step.skill,info.features)?'not_applicable':step.skill==='astrofy'||step.skill==='astrofy-setup'?'completed':old?.status??'pending';
       return {...step,status,updatedAt:status==='completed'?(old?.updatedAt??now):old?.updatedAt??null};
     });
     const completedAt=new Date().toISOString();

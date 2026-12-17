@@ -7,19 +7,19 @@ import os from 'node:os';
 import {localReferences,readLocalReference} from '../dist/core/references.js';
 test('skill distribuída abre sem relatório e instalação local tem prioridade',async t=>{
  const root=await mkdtemp(path.join(os.tmpdir(),'astrofy referencias '));t.after(()=>rm(root,{recursive:true,force:true}));
- const item={skill:'astrofy-init',evidence:[]};
+ const item={skill:'astrofy-setup',evidence:[]};
  const bundled=await localReferences(root,item);
- assert.equal(bundled.length,2);assert.match(await readLocalReference(bundled[0]),/astrofy-init/);
- const directory=path.join(root,'.agents/skills/astrofy-init');await mkdir(directory,{recursive:true});
+ assert.equal(bundled.length,1);assert.match(await readLocalReference(bundled[0]),/astrofy-setup/);
+ const directory=path.join(root,'.agents/skills/astrofy-setup');await mkdir(directory,{recursive:true});
  await writeFile(path.join(directory,'SKILL.md'),'# Referência local\n\u001b[31mTexto\u001b[0m\u0007\n');
  const local=await localReferences(root,item);
  assert.equal(local[0].root,root);assert.equal(await readLocalReference(local[0]),'# Referência local\nTexto\n');
- assert.match(local[1].label,/Biblioteca distribuída/);
+ assert.equal(local.length,1);
 });
 test('referências recusam escape e arquivos acima do limite de leitura',async t=>{
  const root=await mkdtemp(path.join(os.tmpdir(),'astrofy referencias '));t.after(()=>rm(root,{recursive:true,force:true}));
  await assert.rejects(localReferences(root,{skill:'../../outside',evidence:[]}),error=>error.exitCode===2);
- await assert.rejects(localReferences(root,{skill:'astrofy-init',evidence:[{report:'../outside.json'}]}),error=>error.exitCode===2);
+ await assert.rejects(localReferences(root,{skill:'astrofy-setup',evidence:[{report:'../outside.json'}]}),error=>error.exitCode===2);
  await writeFile(path.join(root,'grande.md'),'x'.repeat(512*1024+1));
  await assert.rejects(readLocalReference({root,path:'grande.md',label:'Grande'}),error=>error.exitCode===3);
 });

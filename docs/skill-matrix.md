@@ -5,61 +5,28 @@ saídas e o comando que confere o domínio associado a cada skill.
 
 | Skill | Depende de | Entradas | Saídas | Validação |
 | --- | --- | --- | --- | --- |
-| `astrofy-setup` | Nenhum | `package.json`, `astro.config.*`, `lockfile` | `.astrofy/setup-state.json` | Revisão do artefato de saída |
-| `astrofy-init` | `astrofy-setup` | `inspeção do projeto` | `.astrofy/config/`, `astrofy.checklist.json` | `astrofy check --category project` |
-| `astrofy-architecture` | `astrofy-init` | `rotas`, `layouts`, `componentes` | `responsabilidades definidas` | `astrofy check --category architecture` |
-| `astrofy-sitespec-create` | `astrofy-architecture` | `pedido de tarefa`, `skills de revisão aplicáveis` | `.sitespec/<id>-<slug>/SITEPEC.md` | Revisão do artefato de saída |
-| `astrofy-sitespec-implement` | `astrofy-sitespec-create` | `SITEPEC.md existente`, `skill principal da tarefa` | `SITEPEC.md atualizado` | Revisão do artefato de saída |
-| `astrofy-config` | `astrofy-init`, `astrofy-architecture` | `configuração observada`, `variáveis de ambiente` | `fontes de configuração mapeadas` | `astrofy check --category config` |
-| `astrofy-documentation` | `astrofy-architecture`, `astrofy-config` | `estado observado`, `comandos reais` | `documentação operacional` | `astrofy check --category docs` |
-| `astrofy-page-planner` | `astrofy-architecture`, `astrofy-config`, `astrofy-documentation` | `pedido de página`, `rotas e componentes atuais`, `amostra de voz aprovada` | `especificação aprovada com direção de voz` | Revisão do artefato de saída |
-| `astrofy-plan-sales-page` | `astrofy-page-planner` | `oferta`, `público`, `conversão`, `direção de voz` | `definição de página de vendas` | Revisão do artefato de saída |
-| `astrofy-plan-product-page` | `astrofy-page-planner` | `produto`, `casos de uso`, `aquisição`, `direção de voz` | `definição de página de produto` | Revisão do artefato de saída |
-| `astrofy-plan-service-page` | `astrofy-page-planner` | `serviço`, `escopo`, `contratação`, `direção de voz` | `definição de página de serviço` | Revisão do artefato de saída |
-| `astrofy-plan-homepage` | `astrofy-page-planner` | `papel do site`, `públicos`, `destinos`, `direção de voz` | `definição da Home` | Revisão do artefato de saída |
-| `astrofy-plan-about-page` | `astrofy-page-planner` | `entidade`, `história`, `pessoas`, `direção de voz` | `definição da página Sobre` | Revisão do artefato de saída |
-| `astrofy-plan-contact-page` | `astrofy-page-planner` | `finalidade`, `campos`, `destino do envio`, `direção de voz` | `definição da página de contato` | Revisão do artefato de saída |
-| `astrofy-plan-pricing-page` | `astrofy-page-planner` | `planos`, `preços`, `cobrança`, `direção de voz` | `definição da página de preços` | Revisão do artefato de saída |
-| `astrofy-implementation-planner` | `astrofy-page-planner` | `page.md com direção de voz`, `especificação aprovada`, `checklist atual` | `sitespecs da página (route, content, check), retomáveis, com revisão editorial` | Revisão do artefato de saída |
-| `astrofy-branding` | `astrofy-config` | `ativos e origem da marca` | `identidade registrada` | `astrofy check --category brand` |
-| `astrofy-design-system` | `astrofy-branding` | `tokens da marca` | `tokens validados`, `CSS gerado` | `astrofy check --category design-system` |
-| `astrofy-design` | `astrofy-branding`, `astrofy-design-system` | `brief visual`, `conteúdo aprovado`, `tokens existentes` | `composição visual ou diagnóstico conforme o pedido` | Revisão do artefato de saída |
-| `astrofy-tailwind` | `astrofy-design-system`, `astrofy-config` | `CSS de entrada`, `versões resolvidas` | `integração Tailwind conferida` | Revisão do artefato de saída |
-| `astrofy-themes` | `astrofy-design-system` | `tokens por modo` | `temas e primeira pintura` | `astrofy check --category theme` |
-| `astrofy-components` | `astrofy-architecture`, `astrofy-design-system` | `consumidores reais`, `contrato visual` | `componentes e API` | `astrofy check --category components` |
-| `astrofy-component-docs` | `astrofy-components` | `props`, `slots`, `consumidores` | `referência de componentes` | Revisão do artefato de saída |
-| `astrofy-sections` | `astrofy-components` | `conteúdo e composição` | `seções reutilizáveis` | Revisão do artefato de saída |
-| `astrofy-page-design` | `astrofy-sections`, `astrofy-themes` | `conteúdo da página`, `identidade` | `composição responsiva` | `astrofy check --category layout` |
-| `astrofy-header` | `astrofy-components`, `astrofy-navigation` | `marca`, `ações`, `rotas` | `cabeçalho operável` | `astrofy check --category header` |
-| `astrofy-navigation` | `astrofy-routing`, `astrofy-components` | `rotas disponíveis`, `hierarquia` | `navegação por teclado e toque` | `astrofy check --category navigation` |
-| `astrofy-footer` | `astrofy-components`, `astrofy-routing` | `links publicados`, `dados institucionais` | `rodapé configurado` | `astrofy check --category footer` |
-| `astrofy-homepage` | `astrofy-page-design`, `astrofy-header`, `astrofy-footer` | `conteúdo inicial aprovado`, `ação principal`, `voz registrada` | `página inicial e texto conferido` | Revisão do artefato de saída |
-| `astrofy-landing-pages` | `astrofy-page-design`, `astrofy-forms` | `oferta e conteúdo aprovados`, `destino da ação`, `voz registrada` | `landing page e fluxo com texto conferido` | Revisão do artefato de saída |
-| `astrofy-mdx` | `astrofy-config`, `astrofy-security` | `origem do conteúdo`, `schema` | `coleção MDX tipada` | `astrofy check --category mdx` |
-| `astrofy-blog` | `astrofy-mdx`, `astrofy-routing` | `coleção publicável`, `taxonomias` | `contrato do blog` | `astrofy check --category blog` |
-| `astrofy-blog-post` | `astrofy-blog` | `entrada da coleção`, `layout` | `template de post` | Revisão do artefato de saída |
-| `astrofy-blog-archives` | `astrofy-blog`, `astrofy-routing` | `coleção ordenada`, `pageSize` | `arquivos paginados` | Revisão do artefato de saída |
-| `astrofy-editorial-review` | Nenhum | `texto visível`, `fontes do projeto`, `voz registrada`, `pedido de auditoria ou edição` | `diagnóstico sem edição ou texto revisado` | `astrofy check --category editorial` |
-| `astrofy-routing` | `astrofy-architecture`, `astrofy-config` | `rotas atuais`, `base e redirects` | `URLs e redirects registrados` | `astrofy check --category routing` |
-| `astrofy-i18n` | `astrofy-routing` | `idiomas`, `páginas equivalentes` | `rotas e relações de idioma` | Revisão do artefato de saída |
-| `astrofy-internal-links` | `astrofy-routing`, `astrofy-blog` | `HTML ou conteúdo`, `destinos publicados` | `links internos conferidos` | `astrofy check --category links` |
-| `astrofy-seo` | `astrofy-routing`, `astrofy-config` | `HTML renderizado`, `URL pública` | `metadados e indexação` | `astrofy check --category seo` |
-| `astrofy-open-graph` | `astrofy-seo`, `astrofy-images` | `metadados`, `imagem pública` | `Open Graph conferido` | `astrofy check --category og` |
-| `astrofy-structured-data` | `astrofy-seo` | `entidades visíveis`, `URLs canônicas` | `JSON-LD validado` | `astrofy check --category structured` |
-| `astrofy-geo` | `astrofy-seo`, `astrofy-structured-data` | `HTML inicial`, `autoria e fontes`, `public/llms.txt`, `public/llms-full.txt`, `coleções publicadas` | `descoberta por IA revisada`, `llms.txt e llms-full.txt sincronizados` | `astrofy check --category geo` |
-| `astrofy-images` | `astrofy-config` | `origem e dimensões dos ativos` | `imagens responsivas` | `astrofy check --category images` |
-| `astrofy-react` | `astrofy-components`, `astrofy-config` | `interação necessária`, `framework instalado` | `ilhas hidratadas` | `astrofy check --category react` |
-| `astrofy-forms` | `astrofy-security`, `astrofy-config` | `campos`, `endpoint ou Action` | `envio validado` | `astrofy check --category forms` |
-| `astrofy-accessibility` | `astrofy-navigation`, `astrofy-forms`, `astrofy-themes` | `HTML e estados interativos` | `semântica, foco e teclado conferidos` | `astrofy check --category accessibility` |
-| `astrofy-code-quality` | `astrofy-architecture` | `código alterado`, `configuração TypeScript` | `tipos e imports conferidos` | Revisão do artefato de saída |
-| `astrofy-security` | `astrofy-architecture`, `astrofy-config` | `pontos de entrada`, `segredos e sessão` | `acessos revisados` | Revisão do artefato de saída |
-| `astrofy-testing` | `astrofy-code-quality` | `comportamento alterado`, `falha reproduzível` | `testes do fluxo` | `astrofy check --category quality` |
-| `astrofy-build-deploy` | `astrofy-testing`, `astrofy-config` | `adaptador`, `ambiente e scripts` | `build e operação conferidos` | Revisão do artefato de saída |
-| `astrofy-cloudflare` | `astrofy-build-deploy`, `astrofy-config` | `manifesto, adaptador e wrangler`, `scripts e ambiente` | `configuração do Cloudflare validada` | Revisão do artefato de saída |
-| `astrofy-cloudflare-deploy` | `astrofy-cloudflare` | `cloudflare.config.ts ou wrangler.jsonc`, `modo e credenciais` | `comandos de publicação e operação conferidos` | Revisão do artefato de saída |
-| `astrofy-markdown` | `astrofy-documentation`, `astrofy-component-docs`, `astrofy-editorial-review` | `Markdown alterado`, `configuração do linter` | `Markdown formatado e validado` | Revisão do artefato de saída |
-| `astrofy-checkup` | `astrofy-build-deploy`, `astrofy-cloudflare-deploy`, `astrofy-markdown`, `astrofy-accessibility` | `escopo alterado`, `artefatos atuais` | `checklist e relatório final` | Revisão do artefato de saída |
+| `astrofy` | Nenhum | `pedido da pessoa`, `astrofy.toml`, `presença do Astrofy Studio` | `skill da área escolhida`, `encadeamento até a entrega` | Revisão do artefato de saída |
+| `astrofy-setup` | `astrofy` | `package.json`, `astro.config.*`, `lockfile` | `astrofy.toml`, `specs/`, `src/content/`, `D1 e R2 do site` | `astrofy check --category config`, `astrofy check --category project` |
+| `astrofy-tasks` | `astrofy-setup` | `pedido de tarefa`, `astrofy.toml` | `specs/tasks/<id>-<slug>.json` | Revisão do artefato de saída |
+| `astrofy-brand` | `astrofy-setup` | `arquivos de marca existentes`, `entrevista` | `brand/`, `copy/ofertas/<slug>.md`, `copy/institucional.md` | `astrofy check --category brand` |
+| `astrofy-design` | `astrofy-brand` | `brand/`, `site existente` | `DESIGN.md`, `bloco design da spec` | Revisão do artefato de saída |
+| `astrofy-theme` | `astrofy-brand`, `astrofy-design` | `brand/`, `DESIGN.md` | `tema do Tailwind 4` | `astrofy check --category design-system`, `astrofy check --category theme` |
+| `astrofy-pages` | `astrofy-tasks` | `SITEPEC`, `entrevista` | `specs/pages/<rota>.json` | Revisão do artefato de saída |
+| `astrofy-landings` | `astrofy-tasks`, `astrofy-brand` | `SITEPEC`, `copy/ofertas/<slug>.md`, `entrevista` | `specs/landings/<rota>.json` | Revisão do artefato de saída |
+| `astrofy-copy` | `astrofy-brand`, `astrofy-pages`, `astrofy-landings` | `brand/`, `copy/`, `argumento da spec` | `copy por chave` | Revisão do artefato de saída |
+| `astrofy-content` | `astrofy-pages`, `astrofy-landings`, `astrofy-copy` | `spec validada`, `copy por chave` | `src/content/pages/`, `src/content/landings/`, `src/content/shared/` | `astrofy check --category editorial` |
+| `astrofy-widgets` | `astrofy-theme` | `componentes .astro`, `ilhas React` | `<Componente>.widget.json`, `src/content/templates/` | `astrofy check --category components`, `astrofy check --category react` |
+| `astrofy-layout` | `astrofy-design`, `astrofy-theme`, `astrofy-content`, `astrofy-widgets` | `spec validada`, `conteúdo JSON`, `registro de widgets` | `<rota>.layout.json` | `astrofy check --category footer`, `astrofy check --category forms`, `astrofy check --category header`, `astrofy check --category layout`, `astrofy check --category navigation` |
+| `astrofy-collections` | `astrofy-pages` | `coleções em Markdown ou MDX`, `modelo de coleção da PAGESPEC` | `src/content.config.ts`, `arquivos e taxonomias` | `astrofy check --category blog`, `astrofy check --category docs`, `astrofy check --category mdx` |
+| `astrofy-seo` | `astrofy-pages`, `astrofy-landings`, `astrofy-content` | `bloco seo da spec`, `HTML renderizado` | `bloco seo por idioma`, `sitemap, robots.txt e _redirects` | `astrofy check --category geo`, `astrofy check --category links`, `astrofy check --category routing`, `astrofy check --category seo` |
+| `astrofy-structured-data` | `astrofy-seo`, `astrofy-collections` | `structuredDataTypes`, `conteúdo publicado` | `src/content/structured-data/<coleção>.json`, `bloco structuredData` | `astrofy check --category structured` |
+| `astrofy-images` | `astrofy-content` | `objeto de imagem`, `perfis do astrofy.toml` | `imagens otimizadas com alt`, `Open Graph por página` | `astrofy check --category images`, `astrofy check --category og` |
+| `astrofy-data` | `astrofy-setup` | `astrofy.toml`, `conversões das specs` | `src/content/events.json`, `D1 do site com métricas e leads` | Revisão do artefato de saída |
+| `astrofy-accessibility` | `astrofy-layout`, `astrofy-theme` | `HTML renderizado`, `tokens do tema` | `relatório do axe com grave e aviso` | `astrofy check --category accessibility` |
+| `astrofy-quality` | `astrofy-layout`, `astrofy-seo`, `astrofy-structured-data`, `astrofy-images`, `astrofy-accessibility` | `escopo alterado`, `build atual` | `qualityGate da SITEPEC` | `astrofy check --category architecture`, `astrofy check --category quality` |
+| `astrofy-deploy` | `astrofy-quality`, `astrofy-data` | `branch main`, `astrofy.toml` | `publicação conferida`, `_redirects` | Revisão do artefato de saída |
+| `astrofy-performance` | `astrofy-deploy` | `URL publicada`, `orçamento da página` | `bloco measurement da SITEPEC` | Revisão do artefato de saída |
 
 ## Entrada e encerramento
 
-A entrada é `astrofy-setup`. O fluxo termina com `astrofy-markdown`, `astrofy-checkup`.
+A entrada é `astrofy`. O fluxo termina com `astrofy-quality`, `astrofy-deploy`.

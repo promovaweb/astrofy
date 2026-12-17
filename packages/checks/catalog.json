@@ -5,7 +5,7 @@
     {
       "id": "project.detected",
       "category": "project",
-      "skill": "astrofy-init",
+      "skill": "astrofy-setup",
       "summary": "Raiz, Astro, manifesto e lockfile identificados.",
       "method": "automatic",
       "severity": "error",
@@ -15,7 +15,7 @@
     {
       "id": "project.compatibility",
       "category": "project",
-      "skill": "astrofy-init",
+      "skill": "astrofy-setup",
       "summary": "Versões dentro da matriz suportada ou limitação declarada.",
       "method": "automatic",
       "severity": "error",
@@ -25,7 +25,7 @@
     {
       "id": "project.contract",
       "category": "project",
-      "skill": "astrofy-init",
+      "skill": "astrofy-setup",
       "summary": "Contrato Astrofy válido.",
       "method": "automatic",
       "severity": "error",
@@ -35,7 +35,7 @@
     {
       "id": "project.paths",
       "category": "project",
-      "skill": "astrofy-init",
+      "skill": "astrofy-setup",
       "summary": "Caminhos configurados existem e estão no escopo permitido.",
       "method": "automatic",
       "severity": "error",
@@ -45,7 +45,7 @@
     {
       "id": "project.features",
       "category": "project",
-      "skill": "astrofy-init",
+      "skill": "astrofy-setup",
       "summary": "Recursos habilitados correspondem ao site.",
       "method": "hybrid",
       "severity": "warning",
@@ -55,7 +55,7 @@
     {
       "id": "config.schema",
       "category": "config",
-      "skill": "astrofy-config",
+      "skill": "astrofy-setup",
       "summary": "Arquivos JSON válidos contra schemas.",
       "method": "automatic",
       "severity": "error",
@@ -65,7 +65,7 @@
     {
       "id": "config.categories",
       "category": "config",
-      "skill": "astrofy-config",
+      "skill": "astrofy-setup",
       "summary": "Configurações organizadas por assunto.",
       "method": "hybrid",
       "severity": "warning",
@@ -75,7 +75,7 @@
     {
       "id": "config.duplicates",
       "category": "config",
-      "skill": "astrofy-config",
+      "skill": "astrofy-setup",
       "summary": "Sem duplicação conflitante de configuração.",
       "method": "hybrid",
       "severity": "warning",
@@ -85,7 +85,7 @@
     {
       "id": "config.secrets",
       "category": "config",
-      "skill": "astrofy-config",
+      "skill": "astrofy-setup",
       "summary": "Sem segredo conhecido em configuração pública ou bundle.",
       "method": "hybrid",
       "severity": "critical",
@@ -95,7 +95,7 @@
     {
       "id": "architecture.map",
       "category": "architecture",
-      "skill": "astrofy-architecture",
+      "skill": "astrofy-quality",
       "summary": "Arquitetura e responsabilidades documentadas.",
       "method": "hybrid",
       "severity": "warning",
@@ -105,7 +105,7 @@
     {
       "id": "architecture.imports",
       "category": "architecture",
-      "skill": "astrofy-architecture",
+      "skill": "astrofy-quality",
       "summary": "Imports e aliases resolvem.",
       "method": "automatic",
       "severity": "error",
@@ -115,7 +115,7 @@
     {
       "id": "architecture.boundaries",
       "category": "architecture",
-      "skill": "astrofy-architecture",
+      "skill": "astrofy-quality",
       "summary": "Dependências respeitam limites estabelecidos.",
       "method": "hybrid",
       "severity": "warning",
@@ -125,7 +125,7 @@
     {
       "id": "components.contracts",
       "category": "components",
-      "skill": "astrofy-components",
+      "skill": "astrofy-widgets",
       "summary": "Propriedades e slots relevantes documentados.",
       "method": "hybrid",
       "severity": "warning",
@@ -135,7 +135,7 @@
     {
       "id": "components.types",
       "category": "components",
-      "skill": "astrofy-components",
+      "skill": "astrofy-widgets",
       "summary": "Contratos tipados sem erros detectados.",
       "method": "automatic",
       "severity": "error",
@@ -145,7 +145,7 @@
     {
       "id": "components.reuse",
       "category": "components",
-      "skill": "astrofy-components",
+      "skill": "astrofy-widgets",
       "summary": "Duplicações relevantes avaliadas para reutilização.",
       "method": "hybrid",
       "severity": "warning",
@@ -155,7 +155,7 @@
     {
       "id": "components.examples",
       "category": "components",
-      "skill": "astrofy-components",
+      "skill": "astrofy-widgets",
       "summary": "Exemplos refletem a implementação.",
       "method": "hybrid",
       "severity": "warning",
@@ -165,7 +165,7 @@
     {
       "id": "react.integration",
       "category": "react",
-      "skill": "astrofy-react",
+      "skill": "astrofy-widgets",
       "summary": "Integração React válida quando utilizada.",
       "method": "automatic",
       "severity": "error",
@@ -176,7 +176,7 @@
     {
       "id": "react.hydration",
       "category": "react",
-      "skill": "astrofy-react",
+      "skill": "astrofy-widgets",
       "summary": "Ilhas funcionam sem erro de hidratação observado.",
       "method": "hybrid",
       "severity": "error",
@@ -187,7 +187,7 @@
     {
       "id": "react.delivery",
       "category": "react",
-      "skill": "astrofy-react",
+      "skill": "astrofy-widgets",
       "summary": "JavaScript de cliente tem justificativa por componente.",
       "method": "hybrid",
       "severity": "warning",
@@ -198,7 +198,7 @@
     {
       "id": "brand.provenance",
       "category": "brand",
-      "skill": "astrofy-branding",
+      "skill": "astrofy-brand",
       "summary": "Origem e inferências da identidade registradas.",
       "method": "manual",
       "severity": "warning",
@@ -208,7 +208,7 @@
     {
       "id": "brand.assets",
       "category": "brand",
-      "skill": "astrofy-branding",
+      "skill": "astrofy-brand",
       "summary": "Ativos referenciados existem e correspondem à marca.",
       "method": "hybrid",
       "severity": "error",
@@ -218,7 +218,7 @@
     {
       "id": "brand.fonts",
       "category": "brand",
-      "skill": "astrofy-branding",
+      "skill": "astrofy-brand",
       "summary": "Fontes e fallbacks definidos.",
       "method": "hybrid",
       "severity": "warning",
@@ -228,7 +228,7 @@
     {
       "id": "design.schema",
       "category": "design-system",
-      "skill": "astrofy-design-system",
+      "skill": "astrofy-theme",
       "summary": "Design system válido.",
       "method": "automatic",
       "severity": "error",
@@ -238,7 +238,7 @@
     {
       "id": "design.references",
       "category": "design-system",
-      "skill": "astrofy-design-system",
+      "skill": "astrofy-theme",
       "summary": "Aliases resolvem sem ciclos ou tipos incompatíveis.",
       "method": "automatic",
       "severity": "error",
@@ -248,7 +248,7 @@
     {
       "id": "design.css-sync",
       "category": "design-system",
-      "skill": "astrofy-design-system",
+      "skill": "astrofy-theme",
       "summary": "CSS corresponde ao JSON e gerador atuais.",
       "method": "automatic",
       "severity": "error",
@@ -258,7 +258,7 @@
     {
       "id": "design.global-import",
       "category": "design-system",
-      "skill": "astrofy-design-system",
+      "skill": "astrofy-theme",
       "summary": "CSS global está integrado ao build.",
       "method": "automatic",
       "severity": "error",
@@ -268,7 +268,7 @@
     {
       "id": "design.token-usage",
       "category": "design-system",
-      "skill": "astrofy-design-system",
+      "skill": "astrofy-theme",
       "summary": "Desvios de tokens identificados e tratados.",
       "method": "hybrid",
       "severity": "warning",
@@ -278,7 +278,7 @@
     {
       "id": "design.states",
       "category": "design-system",
-      "skill": "astrofy-design-system",
+      "skill": "astrofy-theme",
       "summary": "Estados visuais dos componentes definidos.",
       "method": "hybrid",
       "severity": "warning",
@@ -288,7 +288,7 @@
     {
       "id": "theme.light",
       "category": "theme",
-      "skill": "astrofy-themes",
+      "skill": "astrofy-theme",
       "summary": "Páginas representativas revisadas em light.",
       "method": "hybrid",
       "severity": "error",
@@ -298,7 +298,7 @@
     {
       "id": "theme.dark",
       "category": "theme",
-      "skill": "astrofy-themes",
+      "skill": "astrofy-theme",
       "summary": "Páginas representativas revisadas em dark.",
       "method": "hybrid",
       "severity": "error",
@@ -308,7 +308,7 @@
     {
       "id": "theme.system",
       "category": "theme",
-      "skill": "astrofy-themes",
+      "skill": "astrofy-theme",
       "summary": "Preferência do sistema respeitada.",
       "method": "automatic",
       "severity": "warning",
@@ -318,7 +318,7 @@
     {
       "id": "theme.persistence",
       "category": "theme",
-      "skill": "astrofy-themes",
+      "skill": "astrofy-theme",
       "summary": "Escolha do visitante persiste quando disponível.",
       "method": "automatic",
       "severity": "warning",
@@ -328,7 +328,7 @@
     {
       "id": "theme.initial-paint",
       "category": "theme",
-      "skill": "astrofy-themes",
+      "skill": "astrofy-theme",
       "summary": "Inicialização evita tema incorreto perceptível.",
       "method": "hybrid",
       "severity": "warning",
@@ -338,7 +338,7 @@
     {
       "id": "theme.logos",
       "category": "theme",
-      "skill": "astrofy-themes",
+      "skill": "astrofy-theme",
       "summary": "Logo legível e correto por tema.",
       "method": "hybrid",
       "severity": "warning",
@@ -348,7 +348,7 @@
     {
       "id": "layout.responsive",
       "category": "layout",
-      "skill": "astrofy-page-design",
+      "skill": "astrofy-layout",
       "summary": "Sem perda de conteúdo nas larguras verificadas.",
       "method": "hybrid",
       "severity": "error",
@@ -358,7 +358,7 @@
     {
       "id": "layout.overflow",
       "category": "layout",
-      "skill": "astrofy-page-design",
+      "skill": "astrofy-layout",
       "summary": "Sem overflow horizontal indevido.",
       "method": "hybrid",
       "severity": "error",
@@ -368,7 +368,7 @@
     {
       "id": "layout.hierarchy",
       "category": "layout",
-      "skill": "astrofy-page-design",
+      "skill": "astrofy-layout",
       "summary": "Hierarquia visual e leitura coerentes.",
       "method": "manual",
       "severity": "warning",
@@ -378,7 +378,7 @@
     {
       "id": "header.behavior",
       "category": "header",
-      "skill": "astrofy-header",
+      "skill": "astrofy-layout",
       "summary": "Header e sticky não encobrem conteúdo ou foco.",
       "method": "hybrid",
       "severity": "warning",
@@ -388,7 +388,7 @@
     {
       "id": "footer.content",
       "category": "footer",
-      "skill": "astrofy-footer",
+      "skill": "astrofy-layout",
       "summary": "Links e informações institucionais corretos.",
       "method": "hybrid",
       "severity": "warning",
@@ -398,7 +398,7 @@
     {
       "id": "navigation.links",
       "category": "navigation",
-      "skill": "astrofy-navigation",
+      "skill": "astrofy-layout",
       "summary": "Destinos internos existentes.",
       "method": "automatic",
       "severity": "error",
@@ -408,7 +408,7 @@
     {
       "id": "navigation.mobile",
       "category": "navigation",
-      "skill": "astrofy-navigation",
+      "skill": "astrofy-layout",
       "summary": "Menu opera por toque nas larguras móveis.",
       "method": "hybrid",
       "severity": "error",
@@ -418,7 +418,7 @@
     {
       "id": "navigation.keyboard",
       "category": "navigation",
-      "skill": "astrofy-navigation",
+      "skill": "astrofy-layout",
       "summary": "Menu e submenus operam por teclado.",
       "method": "hybrid",
       "severity": "error",
@@ -428,7 +428,7 @@
     {
       "id": "navigation.current",
       "category": "navigation",
-      "skill": "astrofy-navigation",
+      "skill": "astrofy-layout",
       "summary": "Página atual identificada corretamente.",
       "method": "hybrid",
       "severity": "warning",
@@ -438,7 +438,7 @@
     {
       "id": "mdx.schema",
       "category": "mdx",
-      "skill": "astrofy-mdx",
+      "skill": "astrofy-collections",
       "summary": "Frontmatter atende ao schema editorial.",
       "method": "automatic",
       "severity": "error",
@@ -449,7 +449,7 @@
     {
       "id": "mdx.components",
       "category": "mdx",
-      "skill": "astrofy-mdx",
+      "skill": "astrofy-collections",
       "summary": "Componentes referenciados existem e compilam.",
       "method": "automatic",
       "severity": "error",
@@ -460,7 +460,7 @@
     {
       "id": "mdx.trust",
       "category": "mdx",
-      "skill": "astrofy-mdx",
+      "skill": "astrofy-collections",
       "summary": "Origem do MDX e fronteira de confiança documentadas.",
       "method": "hybrid",
       "severity": "error",
@@ -471,7 +471,7 @@
     {
       "id": "blog.slugs",
       "category": "blog",
-      "skill": "astrofy-blog",
+      "skill": "astrofy-collections",
       "summary": "Slugs únicos e normalizados.",
       "method": "automatic",
       "severity": "error",
@@ -482,7 +482,7 @@
     {
       "id": "blog.drafts",
       "category": "blog",
-      "skill": "astrofy-blog",
+      "skill": "astrofy-collections",
       "summary": "Rascunhos não aparecem na produção.",
       "method": "automatic",
       "severity": "error",
@@ -493,7 +493,7 @@
     {
       "id": "blog.dates",
       "category": "blog",
-      "skill": "astrofy-blog",
+      "skill": "astrofy-collections",
       "summary": "Datas válidas e política de publicação aplicada.",
       "method": "automatic",
       "severity": "error",
@@ -504,7 +504,7 @@
     {
       "id": "blog.post",
       "category": "blog",
-      "skill": "astrofy-blog",
+      "skill": "astrofy-collections",
       "summary": "Corpo, código, mídia e tabelas legíveis.",
       "method": "hybrid",
       "severity": "warning",
@@ -515,7 +515,7 @@
     {
       "id": "blog.archives",
       "category": "blog",
-      "skill": "astrofy-blog",
+      "skill": "astrofy-collections",
       "summary": "Arquivos e paginação completos e sem duplicação.",
       "method": "automatic",
       "severity": "error",
@@ -526,7 +526,7 @@
     {
       "id": "blog.empty",
       "category": "blog",
-      "skill": "astrofy-blog",
+      "skill": "astrofy-collections",
       "summary": "Estado vazio utilizável.",
       "method": "hybrid",
       "severity": "warning",
@@ -537,7 +537,7 @@
     {
       "id": "editorial.spelling",
       "category": "editorial",
-      "skill": "astrofy-editorial-review",
+      "skill": "astrofy-content",
       "summary": "Ortografia revisada no idioma configurado.",
       "method": "hybrid",
       "severity": "warning",
@@ -547,7 +547,7 @@
     {
       "id": "editorial.terms",
       "category": "editorial",
-      "skill": "astrofy-editorial-review",
+      "skill": "astrofy-content",
       "summary": "Glossário e nomes próprios preservados.",
       "method": "hybrid",
       "severity": "warning",
@@ -557,7 +557,7 @@
     {
       "id": "editorial.placeholders",
       "category": "editorial",
-      "skill": "astrofy-editorial-review",
+      "skill": "astrofy-content",
       "summary": "Conteúdo provisório removido das páginas publicadas.",
       "method": "hybrid",
       "severity": "error",
@@ -627,7 +627,7 @@
     {
       "id": "og.required",
       "category": "og",
-      "skill": "astrofy-open-graph",
+      "skill": "astrofy-images",
       "summary": "Metadados obrigatórios e fallback válidos.",
       "method": "automatic",
       "severity": "error",
@@ -637,7 +637,7 @@
     {
       "id": "og.image",
       "category": "og",
-      "skill": "astrofy-open-graph",
+      "skill": "astrofy-images",
       "summary": "Imagem pública acessível e pertinente.",
       "method": "hybrid",
       "severity": "warning",
@@ -667,7 +667,7 @@
     {
       "id": "geo.authorship",
       "category": "geo",
-      "skill": "astrofy-geo",
+      "skill": "astrofy-seo",
       "summary": "Autoria e responsabilidade identificáveis quando pertinentes.",
       "method": "manual",
       "severity": "warning",
@@ -677,7 +677,7 @@
     {
       "id": "geo.sources",
       "category": "geo",
-      "skill": "astrofy-geo",
+      "skill": "astrofy-seo",
       "summary": "Fontes e afirmações relevantes revisadas.",
       "method": "manual",
       "severity": "warning",
@@ -687,7 +687,7 @@
     {
       "id": "geo.access",
       "category": "geo",
-      "skill": "astrofy-geo",
+      "skill": "astrofy-seo",
       "summary": "Conteúdo principal acessível no modo de renderização adotado.",
       "method": "hybrid",
       "severity": "warning",
@@ -697,7 +697,7 @@
     {
       "id": "geo.llms",
       "category": "geo",
-      "skill": "astrofy-geo",
+      "skill": "astrofy-seo",
       "summary": "llms.txt presente em public/ com URLs absolutas e apontamento para o conteúdo integral.",
       "method": "automatic",
       "severity": "warning",
@@ -707,7 +707,7 @@
     {
       "id": "geo.llms-full",
       "category": "geo",
-      "skill": "astrofy-geo",
+      "skill": "astrofy-seo",
       "summary": "llms-full.txt deriva da mesma fonte das páginas canônicas, sem rascunhos ou dados privados.",
       "method": "hybrid",
       "severity": "warning",
@@ -717,7 +717,7 @@
     {
       "id": "links.broken",
       "category": "links",
-      "skill": "astrofy-internal-links",
+      "skill": "astrofy-seo",
       "summary": "Links internos e âncoras verificáveis válidos.",
       "method": "automatic",
       "severity": "error",
@@ -727,7 +727,7 @@
     {
       "id": "links.orphans",
       "category": "links",
-      "skill": "astrofy-internal-links",
+      "skill": "astrofy-seo",
       "summary": "Páginas órfãs identificadas e avaliadas.",
       "method": "hybrid",
       "severity": "warning",
@@ -737,7 +737,7 @@
     {
       "id": "links.context",
       "category": "links",
-      "skill": "astrofy-internal-links",
+      "skill": "astrofy-seo",
       "summary": "Âncoras e sugestões fazem sentido no contexto.",
       "method": "manual",
       "severity": "warning",
@@ -817,7 +817,7 @@
     {
       "id": "routing.collisions",
       "category": "routing",
-      "skill": "astrofy-routing",
+      "skill": "astrofy-seo",
       "summary": "Sem colisões entre rotas publicadas.",
       "method": "automatic",
       "severity": "error",
@@ -827,7 +827,7 @@
     {
       "id": "routing.redirects",
       "category": "routing",
-      "skill": "astrofy-routing",
+      "skill": "astrofy-seo",
       "summary": "Redirecionamentos sem ciclos conhecidos.",
       "method": "automatic",
       "severity": "error",
@@ -837,7 +837,7 @@
     {
       "id": "routing.not-found",
       "category": "routing",
-      "skill": "astrofy-routing",
+      "skill": "astrofy-seo",
       "summary": "Página de erro e status corretos.",
       "method": "hybrid",
       "severity": "warning",
@@ -847,7 +847,7 @@
     {
       "id": "forms.labels",
       "category": "forms",
-      "skill": "astrofy-forms",
+      "skill": "astrofy-layout",
       "summary": "Campos possuem rótulos e instruções adequadas.",
       "method": "hybrid",
       "severity": "error",
@@ -858,7 +858,7 @@
     {
       "id": "forms.validation",
       "category": "forms",
-      "skill": "astrofy-forms",
+      "skill": "astrofy-layout",
       "summary": "Erros e sucesso comunicados corretamente.",
       "method": "hybrid",
       "severity": "error",
@@ -869,7 +869,7 @@
     {
       "id": "forms.delivery",
       "category": "forms",
-      "skill": "astrofy-forms",
+      "skill": "astrofy-layout",
       "summary": "Submissão chega ao destino esperado em teste controlado.",
       "method": "hybrid",
       "severity": "error",
@@ -880,7 +880,7 @@
     {
       "id": "quality.types",
       "category": "quality",
-      "skill": "astrofy-testing",
+      "skill": "astrofy-quality",
       "summary": "Verificação de tipos concluída sem erros.",
       "method": "automatic",
       "severity": "error",
@@ -890,7 +890,7 @@
     {
       "id": "quality.build",
       "category": "quality",
-      "skill": "astrofy-testing",
+      "skill": "astrofy-quality",
       "summary": "Build concluído no ambiente documentado.",
       "method": "automatic",
       "severity": "error",
@@ -900,7 +900,7 @@
     {
       "id": "quality.flows",
       "category": "quality",
-      "skill": "astrofy-testing",
+      "skill": "astrofy-quality",
       "summary": "Fluxos principais verificados.",
       "method": "hybrid",
       "severity": "error",
@@ -910,7 +910,7 @@
     {
       "id": "docs.index",
       "category": "docs",
-      "skill": "astrofy-documentation",
+      "skill": "astrofy-collections",
       "summary": "Índice de documentação atualizado.",
       "method": "hybrid",
       "severity": "warning",
@@ -920,7 +920,7 @@
     {
       "id": "docs.files",
       "category": "docs",
-      "skill": "astrofy-documentation",
+      "skill": "astrofy-collections",
       "summary": "Mapa de arquivos corresponde à arquitetura atual.",
       "method": "hybrid",
       "severity": "warning",
@@ -930,7 +930,7 @@
     {
       "id": "docs.operations",
       "category": "docs",
-      "skill": "astrofy-documentation",
+      "skill": "astrofy-collections",
       "summary": "Desenvolvimento e publicação reproduzíveis pela documentação.",
       "method": "hybrid",
       "severity": "warning",

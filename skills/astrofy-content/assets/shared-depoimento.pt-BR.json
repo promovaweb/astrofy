@@ -1,0 +1,13 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "depoimento-loja-centro",
+  "type": "testimonial",
+  "locale": "pt-BR",
+  "label": "Depoimento da loja do centro",
+  "quote": "Texto do depoimento como a pessoa escreveu, sem ajuste de tom.",
+  "name": "Nome autorizado pela pessoa",
+  "role": "Dona de loja de roupas",
+  "consentRecordedAt": "2027-01-15T14:00:00-03:00",
+  "notes": "Modelo: um depoimento real entra com o texto, o nome e o momento da autorização registrada."
+}

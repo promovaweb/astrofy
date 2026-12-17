@@ -1,0 +1,18 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "cta-curso-caixa",
+  "type": "cta",
+  "locale": "pt-BR",
+  "label": "Chamada do curso de caixa",
+  "title": "Feche o caixa de hoje com o roteiro",
+  "text": "Oito módulos gravados e a planilha de fechamento, com 15 dias para pedir o valor de volta.",
+  "primary": {
+    "label": "Ver o curso e o preço",
+    "href": "/cursos/caixa/"
+  },
+  "secondary": {
+    "label": "Assistir à aula de amostra",
+    "href": "/cursos/caixa/#amostra"
+  }
+}

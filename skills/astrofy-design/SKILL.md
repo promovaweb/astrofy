@@ -1,87 +1,134 @@
 ---
 name: astrofy-design
-description: Cria, estuda, audita e redesenha interfaces Astro com composição, temas, tipografia e movimento integrados ao design system do projeto.
+description: Mantém o guia de design DESIGN.md na raiz do site (regras verificáveis com ids citados pelas specs), preenche e valida o bloco design (só intenção, sem mapa de layout) na PAGESPEC e na LANDINGSPEC, conduz o roteiro de revisão do catálogo de widgets pela Container API do Astro e conduz a revisão item a item com capturas e aprovação exclusiva de pessoa, separando avisos discretos do que é grave e trava o merge. Use para criar ou atualizar DESIGN.md, definir a intenção de design de uma página ou landing, revisar componentes no catálogo ou auditar e aprovar entregas visuais num site Astro com Astrofy.
 ---
 
-# Astrofy Design
+# Astrofy design
 
-Use esta skill para projetar a aparência e a interação de páginas ou componentes.
-Leia primeiro a [integração técnica](references/technical.md). As instruções
-locais e os tokens existentes prevalecem sobre os exemplos da biblioteca.
+Cuida da direção visual verificável do site em `DESIGN.md`, da intenção de
+design nas specs (`PAGESPEC` e `LANDINGSPEC`), do roteiro de revisão do
+catálogo de widgets pela Container API e da revisão item a item de tudo o
+que aparece na tela.
+
+A revisão aponta, classifica e devolve à skill dona; a aprovação final é
+sempre de uma pessoa, nunca de um agente.
 
 ## Modos de trabalho
 
-As expressões abaixo são pedidos ao agente, não subcomandos do CLI Astrofy.
-
-| Pedido | Entrada | Entrega |
+| Modo | Quando usar | Entrega |
 | --- | --- | --- |
-| `astrofy-design build` | Brief, conteúdo aprovado e arquivos do projeto | Interface implementada e conferida |
-| `astrofy-design study` | URL ou imagem fornecida | Análise visual, sem alterar a página |
-| `astrofy-design audit` | Página, componente ou diretório | Problemas localizados e correções sugeridas, sem edição |
-| `astrofy-design redesign` | Interface existente e mudança desejada | Composição revisada com rotas e funcionalidades preservadas |
+| Guia (`DESIGN.md`) | O site ainda não tem `DESIGN.md` ou uma regra precisa entrar ou mudar | `DESIGN.md` na raiz com regras conferíveis e ids estáveis |
+| Intenção na spec | Uma PAGESPEC ou LANDINGSPEC precisa do bloco `design` | Bloco `design` válido contra `core.schema.json` (só intenção) |
+| Catálogo de widgets | Revisar componentes e blocos renderizados pela Container API | Roteiro conferido por variante, estado e aparelho |
+| Revisão item a item | Conferir layout, tema, conteúdo, movimento ou página com capturas | Relatório por gravidade, itens devolvidos e resumo para aprovação humana |
 
-Sem verbo, use `build` quando o pedido for criar uma interface. Uma URL isolada
-não autoriza copiar uma página ou substituir o projeto. Confirme se o objetivo
-é estudo ou implementação quando isso não estiver explicado na conversa.
+## Leitura prévia
 
-## Plano e execução
-
-Apresente um plano curto com os arquivos envolvidos, a entrega e as verificações.
-Informe o progresso ao concluir a leitura do projeto, a proposta de composição
-e a conferência no navegador. No encerramento, informe alterações, comandos
-executados e verificações que não puderam ser feitas.
-
-1. Leia as instruções do projeto, o estado Git, as rotas, os componentes e a
-   configuração `.astrofy/config/paths.json`, quando existir. Diferencie um
-   componente isolado de uma página e de um conjunto de rotas.
-2. Leia o contrato visual existente, o conteúdo aprovado e o histórico em
-   `.astrofy/design/log.json`. A identidade compartilhada entre páginas tem
-   prioridade sobre a rotação de temas entre projetos independentes.
-3. Carregue o procedimento correspondente conforme a tabela seguinte. Leia
-   apenas os temas, componentes e técnicas necessários ao trabalho atual.
-4. Apresente a composição antes da implementação quando ainda houver escolhas
-   abertas. Respeite o escopo autorizado e as preferências já registradas.
-5. Implemente a camada visual na estrutura Astro existente. Preserve handlers,
-   formulários, integrações, conteúdo aprovado e os imports globais de CSS.
-6. Confira a página renderizada, os estados interativos e os tokens. Registre
-   falhas observadas e o que foi corrigido, sem usar uma nota como aprovação.
-
-| Modo | Leitura necessária |
+| Etapa | Referência |
 | --- | --- |
-| Criar | [Fluxo de composição](references/design-flow.md), [estrutura](references/structure.md) e [macroestruturas](references/macrostructures.md) |
-| Estudar | [Análise de referências](references/study.md) e [especificação portátil](references/design-md.md), quando solicitada |
-| Auditar | [Auditoria](references/verbs/audit.md), [padrões a evitar](references/anti-patterns.md) e [conferência visual](references/slop-test.md) |
-| Redesenhar | [Redesign](references/verbs/redesign.md), [estrutura](references/structure.md) e [conferência visual](references/slop-test.md) |
+| Conferir o Studio (procedimento único) | `../astrofy/references/studio.md` |
+| Validar specs sem o Studio | `../astrofy/references/validacao.md` |
+| Criar e manter `DESIGN.md` com ids de regra | [references/guia-design-md.md](references/guia-design-md.md) |
+| Bloco `design` (só intenção) na PAGESPEC e na LANDINGSPEC | [references/intencao-na-spec.md](references/intencao-na-spec.md) |
+| Princípios de composição e vícios de página gerada | [references/composicao-e-vicios.md](references/composicao-e-vicios.md) |
+| Catálogo de widgets pela Container API como roteiro de revisão | [references/catalogo-container-api.md](references/catalogo-container-api.md) |
+| Revisão item a item, aprovação humana e aviso x trava grave | [references/revisao-item-a-item.md](references/revisao-item-a-item.md) |
 
-## Integração e limites
+Modelos em `assets/`:
+[DESIGN.md](assets/DESIGN.md) (guia inicial com ids no padrão do contrato) e
+[relatorio-revisao.md](assets/relatorio-revisao.md) (relatório de revisão
+item a item).
 
-A biblioteca técnica incorporada conserva o idioma de origem. Escreva as
-entregas, a documentação e os comentários novos em Português do Brasil.
-Preserve nomes de APIs, propriedades CSS e termos técnicos usados no projeto.
+## Regras
 
-A orientação de copy da biblioteca não substitui as regras editoriais locais.
-Não invente depoimentos, clientes, números ou resultados. Se o trabalho exigir
-texto novo, siga o processo editorial do projeto antes de preencher a interface.
+1. **Studio conferido antes.** Rode `../astrofy/references/studio.md` antes
+   de gravar. Com o Studio, `astrofy check` confere os ids de `DESIGN.md`
+   citados nas specs e o catálogo renderiza os widgets pela Container API.
+   Sem ele, valide a spec com
+   `../astrofy/scripts/validar-contrato.mjs` e confira os ids por leitura.
+2. **`DESIGN.md` antes da primeira página.** Sem `DESIGN.md` na raiz do
+   site, crie o guia primeiro a partir de `brand/identidade.md`, do tema e
+   da entrevista curta.
+3. **Valores moram no tema, regras moram no `DESIGN.md`.** O guia descreve
+   papéis, proporções e usos verificáveis; valores de cor e fonte ficam no
+   arquivo de tema da `astrofy-theme`.
+4. **Bloco `design` só com intenção.** Na PAGESPEC e na LANDINGSPEC, o
+   bloco `design` guarda `rules`, `mood`, `motion`, `references`, `approved`
+   e `notes`. Nunca coloque mapa de containers, widgets ou estilos na spec:
+   a fonte da estrutura é `<rota>.layout.json`.
+5. **Regra conferível e id estável.** Toda regra do `DESIGN.md` tem id no
+   padrão `^[a-z][a-z0-9]*(?:[-.][a-z0-9]+)*$` (por exemplo `cor-01` ou
+   `hero.dobra`), origem (`@pessoa`, `@agente` ou `@revisão`) e ação
+   verificável numa captura ou no código. Regra `@pessoa` só muda com
+   aceite da pessoa.
+6. **Aprovação é sempre de pessoa.** Um agente pode preparar o relatório,
+   apontar defeitos e registrar a aprovação depois que a pessoa confirmar no
+   painel ou na conversa, mas nunca aprova um item por conta própria.
+7. **Aviso discreto no construtor, trava só para o grave.** Contraste
+   insuficiente fora do grave, texto pequeno ou estilo livre fora de token
+   geram aviso sem impedir edição. No portão de qualidade, só violação grave
+   (texto ilegível, controle sem nome acessível, imagem sem `alt`, erro de
+   script ou estouro horizontal severo) trava o merge.
+8. **Olhe as capturas reais.** Revisão visual exige abrir as imagens em
+   celular, tablet e desktop, nos modos claro e escuro e com movimento
+   reduzido. Leitura de HTML sem imagem não aprova visual.
+9. **A revisão não edita a interface.** Aponta o achado com endereço
+   (captura, região, regra ferida), classifica a gravidade e devolve à skill
+   dona (`astrofy-theme`, `astrofy-layout`, `astrofy-widgets`,
+   `astrofy-content`, `astrofy-accessibility`).
+10. **No máximo três rodadas por tela.** Se depois da terceira rodada ainda
+    houver item grave aberto, pare e leve o impasse à pessoa.
 
-Os exemplos mostram possibilidades de composição. Não imponha fontes, cores,
-movimento ou assimetria que contrariem a identidade aprovada ou a acessibilidade.
-Não esconda overflow para simular responsividade. Corrija a largura do elemento
-que ultrapassa a viewport. Não torne uma ação inacessível para manter o layout.
+## Passos
 
-Em auditoria ou estudo, apresente o resultado na conversa. Grave um relatório
-somente quando solicitado. A criação de `design.md` exige pedido de exportação
-ou faz parte de um redesign de várias páginas já autorizado. Não sobrescreva
-um contrato visual existente. Uma preferência confirmada não precisa ser
-perguntada novamente por causa de uma sugestão da biblioteca.
+### 1. Conferir o Studio e ler o contexto
 
-## Validação final
+Siga `../astrofy/references/studio.md`. Leia `DESIGN.md` (se existir),
+`brand/identidade.md`, `brand/voz.md`, o arquivo de tema Tailwind 4 e a spec
+da rota em trabalho.
 
-Confira 320, 375, 414 e 768 pixels, além de uma largura desktop. Teste teclado,
-foco, zoom, contraste, tema, estados de erro e `prefers-reduced-motion` conforme
-o escopo. Se não houver navegador disponível, registre a conferência visual
-como pendente. Uma leitura de HTML não comprova o resultado renderizado.
+### 2. Criar ou atualizar `DESIGN.md` (modo guia)
 
-Execute os comandos declarados pelo projeto para build e verificações. Em
-projetos inicializados com Astrofy, confira também os tokens e as regras de
-design. Consulte os [casos de uso](examples/cases.md) e o
-[contrato de entrega](references/contract.md).
+Siga [references/guia-design-md.md](references/guia-design-md.md). Faça no
+máximo três perguntas (uma por vez, três opções com a recomendada primeiro)
+só para o que `brand/` e o código não respondem (personalidade, densidade,
+nível de movimento). Grave `DESIGN.md` com ids estáveis e entradas em
+`## Aprendizados`.
+
+### 3. Preencher o bloco `design` da spec (modo intenção)
+
+Siga [references/intencao-na-spec.md](references/intencao-na-spec.md):
+selecione os ids de `DESIGN.md` que valem para a rota, descreva `mood`,
+defina `motion` (`level` e `reducedMotion`), registre `references` quando
+houver e mantenha `approved` apenas com aprovações humanas confirmadas.
+Valide a spec contra o schema.
+
+### 4. Revisar widgets no catálogo (modo catálogo)
+
+Siga [references/catalogo-container-api.md](references/catalogo-container-api.md):
+confira se cada widget usado na rota tem `examples` completos no
+`<Componente>.widget.json` (variantes, estados e aparelhos) e revise cada
+exemplo antes de levar à aprovação.
+
+### 5. Executar a revisão item a item (modo revisão)
+
+Siga [references/revisao-item-a-item.md](references/revisao-item-a-item.md)
+e [references/composicao-e-vicios.md](references/composicao-e-vicios.md):
+inspecione capturas em celular primeiro, depois desktop, tablet, modo escuro
+e movimento reduzido. Separe o que é grave (trava) do que é aviso, devolva
+à skill dona, reconfira na rodada seguinte e entregue o resumo para a
+aprovação da pessoa.
+
+### 6. Registrar aprendizados
+
+Achado que pode se repetir em outras páginas vira regra nova em `DESIGN.md`
+com origem `@revisão` e entrada datada em `## Aprendizados`.
+
+## Saída
+
+O relato traz: a linha do Studio, o modo executado, o caminho de
+`DESIGN.md` ou da spec atualizada, os ids de regra criados ou citados, o
+resultado do catálogo de widgets, o veredito da revisão item a item
+(graves que travam, avisos que não travam, itens devolvidos e itens prontos
+para aprovação humana), a validação executada e a lista "Sem conferir"
+quando o Studio faltou.

@@ -2,7 +2,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 
 const root=new URL('../',import.meta.url);
-const workflow=JSON.parse(await readFile(new URL('skills/astrofy-setup/references/workflow.json',root),'utf8'));
+const workflow=JSON.parse(await readFile(new URL('skills/astrofy/references/workflow.json',root),'utf8'));
 const rules=JSON.parse(await readFile(new URL('packages/checks/catalog.json',root),'utf8'));
 const categories=new Map();
 for(const rule of rules.rules??rules)categories.set(rule.skill,[...new Set([...(categories.get(rule.skill)??[]),rule.category])].sort());

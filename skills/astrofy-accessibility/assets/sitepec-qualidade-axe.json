@@ -1,0 +1,74 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0034",
+  "slug": "acessibilidade-pagina-planos",
+  "title": "Corrigir acessibilidade da página de planos",
+  "summary": "Dar nome aos botões de ícone da tabela de planos, subir o contraste do texto secundário dos cartões e incluir a pausa na faixa de logos. O axe saiu sem graves depois das correções e ficou com três avisos de ordem de títulos para a revisão.",
+  "status": "review",
+  "priority": "medium",
+  "tags": [
+    "acessibilidade",
+    "axe",
+    "wcag"
+  ],
+  "createdAt": "2027-01-20T09:00:00-03:00",
+  "updatedAt": "2027-01-20T14:10:00-03:00",
+  "scope": {
+    "workTypes": [
+      "design",
+      "content"
+    ],
+    "pageRoutes": [
+      "/planos/"
+    ],
+    "files": [
+      "src/content/pages/planos.layout.json",
+      "src/content/pages/planos.pt-BR.json"
+    ]
+  },
+  "git": {
+    "branch": "task/0034-acessibilidade-pagina-planos",
+    "baseBranch": "main"
+  },
+  "checklist": [
+    {
+      "id": "ax01",
+      "text": "Dar nome acessível aos botões de ícone de incluído e não incluído da tabela de planos",
+      "status": "done"
+    },
+    {
+      "id": "ax02",
+      "text": "Trocar o valor livre do texto secundário dos cartões pelo token muted-foreground, com 4.5:1 nos dois modos",
+      "status": "done"
+    },
+    {
+      "id": "ax03",
+      "text": "Incluir pauseControl e reducedMotion static na faixa de logos",
+      "status": "done"
+    },
+    {
+      "id": "ax04",
+      "text": "Rodar o axe em celular e desktop, claro e escuro, e com movimento reduzido",
+      "status": "done"
+    },
+    {
+      "id": "ax05",
+      "text": "Percorrer a página pelo teclado e ouvir a tabela de planos num leitor de tela",
+      "status": "in-progress"
+    }
+  ],
+  "qualityGate": {
+    "status": "passed",
+    "checkedAt": "2027-01-20T14:10:00-03:00",
+    "checks": {
+      "axe": {
+        "status": "warn",
+        "errors": 0,
+        "warnings": 3,
+        "summary": "8 execuções do axe: 0 graves, 3 avisos de heading-order nos cartões de /planos/."
+      }
+    },
+    "notes": "Portão preenchido sem o Studio: só o axe rodou, pelo script da skill. As demais verificações ficam para a astrofy-quality."
+  }
+}

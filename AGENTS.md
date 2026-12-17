@@ -1,5 +1,16 @@
 # Instruções do projeto
 
+## Skills
+
+As skills distribuídas ficam em `skills/`: a orquestradora `astrofy` e 20
+skills por área (setup, tasks, pages, landings, content, copy, brand, design,
+theme, layout, widgets, collections, seo, structured-data, images,
+performance, accessibility, data, quality e deploy). O catálogo é
+`skills/catalog.json`, o encadeamento é `skills/astrofy/references/workflow.json`
+e `.agents/skills/` e `.claude/skills/` têm um link por skill. O mapa e a
+correspondência com as skills do 0.14 estão em `docs/skills.md`. Depois de
+alterar uma skill, rode `npm test` e `npm run skills:matrix:check`.
+
 ## Status das tarefas no ClickUp
 
 Após cada commit bem-sucedido, marque como `pronto` a tarefa ou subtarefa vinculada à entrega. Após o push bem-sucedido desse commit, marque-a como `publicado`. Registre repositório, SHA e destino do push na tarefa e confirme o status pelo ClickUpfy.

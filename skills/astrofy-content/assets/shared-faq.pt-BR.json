@@ -1,0 +1,20 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/shared.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "faq-aula-aberta",
+  "type": "faq",
+  "locale": "pt-BR",
+  "label": "FAQ da aula aberta",
+  "title": "Dúvidas sobre a aula",
+  "items": [
+    {
+      "question": "A aula fica gravada?",
+      "answer": "Sim. Quem se inscreve recebe o link da gravação por email no dia seguinte."
+    },
+    {
+      "question": "Preciso usar um sistema de vendas específico?",
+      "answer": "Não. O roteiro parte do relatório de vendas do dia, que todo sistema exporta."
+    }
+  ],
+  "notes": "Fonte: copy/eventos/aula-aberta.md, seção Condições."
+}

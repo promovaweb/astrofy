@@ -1,0 +1,90 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/pagespec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/eventos/[slug]/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "pageType": "collection-template",
+  "collection": {
+    "name": "eventos",
+    "kind": "events",
+    "contentFormat": "markdown",
+    "notes": "Eventos com data e horário com fuso, inscrição externa e geração de arquivo .ics. Eventos passados saem da listagem e mostram aviso de encerramento."
+  },
+  "templates": {
+    "headerId": "header-principal",
+    "footerId": "footer-principal",
+    "pageTemplateId": "template-evento"
+  },
+  "expectedSections": [
+    {
+      "sectionType": "hero",
+      "required": true,
+      "purpose": "Título do encontro, data com fuso, formato (online ou presencial) e ação de inscrição externa."
+    },
+    {
+      "sectionType": "article-body",
+      "required": true,
+      "purpose": "Descrição detalhada, programação e pré-requisitos em Markdown."
+    },
+    {
+      "sectionType": "cta",
+      "required": true,
+      "purpose": "Botão de inscrição externa e link para baixar o arquivo .ics do calendário."
+    },
+    {
+      "sectionType": "faq",
+      "required": false,
+      "purpose": "Dúvidas frequentes sobre participação e gravação."
+    }
+  ],
+  "migration": {
+    "status": "native"
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/eventos/[slug].pt-BR.json"
+    },
+    "layout": "src/content/pages/eventos/[slug].layout.json",
+    "sharedRefs": ["faq-eventos"]
+  },
+  "design": {
+    "rules": ["visao-01", "tipo-01", "a11y-01"],
+    "mood": "Direto e convidativo, destacando data, horário e inscrição logo na primeira dobra.",
+    "motion": {
+      "level": "subtle",
+      "reducedMotion": "static"
+    },
+    "references": [],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {
+          "query": "eventos ao vivo workshops",
+          "priority": "primary"
+        }
+      ],
+      "searchIntent": "transactional",
+      "canonicalPattern": "https://exemplo.com/eventos/[slug]/",
+      "indexable": true,
+      "structuredDataTypes": ["Event", "VirtualLocation", "BreadcrumbList"],
+      "internalLinks": [
+        {
+          "route": "/eventos/",
+          "direction": "outbound",
+          "anchorHint": "Ver agenda completa"
+        }
+      ]
+    }
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "history": {
+    "createdAt": "2026-12-17T09:00:00-03:00",
+    "updatedAt": "2026-12-17T09:00:00-03:00"
+  }
+}

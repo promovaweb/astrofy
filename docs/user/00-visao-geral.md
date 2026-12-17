@@ -19,12 +19,12 @@ implementação começa sobre conteúdo que ainda vai mudar. O Astrofy separa
 essas escolhas em três etapas, cada uma com uma orquestradora e um
 artefato próprio:
 
-1. **`astrofy-page-planner`** identifica o tipo de página (venda, produto,
-   serviço, Home, Sobre, contato ou preços), escolhe a entrevistadora
-   especializada nesse tipo e conduz a conversa até você aprovar o
+1. **`astrofy-pages`** identifica o tipo de página (venda, produto,
+   serviço, Home, Sobre, contato ou preços), escolhe o roteiro de
+   entrevista desse tipo e conduz a conversa até você aprovar o
    conteúdo. O resultado é `page-spec.json`: um contrato de conteúdo, sem
    nenhuma escolha de implementação ainda.
-2. **`astrofy-implementation-planner`** só entra depois dessa aprovação.
+2. **`astrofy-tasks`** só entra depois dessa aprovação.
    Ele relê o `page-spec.json`, cruza com a arquitetura real do projeto
    (rotas existentes, componentes disponíveis, configuração atual) e
    produz o trabalho técnico como tarefas rastreáveis: hoje, sitespecs
@@ -40,7 +40,7 @@ que a página diz.
 
 `astrofy-setup` fica fora desse percurso de página: ele serve para a
 adoção ampla do framework num projeto existente, ou para revisar a
-cobertura das 54 skills contra o site atual. Quando a tarefa é uma página
+cobertura das 21 skills contra o site atual. Quando a tarefa é uma página
 específica, o agente avalia se precisa executar o setup antes, sem que você
 precise indicar essa etapa.
 
@@ -54,7 +54,7 @@ Veja como isso se encadeia na prática, a partir de uma instrução de exemplo:
 > atendimento."
 
 1. O agente identifica que isso é uma página de **produto** e aciona
-   `astrofy-plan-product-page` através de `astrofy-page-planner`.
+   o roteiro de produto da `astrofy-pages`.
 2. A entrevistadora pergunta o essencial: a ação principal (demonstração,
    teste ou compra), o público, as capacidades a destacar e as integrações
    existentes.
@@ -64,9 +64,9 @@ Veja como isso se encadeia na prática, a partir de uma instrução de exemplo:
    `.astrofy/pages/atlas/page-spec.json` (o contrato estruturado) e
    `.astrofy/pages/atlas/page.md` (a mesma informação em texto corrido,
    para você revisar sem abrir JSON), ainda sem nenhum código.
-4. Você aprova. Só então `astrofy-implementation-planner` entra: ele lê o
-   tipo de página, decide a skill de composição adequada (por exemplo
-   `astrofy-page-design` para produto) e grava três tarefas em
+4. Você aprova. Só então `astrofy-tasks` entra: ela lê o
+   tipo de página, decide a skill de conteúdo adequada (por exemplo
+   `astrofy-content` para produto) e grava três tarefas em
    `.sitespec/`: criar a rota, aplicar o conteúdo e validar a página
    publicada. Cada uma aponta de volta para `atlas` pelos campos `page` e
    `task` do front matter (capítulo 4 detalha isso).

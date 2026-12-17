@@ -1,0 +1,149 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/events.schema.json",
+  "contractVersion": "1.0.0",
+  "ga4": {
+    "via": "gtag",
+    "id": "G-EXEMPLO123",
+    "consentMode": true
+  },
+  "consent": {
+    "policyRoute": "/privacidade/",
+    "renewAfterDays": 365,
+    "categories": {
+      "necessary": {
+        "label": "Necessários",
+        "description": "Mantêm o site funcionando, como tema escolhido e registro do consentimento. Não medem uso.",
+        "default": "granted"
+      },
+      "analytics": {
+        "label": "Análise",
+        "description": "Medem visitas, rolagem e conversões no Google Analytics sem dados pessoais.",
+        "default": "denied"
+      },
+      "marketing": {
+        "label": "Marketing",
+        "description": "Medem cliques em campanhas e links de parceiros.",
+        "default": "denied"
+      }
+    }
+  },
+  "events": [
+    {
+      "name": "inscricao_aula_aberta",
+      "description": "Envio confirmado do formulário de inscrição na landing de aula aberta.",
+      "trigger": {
+        "action": "form-submit"
+      },
+      "params": [
+        {
+          "name": "formulario",
+          "type": "string",
+          "description": "Id do widget de formulário no layout.",
+          "required": true,
+          "source": "form-id",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota da página onde o envio ocorreu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        },
+        {
+          "name": "campanha",
+          "type": "string",
+          "description": "Valor de utm_campaign quando presente na visita.",
+          "required": false,
+          "source": "campaign",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": true
+    },
+    {
+      "name": "clique_checkout_externo",
+      "description": "Clique no botão de compra que leva ao checkout externo.",
+      "trigger": {
+        "action": "outbound-click",
+        "hosts": [
+          "checkout.exemplo.com"
+        ]
+      },
+      "params": [
+        {
+          "name": "destino",
+          "type": "string",
+          "description": "URL de destino do botão.",
+          "required": true,
+          "source": "link-url",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota onde o clique ocorreu.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "marketing",
+        "waitForConsent": true
+      },
+      "conversion": true
+    },
+    {
+      "name": "rolagem_pagina",
+      "description": "Alcance das marcas principais de rolagem da página.",
+      "trigger": {
+        "action": "scroll-depth",
+        "thresholds": [
+          25,
+          50,
+          75,
+          90
+        ]
+      },
+      "params": [
+        {
+          "name": "percentual",
+          "type": "integer",
+          "description": "Marca de rolagem atingida.",
+          "required": true,
+          "source": "percent",
+          "personalData": false
+        },
+        {
+          "name": "rota",
+          "type": "string",
+          "description": "Rota lida pela pessoa.",
+          "required": true,
+          "source": "route",
+          "personalData": false
+        }
+      ],
+      "destinations": [
+        "ga4"
+      ],
+      "consent": {
+        "category": "analytics",
+        "waitForConsent": true
+      },
+      "conversion": false
+    }
+  ],
+  "notes": "Modelo genérico de catálogo de eventos e consentimento LGPD para sites Astrofy 1.0."
+}

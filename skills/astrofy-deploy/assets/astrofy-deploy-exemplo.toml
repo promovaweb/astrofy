@@ -1,0 +1,108 @@
+# Modelo de astrofy.toml focado em hospedagem Cloudflare, automações e deploy.
+# Nenhum segredo entra neste arquivo: chaves ficam cifradas no D1 da suíte.
+
+contractVersion = "1.0.0"
+
+[site]
+id = "site-exemplo"
+name = "Site Exemplo"
+domain = "exemplo.com"
+url = "https://exemplo.com"
+defaultLocale = "pt-BR"
+locales = ["pt-BR"]
+trailingSlash = "always"
+kit = "institucional"
+
+[paths]
+specs = "specs"
+content = "src/content"
+design = "DESIGN.md"
+brand = "brand"
+events = "src/content/events.json"
+
+[cloudflare]
+d1Database = "site-exemplo-d1"
+r2Bucket = "site-exemplo-r2"
+
+[cloudflare.hosting]
+provider = "cloudflare-workers"
+projectName = "site-exemplo"
+productionBranch = "main"
+
+[images]
+originals = "r2"
+variants = "local"
+
+[images.profiles.hero]
+widths = [768, 1280, 1920]
+formats = ["avif", "webp"]
+quality = 80
+aspectRatio = "16:9"
+maxBytes = 200000
+fit = "cover"
+
+[images.profiles.og]
+widths = [1200]
+formats = ["webp"]
+quality = 85
+aspectRatio = "1200:630"
+maxBytes = 180000
+fit = "cover"
+
+[preferences]
+landingNavigation = "focus"
+approvalRoles = ["owner", "reviewer"]
+leadRetentionDays = 180
+auditRetentionDays = 365
+
+[integrations.dataforseo]
+enabled = false
+
+[integrations.pagespeed]
+enabled = true
+strategy = "both"
+
+[integrations.composio]
+enabled = false
+
+[integrations.ga4]
+enabled = true
+via = "gtag"
+measurementId = "G-EXEMPLO123"
+
+[integrations.resend]
+enabled = false
+
+[integrations.turnstile]
+enabled = false
+
+[[automations]]
+id = "publicacao-agendada"
+kind = "scheduled-publish"
+schedule = "0 * * * *"
+enabled = true
+notes = "Dispara deploy da main quando houver página aprovada com publishAt vencido."
+
+[[automations]]
+id = "fim-campanha-landings"
+kind = "landing-expiry"
+schedule = "*/15 * * * *"
+enabled = true
+notes = "Aplica 301 ou 410 nas landings cujo lifecycle.endsAt venceu."
+
+[[automations]]
+id = "monitoramento-ar"
+kind = "uptime-check"
+schedule = "*/5 * * * *"
+enabled = true
+
+[[automations]]
+id = "pagespeed-pos-deploy"
+kind = "pagespeed-check"
+schedule = "0 6 * * 1"
+enabled = true
+
+[limits]
+maxConcurrentAgents = 1
+maxConcurrentCaptures = 2
+maxBuildMinutes = 10

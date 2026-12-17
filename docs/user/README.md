@@ -26,6 +26,16 @@ cada escolha de design do Astrofy, não só o passo a seguir. Volte a eles
 quando quiser acompanhar o que o agente está fazendo, entender por que
 ele fez uma pergunta específica ou operar o CLI manualmente.
 
+## Skills e formatos do 0.15
+
+Desde o 0.15, as skills são a orquestradora `astrofy` e 20 skills por área,
+que escrevem nos formatos do Astrofy 1.0 (`astrofy.toml`, `specs/`,
+`src/content/` e `DESIGN.md`). Os capítulos 2 a 10 descrevem também os
+comandos do CLI (`astrofy page`, `astrofy plan`, `astrofy apply` e
+`astrofy sitespec`), que seguem com os arquivos `.astrofy/pages/` e
+`.sitespec/` do 0.14. O mapa das skills e a correspondência com as do 0.14
+estão na [referência das skills](../skills.md).
+
 ## Consulte pela tarefa
 
 - **Definir uma página:** [planejamento](02-planejamento-de-pagina.md) e
@@ -42,9 +52,9 @@ ele fez uma pergunta específica ou operar o CLI manualmente.
 - **Registrar uma tarefa pontual do site:** [sitespec](08-sitespec-tarefas-do-site.md):
   para qualquer trabalho que não é uma página nova e para as
   próprias tarefas técnicas derivadas de uma página.
-- **Criar ou revisar a composição visual:** [Astrofy Design na prática](11-astrofy-design.md)
-  explica os modos com exemplos comentados. A [referência de uso](12-astrofy-design-referencia.md)
-  detalha entradas, arquivos, limites e exemplos para consulta.
+- **Criar ou revisar a direção visual:** [Astrofy Design na prática](11-astrofy-design.md)
+  explica o guia `DESIGN.md`, a intenção de design na spec e a revisão
+  item a item.
 - **Resolver uma falha:** [solução de problemas](10-solucao-de-problemas.md).
 
 O [manual do CLI](../cli.md) descreve, comando por comando, todas as

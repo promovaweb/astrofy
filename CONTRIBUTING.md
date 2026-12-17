@@ -67,7 +67,7 @@ npm --prefix fixtures/compatibility/astro7 ci
 | `packages/schemas` | schemas JSON 2020-12 e validação offline com Ajv |
 | `packages/design-system` | resolução de tokens e geração determinística de CSS |
 | `packages/adapters` | compatibilidade e importação do formato [Brandfy](https://github.com/promovaweb/brandfy) |
-| `skills/` | catálogo de skills, com `catalog.json` e uma pasta por skill |
+| `skills/` | orquestradora `astrofy` e 20 skills por área, com `catalog.json`, o `workflow.json` da orquestradora e uma pasta por skill |
 | `docs/` | manual do usuário, referência do CLI e documentação técnica |
 | `tests/` | suíte de testes em `node:test` |
 | `fixtures/` | projetos de compatibilidade e de referência |
@@ -91,12 +91,21 @@ skills fica em [docs/skill-matrix.md](docs/skill-matrix.md).
 
 Para uma skill, o fluxo mais comum é:
 
-1. Criar ou ajustar a pasta em `skills/<nome>/`, com o `SKILL.md` e as
-   referências locais.
-2. Registrar a skill em `skills/catalog.json`.
-3. Atualizar a documentação em `docs/skills.md`.
-4. Regenerar a matriz com `npm run skills:matrix`.
-5. Rodar `npm test` e `npm run skills:matrix:check`.
+1. Ajustar a pasta em `skills/<nome>/`: `SKILL.md` curto que roteia,
+   `references/` com o conhecimento, `assets/` com modelos válidos pelo
+   contrato e `scripts/` quando a área pede conferência executável. Links
+   locais ficam dentro do pacote da própria skill.
+2. Manter `skills/catalog.json` igual ao frontmatter (`name` e
+   `description`) e ao `h1` do `SKILL.md`, e incluir a skill nos links de
+   `.agents/skills/` e `.claude/skills/`.
+3. Quando a skill entrar no encadeamento, registrar a etapa em
+   `skills/astrofy/references/workflow.json` e no roteamento da
+   orquestradora.
+4. Atualizar a documentação em `docs/skills.md`.
+5. Regenerar a matriz com `npm run skills:matrix`.
+6. Rodar `npm test` e `npm run skills:matrix:check`. O
+   `tests/skill-library.test.mjs` confere catálogo, frontmatter, links,
+   termos vetados e modelos de `assets/`.
 
 Para um comando do CLI, confira em `docs/cli.md` a seção do comando. O teste
 `tests/docs.test.mjs` exige uma seção para cada comando e cada opção, com pelo
@@ -115,7 +124,8 @@ menos cinco exemplos por seção.
 - Mensagens de erro dizem o que falhou e o que fazer. Não repita valores de
   flags nem credenciais na saída.
 - O texto das skills segue as regras editoriais da Promovaweb: sem travessão
-  longo como pontuação, sem emoji e com instruções curtas.
+  longo como pontuação, sem emoji, sem os termos vetados conferidos pelo
+  `tests/skill-library.test.mjs` e com instruções curtas.
 - Não edite `dist/` nem os arquivos gerados do ebook. Altere a fonte em
   `packages/`, `docs/` ou `.ebook/` e rode o gerador.
 - Não inclua segredo, token ou caminho absoluto da sua máquina em commit,

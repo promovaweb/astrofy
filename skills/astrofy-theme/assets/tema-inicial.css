@@ -1,0 +1,177 @@
+/* Modelo inicial de tema Tailwind 4 do Astrofy 1.0
+ * Compatível com utilitários semânticos e tokens { token } de layout.schema.json
+ * Substitua a cor base, a escala e as famílias conforme brand/identidade.md
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Superfícies e texto (neutros com leve matiz frio H=245) */
+  --background: oklch(0.99 0.004 245);
+  --foreground: oklch(0.2 0.02 245);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 245);
+  --muted: oklch(0.955 0.008 245);
+  --muted-foreground: oklch(0.45 0.02 245);
+
+  /* Ação e destaque */
+  --primary: oklch(0.47 0.14 250);
+  --primary-foreground: oklch(0.985 0.005 250);
+  --secondary: oklch(0.93 0.015 245);
+  --secondary-foreground: oklch(0.24 0.03 245);
+  --accent: oklch(0.94 0.025 210);
+  --accent-foreground: oklch(0.24 0.04 215);
+
+  /* Bordas e foco */
+  --border: oklch(0.89 0.01 245);
+  --input: oklch(0.58 0.02 245);
+  --ring: oklch(0.47 0.14 250);
+
+  /* Estados */
+  --destructive: oklch(0.52 0.19 25);
+  --destructive-foreground: oklch(0.985 0.005 25);
+  --destructive-soft: oklch(0.95 0.03 25);
+  --success: oklch(0.46 0.13 150);
+  --success-foreground: oklch(0.985 0.005 150);
+  --success-soft: oklch(0.95 0.03 150);
+  --warning: oklch(0.55 0.14 75);
+  --warning-foreground: oklch(0.18 0.03 75);
+  --warning-soft: oklch(0.96 0.04 80);
+  --info: oklch(0.48 0.13 230);
+  --info-foreground: oklch(0.985 0.005 230);
+  --info-soft: oklch(0.95 0.03 230);
+
+  /* Escala primária 50 a 950 (usada no construtor e em { token }) */
+  --primary-50: oklch(0.97 0.015 250);
+  --primary-100: oklch(0.93 0.035 250);
+  --primary-200: oklch(0.86 0.065 250);
+  --primary-300: oklch(0.76 0.1 250);
+  --primary-400: oklch(0.65 0.13 250);
+  --primary-500: oklch(0.55 0.15 250);
+  --primary-600: oklch(0.47 0.14 250);
+  --primary-700: oklch(0.39 0.12 250);
+  --primary-800: oklch(0.32 0.095 250);
+  --primary-900: oklch(0.26 0.075 250);
+  --primary-950: oklch(0.2 0.055 250);
+
+  /* Tipografia local (carregada via @fontsource ou brand/fontes/) */
+  --theme-font-heading: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  /* Forma */
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.16 0.018 245);
+  --foreground: oklch(0.95 0.008 245);
+  --card: oklch(0.2 0.02 245);
+  --card-foreground: oklch(0.95 0.008 245);
+  --popover: oklch(0.22 0.022 245);
+  --popover-foreground: oklch(0.95 0.008 245);
+  --muted: oklch(0.23 0.02 245);
+  --muted-foreground: oklch(0.74 0.015 245);
+
+  --primary: oklch(0.74 0.13 245);
+  --primary-foreground: oklch(0.16 0.025 245);
+  --secondary: oklch(0.26 0.025 245);
+  --secondary-foreground: oklch(0.94 0.01 245);
+  --accent: oklch(0.28 0.04 215);
+  --accent-foreground: oklch(0.94 0.015 210);
+
+  --border: oklch(0.3 0.02 245);
+  --input: oklch(0.56 0.025 245);
+  --ring: oklch(0.74 0.13 245);
+
+  --destructive: oklch(0.68 0.18 25);
+  --destructive-foreground: oklch(0.16 0.025 25);
+  --destructive-soft: oklch(0.26 0.06 25);
+  --success: oklch(0.72 0.14 150);
+  --success-foreground: oklch(0.16 0.025 150);
+  --success-soft: oklch(0.25 0.05 150);
+  --warning: oklch(0.78 0.14 80);
+  --warning-foreground: oklch(0.17 0.03 80);
+  --warning-soft: oklch(0.27 0.05 80);
+  --info: oklch(0.74 0.13 230);
+  --info-foreground: oklch(0.16 0.025 230);
+  --info-soft: oklch(0.25 0.05 230);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-primary-950: var(--primary-950);
+
+  --font-heading: var(--theme-font-heading);
+  --font-sans: var(--theme-font-sans);
+  --font-mono: var(--theme-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+@theme {
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-headline: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  --text-title: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-figure: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+
+  --container-max: 75rem;
+  --spacing-gutter: clamp(1rem, 3vw, 2rem);
+  --spacing-section: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  --shadow-card: none;
+  --shadow-elevated: 0 4px 16px -4px oklch(0.18 0.02 245 / 0.1);
+  --shadow-overlay: 0 12px 32px -8px oklch(0.18 0.02 245 / 0.22);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+}

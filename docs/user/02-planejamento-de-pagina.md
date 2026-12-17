@@ -2,9 +2,9 @@
 
 Descreva a página ao agente na conversa, com suas próprias palavras:
 você não precisa nomear um tipo de página nem conhecer o catálogo de
-especialistas. `astrofy-page-planner` examina a estrutura atual do site
-(rotas existentes, convenções já em uso) e escolhe qual das sete
-entrevistadoras especializadas conduz a conversa. Se o projeto ainda não
+especialistas. `astrofy-pages` examina a estrutura atual do site
+(rotas existentes, convenções já em uso) e escolhe qual dos sete
+roteiros de entrevista conduz a conversa. Se o projeto ainda não
 tiver os contratos básicos do Astrofy, o agente prepara isso primeiro,
 sem perguntar: esse é o mesmo encaminhamento automático descrito no
 capítulo 1.
@@ -19,15 +19,15 @@ coisa irrelevante para um tipo e deixando de perguntar o essencial para
 o outro. Por isso o Astrofy mantém uma entrevistadora por tipo, cada uma
 com as perguntas certas para aquele formato:
 
-| Tipo de página | Especialista | O que ela garante que não falte |
+| Tipo de página | Roteiro da `astrofy-pages` | O que ele garante que não falte |
 | --- | --- | --- |
-| Landing page de vendas | `astrofy-plan-sales-page` | Oferta, prova, preço, objeções, urgência |
-| Página de produto | `astrofy-plan-product-page` | Capacidades, casos de uso, integrações, prova |
-| Página de serviço | `astrofy-plan-service-page` | Escopo, entregas, processo, qualificação do cliente |
-| Página inicial | `astrofy-plan-homepage` | Públicos, destinos principais, proposta central |
-| Página Sobre | `astrofy-plan-about-page` | História verificável, retratos e nomes autorizados, princípios |
-| Página de contato | `astrofy-plan-contact-page` | Canais, campos mínimos, consentimento, prazo |
-| Página de preços | `astrofy-plan-pricing-page` | Planos, cobrança, comparação, limites |
+| Landing page de vendas | `tipo-vendas.md` | Oferta, prova, preço, objeções, urgência |
+| Página de produto | `tipo-produto.md` | Capacidades, casos de uso, integrações, prova |
+| Página de serviço | `tipo-servico.md` | Escopo, entregas, processo, qualificação do cliente |
+| Página inicial | `tipo-home.md` | Públicos, destinos principais, proposta central |
+| Página Sobre | `tipo-sobre.md` | História verificável, retratos e nomes autorizados, princípios |
+| Página de contato | `tipo-contato.md` | Canais, campos mínimos, consentimento, prazo |
+| Página de preços | `tipo-precos.md` | Planos, cobrança, comparação, limites |
 
 Todas as sete entregam o mesmo formato de saída (`page-spec.json`
 validado pelo mesmo schema), então o restante do percurso (plano
@@ -75,7 +75,7 @@ no mesmo diretório.
 A implementação ainda não começa neste ponto. Nenhum componente é criado,
 nenhuma rota existe no projeto, nenhum commit é sugerido. Primeiro você
 revisa `page.md` e aprova a especificação: só essa aprovação explícita
-libera `astrofy-implementation-planner` para o capítulo 4. Separar essas
+libera `astrofy-tasks` para o capítulo 4. Separar essas
 duas aprovações (conteúdo, depois plano técnico) é o que permite ajustar
 um texto sem reabrir uma tarefa técnica já concluída. O inverso também vale.
 
@@ -85,4 +85,4 @@ um texto sem reabrir uma tarefa técnica já concluída. O inverso também vale.
 | --- | --- |
 | Natureza | Normativo |
 | Escopo | Seleção do tipo e definição da página |
-| Autoridade | `astrofy-page-planner` e especialistas de página |
+| Autoridade | `astrofy-pages` e seus roteiros por tipo |

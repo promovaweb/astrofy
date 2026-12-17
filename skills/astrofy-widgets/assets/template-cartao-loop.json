@@ -1,0 +1,84 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/template.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "template-cartao-artigo",
+  "version": "1.0.0",
+  "name": "Cartão de artigo",
+  "description": "Cartão repetido pelo widget Loop para cada artigo: capa, data, título com link e resumo.",
+  "category": "blog",
+  "origin": {
+    "source": "site"
+  },
+  "kind": "loop-card",
+  "global": true,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "cartao-artigo-raiz",
+      "layout": {
+        "kind": "column",
+        "htmlTag": "article",
+        "desktop": {
+          "gap": { "token": "--spacing-3" }
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": { "token": "--color-card" },
+          "borderRadius": { "token": "--radius-xl" },
+          "padding": {
+            "top": { "token": "--spacing-4" },
+            "right": { "token": "--spacing-4" },
+            "bottom": { "token": "--spacing-6" },
+            "left": { "token": "--spacing-4" }
+          }
+        }
+      },
+      "motion": {
+        "hover": { "effect": "lift", "durationMs": 150 },
+        "reducedMotion": "reduced"
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "cartao-artigo-capa",
+          "widget": { "id": "image", "version": "1.0.0" },
+          "props": { "ratio": "16-9", "rounded": "xl", "loading": "lazy" },
+          "bindings": {
+            "src": { "source": "item", "field": "data.image" },
+            "alt": { "source": "item", "field": "data.imageAlt" }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "cartao-artigo-data",
+          "widget": { "id": "date", "version": "1.0.0" },
+          "props": { "format": "date-short" },
+          "bindings": {
+            "value": { "source": "item", "field": "data.pubDate" }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "cartao-artigo-titulo",
+          "widget": { "id": "heading", "version": "1.0.0" },
+          "props": { "level": 3, "size": "md" },
+          "bindings": {
+            "text": { "source": "item", "field": "data.title" },
+            "href": { "source": "item", "field": "url" }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "cartao-artigo-resumo",
+          "widget": { "id": "text", "version": "1.0.0" },
+          "props": { "size": "sm", "lines": 3 },
+          "bindings": {
+            "text": { "source": "item", "field": "data.description" }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Todo widget daqui precisa de `capabilities.loopCard: true` no registro. O nível do título (3) supõe que a seção do Loop já tem um título de nível 2."
+}

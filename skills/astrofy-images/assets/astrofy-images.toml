@@ -1,0 +1,113 @@
+# Modelo de astrofy.toml com a política de imagens completa (itens 48, 49 e 121).
+# O foco é a seção [images]; as demais seções trazem o mínimo para o arquivo
+# validar contra o contrato astrofy-toml. Nenhuma chave de API entra aqui:
+# Unsplash e geração por IA guardam a chave cifrada na suíte.
+
+contractVersion = "1.0.0"
+
+[site]
+id = "site-exemplo"
+name = "Site Exemplo"
+domain = "exemplo.com"
+url = "https://exemplo.com"
+defaultLocale = "pt-BR"
+locales = ["pt-BR"]
+trailingSlash = "always"
+
+[paths]
+specs = "specs"
+content = "src/content"
+design = "DESIGN.md"
+brand = "brand"
+imagesManifest = ".astrofy/images.json"
+
+[cloudflare]
+d1Database = "site-exemplo"
+r2Bucket = "site-exemplo-media"
+r2PublicUrl = "https://media.exemplo.com"
+
+[cloudflare.hosting]
+provider = "cloudflare-workers"
+projectName = "site-exemplo"
+productionBranch = "main"
+
+[images]
+originals = "r2"
+variants = "both"
+
+[images.profiles.hero]
+widths = [768, 1280, 1920]
+formats = ["avif", "webp"]
+quality = 80
+aspectRatio = "16:9"
+maxBytes = 200000
+fit = "cover"
+
+[images.profiles.card]
+widths = [480, 800]
+formats = ["avif", "webp"]
+quality = 80
+aspectRatio = "4:3"
+maxBytes = 120000
+fit = "cover"
+
+[images.profiles.thumb]
+widths = [320, 640]
+formats = ["avif", "webp"]
+quality = 78
+aspectRatio = "16:9"
+maxBytes = 75000
+fit = "cover"
+
+[images.profiles.avatar]
+widths = [160]
+formats = ["avif", "webp"]
+quality = 80
+aspectRatio = "1:1"
+maxBytes = 30000
+fit = "cover"
+
+[images.profiles.og]
+widths = [1200]
+formats = ["webp"]
+quality = 85
+aspectRatio = "1200:630"
+maxBytes = 180000
+fit = "cover"
+
+[images.profiles.capture]
+widths = [1280, 1920]
+formats = ["avif", "webp"]
+quality = 84
+aspectRatio = "auto"
+maxBytes = 250000
+fit = "inside"
+
+[preferences]
+landingNavigation = "focus"
+approvalRoles = ["owner"]
+
+[integrations.dataforseo]
+enabled = false
+
+[integrations.pagespeed]
+enabled = true
+strategy = "both"
+
+[integrations.composio]
+enabled = false
+
+[integrations.ga4]
+enabled = false
+
+[integrations.resend]
+enabled = false
+
+[integrations.turnstile]
+enabled = false
+
+[integrations.unsplash]
+enabled = true
+
+[integrations.aiImages]
+enabled = false

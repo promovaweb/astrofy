@@ -1,0 +1,57 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/structured-data.schema.json",
+  "contractVersion": "1.0.0",
+  "collection": "docs",
+  "route": "/docs/[...id]/",
+  "nodes": [
+    {
+      "id": "documento",
+      "type": "Article",
+      "properties": {
+        "headline": {
+          "source": "entry",
+          "field": "data.title"
+        },
+        "description": {
+          "source": "entry",
+          "field": "data.description"
+        },
+        "datePublished": {
+          "source": "entry",
+          "field": "data.pubDate"
+        },
+        "articleSection": {
+          "source": "entry",
+          "field": "data.section"
+        },
+        "url": {
+          "source": "computed",
+          "value": "canonicalUrl"
+        },
+        "mainEntityOfPage": {
+          "source": "computed",
+          "value": "canonicalUrl"
+        },
+        "inLanguage": {
+          "source": "computed",
+          "value": "locale"
+        },
+        "publisher": {
+          "source": "site",
+          "field": "organization"
+        }
+      }
+    },
+    {
+      "id": "trilha",
+      "type": "BreadcrumbList",
+      "properties": {
+        "itemListElement": {
+          "source": "computed",
+          "value": "breadcrumb"
+        }
+      }
+    }
+  ],
+  "notes": "Todo guia da coleção docs gera Article e BreadcrumbList, cobrindo seo.<idioma>.structuredDataTypes da PAGESPEC /docs/[...id]/."
+}

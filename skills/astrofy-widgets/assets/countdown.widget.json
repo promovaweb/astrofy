@@ -1,0 +1,93 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "countdown",
+  "version": "1.0.0",
+  "name": "Contagem regressiva",
+  "description": "Ilha React que mostra dias, horas e minutos até o fim de uma inscrição, com o prazo vindo do conteúdo.",
+  "icon": "timer",
+  "category": "marketing",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/widgets/Countdown.tsx",
+    "runtime": "react-island",
+    "hydration": "visible"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": false,
+    "special": "none",
+    "interactiveIsland": true
+  },
+  "props": {
+    "content": {
+      "endsAt": {
+        "type": "date",
+        "label": "Prazo",
+        "help": "Data e hora do fim, com fuso, como 2027-03-10T23:59:00-03:00.",
+        "required": true
+      },
+      "label": {
+        "type": "short-text",
+        "label": "Legenda",
+        "help": "Texto antes da contagem, como Inscrições até.",
+        "required": true
+      },
+      "endedLabel": {
+        "type": "short-text",
+        "label": "Texto depois do prazo",
+        "help": "Texto mostrado quando o prazo passou.",
+        "required": true
+      }
+    },
+    "style": {
+      "size": {
+        "type": "keyword",
+        "label": "Tamanho",
+        "required": false,
+        "default": "md",
+        "options": ["sm", "md", "lg"]
+      },
+      "showSeconds": {
+        "type": "boolean",
+        "label": "Mostrar segundos",
+        "help": "Desligado por padrão: segundos mudando chamam atenção demais.",
+        "required": false,
+        "default": false
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "em-andamento",
+      "name": "Inscrição aberta",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "size": "md"
+      },
+      "content": {
+        "endsAt": "2099-01-01T23:59:00-03:00",
+        "label": "Inscrições até",
+        "endedLabel": "Inscrições encerradas"
+      }
+    },
+    {
+      "id": "encerrada-mobile",
+      "name": "Prazo encerrado no celular",
+      "state": "empty",
+      "device": "mobile",
+      "props": {
+        "size": "sm"
+      },
+      "content": {
+        "endsAt": "2000-01-01T23:59:00-03:00",
+        "label": "Inscrições até",
+        "endedLabel": "Inscrições encerradas"
+      }
+    }
+  ],
+  "notes": "O HTML do servidor já traz a data por extenso; a ilha só troca pela contagem depois de hidratar. Com movimento reduzido, os números mudam sem animação."
+}

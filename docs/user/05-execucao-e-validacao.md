@@ -5,25 +5,23 @@ executa, uma tarefa por vez, as skills que se aplicam ao escopo aprovado:
 ele não dispara todas de uma vez nem decide sozinho pular uma etapa
 prevista na tarefa. Uma sequência possível de aplicação usa:
 
-1. `astrofy-architecture`, `astrofy-routing` e `astrofy-config` para a
-   base: rota, estrutura de pastas e configuração pública.
-2. `astrofy-components`, `astrofy-sections` e `astrofy-page-design` para
-   a interface: o que a página mostra e a ordem das seções.
-3. `astrofy-images`, `astrofy-forms` ou `astrofy-react` conforme a
-   página exigir: mídia, formulário ou interação que precise de
-   hidratação.
-4. `astrofy-accessibility`, `astrofy-seo`, `astrofy-open-graph` e
-   `astrofy-structured-data` para qualidade pública: o que torna a
-   página utilizável e descobrível, não só visualmente correta.
-5. `astrofy-editorial-review` quando uma tarefa criar ou alterar texto
-   visível. Essa skill pode auditar sem editar, ou corrigir a copy
-   dentro do escopo aprovado na entrevista: ela não tem autorização
+1. `astrofy-setup` para a base: rota, estrutura de pastas e
+   configuração pública.
+2. `astrofy-layout` e `astrofy-widgets` para a interface: o que a
+   página mostra e a ordem das seções, com formulário e ilhas React
+   quando a página exigir.
+3. `astrofy-images` para a mídia: perfil, `alt` e Open Graph.
+4. `astrofy-accessibility`, `astrofy-seo` e `astrofy-structured-data`
+   para qualidade pública: o que torna a página utilizável e
+   descobrível, não só visualmente correta.
+5. `astrofy-content` quando uma tarefa criar ou alterar texto
+   visível. A revisão editorial pode auditar sem editar, ou corrigir a
+   copy dentro do escopo aprovado na entrevista: ela não tem autorização
    para mudar o que foi decidido no capítulo 3, só para corrigir
    linguagem, voz e alegações dentro desse limite.
-6. `astrofy-testing`, `astrofy-documentation` e `astrofy-checkup` para
-   fechar o trabalho: confirmar que o comportamento esperado está
-   coberto por teste e que a documentação do projeto reflete o que
-   mudou.
+6. `astrofy-quality` para fechar o trabalho: portão de qualidade,
+   comportamento coberto por teste e documentação do projeto refletindo
+   o que mudou.
 
 Essa ordem não é arbitrária: cada camada depende da anterior existir
 primeiro. Revisar acessibilidade antes de a interface existir, ou

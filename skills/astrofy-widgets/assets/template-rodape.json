@@ -1,0 +1,120 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/template.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "footer-site-principal",
+  "version": "1.0.0",
+  "name": "Rodapé principal",
+  "description": "Grupos de links, logo e linha legal no site inteiro, menos nas landings e na área de documentação, que têm rodapé próprio.",
+  "category": "footer",
+  "origin": {
+    "source": "site"
+  },
+  "kind": "footer",
+  "global": true,
+  "displayConditions": {
+    "priority": 10,
+    "include": [
+      { "type": "entire-site" }
+    ],
+    "exclude": [
+      { "type": "landings" },
+      { "type": "route-prefix", "prefix": "/docs/*" }
+    ]
+  },
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "rodape-raiz",
+      "name": "Rodapé",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "footer",
+        "desktop": {
+          "gap": { "token": "--spacing-10" }
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": { "token": "--color-muted" },
+          "color": { "token": "--color-muted-foreground" },
+          "padding": {
+            "top": { "token": "--spacing-16" },
+            "bottom": { "token": "--spacing-10" }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "rodape-grupos",
+          "name": "Grupos de links",
+          "layout": {
+            "kind": "grid",
+            "htmlTag": "nav",
+            "desktop": {
+              "columns": 4,
+              "gap": { "token": "--spacing-8" }
+            },
+            "tablet": {
+              "columns": 2
+            },
+            "mobile": {
+              "columns": 1,
+              "gap": { "token": "--spacing-6" }
+            }
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "rodape-logo",
+              "widget": { "id": "site-logo", "version": "1.0.0" },
+              "props": { "variant": "mono" },
+              "bindings": {
+                "href": { "source": "shared", "ref": "navegacao-rodape", "path": "logo.href" },
+                "label": { "source": "shared", "ref": "navegacao-rodape", "path": "logo.label" }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "rodape-produto",
+              "widget": { "id": "icon-link-list", "version": "1.0.0" },
+              "bindings": {
+                "label": { "source": "shared", "ref": "navegacao-rodape", "path": "groups.0.label" },
+                "items": { "source": "shared", "ref": "navegacao-rodape", "path": "groups.0.items" }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "rodape-empresa",
+              "widget": { "id": "icon-link-list", "version": "1.0.0" },
+              "bindings": {
+                "label": { "source": "shared", "ref": "navegacao-rodape", "path": "groups.1.label" },
+                "items": { "source": "shared", "ref": "navegacao-rodape", "path": "groups.1.items" }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "rodape-legal",
+              "widget": { "id": "icon-link-list", "version": "1.0.0" },
+              "bindings": {
+                "label": { "source": "shared", "ref": "navegacao-rodape", "path": "groups.2.label" },
+                "items": { "source": "shared", "ref": "navegacao-rodape", "path": "groups.2.items" }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "rodape-linha-legal",
+          "widget": { "id": "text", "version": "1.0.0" },
+          "props": { "size": "sm" },
+          "bindings": {
+            "text": { "source": "shared", "ref": "navegacao-rodape", "path": "legal" }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Razão social, CNPJ e endereço ficam em `legal` do item compartilhado, com fonte em `copy/institucional.md`. Grupo vazio não é renderizado."
+}

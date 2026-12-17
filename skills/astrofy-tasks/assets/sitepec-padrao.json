@@ -1,0 +1,44 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0001",
+  "slug": "pagina-precos-nova",
+  "title": "Criar página de preços em /precos/",
+  "summary": "Publicar a página permanente de planos e preços em /precos/ com conteúdo JSON em pt-BR, layout validado e dados estruturados.",
+  "status": "draft",
+  "priority": "medium",
+  "tags": ["precos", "pagina"],
+  "createdAt": "2026-12-17T09:00:00-03:00",
+  "updatedAt": "2026-12-17T09:00:00-03:00",
+  "scope": {
+    "workTypes": ["page", "content", "design"],
+    "pageRoutes": ["/precos/"],
+    "files": [
+      "specs/pages/precos.json",
+      "src/content/pages/precos.pt-BR.json",
+      "src/content/pages/precos.layout.json"
+    ]
+  },
+  "checklist": [
+    {
+      "id": "pg01",
+      "text": "Definir specs/pages/precos.json via entrevista com astrofy-pages",
+      "status": "pending"
+    },
+    {
+      "id": "ct01",
+      "text": "Escrever src/content/pages/precos.pt-BR.json ligado aos planos compartilhados",
+      "status": "pending"
+    },
+    {
+      "id": "ly01",
+      "text": "Montar src/content/pages/precos.layout.json com todas as seções obrigatórias",
+      "status": "pending"
+    },
+    {
+      "id": "qg01",
+      "text": "Validar contratos, links internos, acessibilidade e npx astro check com 0 errors",
+      "status": "pending"
+    }
+  ]
+}

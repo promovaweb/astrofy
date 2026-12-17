@@ -1,7 +1,7 @@
 # Plano de implementação
 
 Depois da aprovação da página (capítulo 3), o agente chama
-`astrofy-implementation-planner`. Essa skill relê o projeto (rotas
+`astrofy-tasks`. Essa skill relê o projeto (rotas
 existentes, componentes disponíveis, configuração atual) e relaciona
 cada área da especificação aprovada com o trabalho técnico real
 necessário para publicá-la. Ela produz trabalho, não conteúdo: nenhuma
@@ -56,11 +56,11 @@ Cada uma vira um diretório próprio em `.sitespec/<id>-<slug>-<task>/`,
 por exemplo `.sitespec/0007-atlas-route/`. A dependência entre elas é
 real, não decorativa: `content` só perde a entrada em `blockedBy` depois
 que `route` chega a `status: done`; `check` só depois de `content`.
-`astrofy-implementation-planner` pode acrescentar tarefas além dessas
+`astrofy-tasks` pode acrescentar tarefas além dessas
 três quando a página for grande o suficiente para exigir mais
 decomposição, mantendo o mesmo `page` e um `task` próprio, que não
 colida com `route`, `content` ou `check` (veja
-`skills/astrofy-implementation-planner/references/technical.md` para as
+`skills/astrofy-tasks/references/criar-e-planejar.md` para as
 orientações sobre dividir o trabalho em mais tarefas).
 
 ```bash
@@ -108,4 +108,4 @@ ou qualquer alteração fora do que está descrito nas tarefas.
 | --- | --- |
 | Natureza | Normativo |
 | Escopo | Conversão da página aprovada em trabalho técnico |
-| Autoridade | `astrofy-implementation-planner` e o contrato de sitespec |
+| Autoridade | `astrofy-tasks` e o contrato de sitespec |

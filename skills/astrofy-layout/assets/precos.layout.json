@@ -1,0 +1,444 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/precos/",
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "hero",
+      "name": "Abertura",
+      "sectionType": "hero",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "align": "center",
+          "gap": {
+            "token": "--spacing-6"
+          }
+        },
+        "mobile": {
+          "align": "start",
+          "gap": {
+            "token": "--spacing-4"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          },
+          "textAlign": "center"
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-12"
+            },
+            "bottom": {
+              "token": "--spacing-10"
+            }
+          },
+          "textAlign": "start"
+        }
+      },
+      "motion": {
+        "entrance": {
+          "effect": "fade-up",
+          "durationMs": 500,
+          "staggerMs": 80
+        },
+        "reducedMotion": "static"
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "hero-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 1,
+            "size": "display"
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "hero.title"
+            }
+          },
+          "style": {
+            "mobile": {
+              "fontSize": {
+                "value": "clamp(2rem, 8vw, 2.5rem)"
+              }
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "hero-lead",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "props": {
+            "size": "lg"
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "hero.lead"
+            }
+          },
+          "style": {
+            "desktop": {
+              "maxWidth": {
+                "value": "40rem"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "planos",
+      "name": "Planos",
+      "htmlId": "planos",
+      "sectionType": "pricing",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-10"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "padding": {
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "planos-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 2
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "pricing.title"
+            }
+          }
+        },
+        {
+          "nodeType": "container",
+          "id": "planos-grade",
+          "name": "Grade dos cartões",
+          "layout": {
+            "kind": "grid",
+            "desktop": {
+              "columns": 2,
+              "gap": {
+                "token": "--spacing-8"
+              },
+              "align": "stretch"
+            },
+            "mobile": {
+              "columns": 1,
+              "gap": {
+                "token": "--spacing-6"
+              }
+            }
+          },
+          "motion": {
+            "entrance": {
+              "effect": "fade-up",
+              "durationMs": 500,
+              "staggerMs": 120
+            },
+            "reducedMotion": "static"
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "plano-inicial",
+              "widget": {
+                "id": "price-card",
+                "version": "1.0.0"
+              },
+              "props": {
+                "tone": "default",
+                "showFeatures": true
+              },
+              "bindings": {
+                "plan": {
+                  "source": "shared",
+                  "ref": "plano-inicial"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "plano-equipe",
+              "widget": {
+                "id": "price-card",
+                "version": "1.0.0"
+              },
+              "props": {
+                "tone": "featured",
+                "showFeatures": true
+              },
+              "bindings": {
+                "plan": {
+                  "source": "shared",
+                  "ref": "plano-equipe"
+                },
+                "badge": {
+                  "source": "content",
+                  "path": "pricing.badge"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodeType": "widget",
+          "id": "planos-nota",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "props": {
+            "size": "sm",
+            "icon": "info"
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "pricing.note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "clientes",
+      "name": "Faixa de clientes",
+      "layout": {
+        "kind": "row",
+        "contentWidth": "full",
+        "htmlTag": "div",
+        "desktop": {
+          "justify": "center"
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": {
+            "token": "--color-muted"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-8"
+            },
+            "bottom": {
+              "token": "--spacing-8"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "clientes-faixa",
+          "widget": {
+            "id": "marquee",
+            "version": "1.0.0"
+          },
+          "props": {
+            "rows": 1
+          },
+          "bindings": {
+            "label": {
+              "source": "content",
+              "path": "logos.label"
+            },
+            "items": {
+              "source": "content",
+              "path": "logos.items"
+            }
+          },
+          "motion": {
+            "loop": {
+              "effect": "marquee",
+              "durationMs": 40000,
+              "direction": "left",
+              "pauseOnHover": true,
+              "pauseControl": true
+            },
+            "reducedMotion": "static"
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "faq",
+      "name": "Perguntas",
+      "htmlId": "perguntas",
+      "sectionType": "faq",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-8"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "maxWidth": {
+            "value": "48rem"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-24"
+            },
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "motion": {
+        "entrance": {
+          "effect": "fade",
+          "durationMs": 400
+        },
+        "reducedMotion": "static"
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "faq-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 2
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "faq.title"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "faq-lista",
+          "widget": {
+            "id": "faq-list",
+            "version": "1.0.0"
+          },
+          "props": {
+            "openFirst": true
+          },
+          "bindings": {
+            "items": {
+              "source": "shared",
+              "ref": "faq-precos",
+              "path": "items"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "chamada-final",
+      "name": "Chamada final",
+      "sectionType": "cta",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "align": "stretch"
+        }
+      },
+      "style": {
+        "desktop": {
+          "padding": {
+            "bottom": {
+              "token": "--spacing-24"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "bottom": {
+              "value": "0"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "template",
+          "id": "chamada-final-bloco",
+          "name": "Bloco global de chamada",
+          "template": {
+            "id": "template-bloco-cta"
+          },
+          "contentBase": "cta"
+        }
+      ]
+    }
+  ],
+  "notes": "Modelo da skill astrofy-layout para a PAGESPEC de exemplo `/precos/`. Os preços vêm dos itens `plano-inicial` e `plano-equipe` da biblioteca compartilhada; a seção opcional `comparison` não foi montada."
+}

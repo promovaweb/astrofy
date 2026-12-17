@@ -1,0 +1,94 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/pagespec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/blog/[...id]/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "pageType": "collection-template",
+  "collection": {
+    "name": "blog",
+    "kind": "posts",
+    "contentFormat": "markdown",
+    "notes": "Artigos em Markdown na coleção blog; o corpo entra como widget no layout."
+  },
+  "templates": {
+    "headerId": "header-site-principal",
+    "footerId": "footer-site-principal",
+    "pageTemplateId": "template-blog-post"
+  },
+  "expectedSections": [
+    {
+      "sectionType": "hero",
+      "required": true,
+      "purpose": "Exibir título, autoria, data, tempo de leitura e capa do artigo."
+    },
+    {
+      "sectionType": "article-body",
+      "required": true,
+      "purpose": "Renderizar índice e corpo em Markdown do artigo."
+    },
+    {
+      "sectionType": "author",
+      "required": true,
+      "purpose": "Apresentar quem escreveu o artigo."
+    },
+    {
+      "sectionType": "related",
+      "required": false,
+      "purpose": "Listar artigos relacionados da mesma coleção."
+    },
+    {
+      "sectionType": "cta",
+      "required": true,
+      "purpose": "Convidar para o próximo passo após a leitura."
+    }
+  ],
+  "migration": {
+    "status": "native"
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/blog/[...id].pt-BR.json"
+    },
+    "layout": "src/content/pages/blog/[...id].layout.json"
+  },
+  "design": {
+    "rules": ["blog.readable-measure"],
+    "mood": "Editorial e confortável para leitura longa.",
+    "motion": {
+      "level": "subtle",
+      "reducedMotion": "static"
+    },
+    "references": [],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {
+          "query": "artigos técnicos exemplo",
+          "priority": "primary"
+        }
+      ],
+      "searchIntent": "informational",
+      "canonicalPattern": "https://exemplo.com.br/blog/[...id]/",
+      "indexable": true,
+      "structuredDataTypes": ["BlogPosting", "Person", "BreadcrumbList"],
+      "internalLinks": [
+        {
+          "route": "/blog/",
+          "direction": "outbound",
+          "anchorHint": "Voltar ao blog"
+        }
+      ]
+    }
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "history": {
+    "createdAt": "2026-12-17T09:10:00-03:00",
+    "updatedAt": "2026-12-17T09:10:00-03:00"
+  }
+}

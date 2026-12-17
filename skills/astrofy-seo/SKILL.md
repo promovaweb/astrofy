@@ -1,56 +1,117 @@
 ---
 name: astrofy-seo
-description:
-  Verifica SEO no HTML renderizado de projetos Astro, relacionando metadados,
-  canônicas e indexação às rotas e ao ambiente.
+description: Conduz SEO de página e de site inteiro no Astrofy 1.0 sem SEOSPEC. Mantém o bloco seo por idioma na PAGESPEC e na LANDINGSPEC (consultas-alvo, intenção de busca, canonical ou canonicalPattern, indexable, structuredDataTypes e internalLinks), executa tarefas de site inteiro via SITEPEC (sitemap, robots.txt, _redirects, migração, lotes e medição pelo bloco measurement), e cobre GEO (HTML sem JS, llms.txt e llms-full.txt), links internos, autoridade, presença local, internacional (hreflang) e comércio ou ofertas. Use ao planejar, revisar, migrar ou corrigir SEO e descoberta por IA num site Astro com Astrofy.
 ---
 
-# Verificar SEO
+# Astrofy seo
 
-## Entradas
+Dona do SEO de página, do SEO técnico de site inteiro e da descoberta por IA
+(GEO) no Astrofy 1.0. No 1.0 não existe SEOSPEC: o estado de SEO de cada rota
+mora no bloco `seo` da PAGESPEC ou da LANDINGSPEC, `title` e `description`
+moram no conteúdo por idioma, o trabalho de site inteiro entra como SITEPEC e
+a medição de efeito usa o bloco `measurement` da própria SITEPEC.
 
-Leia HTML atual, domínio de produção, política de staging, sitemap e robots. Use
-os caminhos definidos em `.astrofy/config/paths.json` quando diferirem dos
-exemplos. Confira a versão instalada no lockfile e em node_modules antes de
-aplicar APIs da documentação online.
+## Leitura prévia
 
-## Execução
+Leia só o que a etapa pede:
 
-Compare tags renderizadas por rota, inclusive paginação. Registre origem de cada
-canonical e regra de indexação do ambiente.
+| Etapa ou tema | Referência |
+| --- | --- |
+| Conferir o Studio (procedimento único) | `../astrofy/references/studio.md` |
+| Validar sem o Studio | `../astrofy/references/validacao.md` |
+| Bloco `seo` da spec, intenção, consultas e HTML | [references/seo-da-pagina.md](references/seo-da-pagina.md) |
+| Site inteiro, sitemap, robots, `_redirects`, migração e medição | [references/seo-do-site-e-migracao.md](references/seo-do-site-e-migracao.md) |
+| Descoberta por IA (GEO), `llms.txt` e `llms-full.txt` | [references/geo-e-llms.md](references/geo-e-llms.md) |
+| Links internos, fragmentos e autoridade/concorrência | [references/links-internos-e-autoridade.md](references/links-internos-e-autoridade.md) |
+| Presença local, sites multilíngues (`hreflang`) e comércio/ofertas | [references/local-internacional-e-ecommerce.md](references/local-internacional-e-ecommerce.md) |
 
-Leia títulos, descrições e canônicas no HTML final. Compare rotas elegíveis com
-sitemap e robots. Revise staging separadamente da produção. Confira arquivos
-paginados e overrides documentados.
+Modelo validado em `assets/`:
+[sitepec-seo-migracao.json](assets/sitepec-seo-migracao.json).
 
-### Sequência específica
+## Regras
 
-1. Gere HTML de rota comum, artigo, arquivo, 404 e staging.
-2. Compare title, description, canonical, robots e sitemap com a política local.
-3. Centralize tags em layout ou componente de metadados.
-4. Teste subdiretório base, paginação e URL absoluta.
-5. Confira status, redirects e headers do host, incluindo X-Robots-Tag e Link.
-   Distinga instrução de rastreamento de instrução de indexação.
-6. Compare sitemap com rotas SSR elegíveis que o build não enumera. Registre
-   exclusões e a fonte de URLs adicionais, sem tratar presença no XML como
-   comprovação de indexação.
+1. **Studio conferido antes.** Rode `../astrofy/references/studio.md` antes de
+   gravar qualquer arquivo. Com o Studio, valide com `astrofy check`. Sem ele,
+   valide specs e tarefas com `../astrofy/scripts/validar-contrato.mjs`.
+2. **Sem SEOSPEC.** Nunca crie arquivos de SEOSPEC. O estado de SEO da rota
+   fica em `seo.<idioma>` na PAGESPEC ou na LANDINGSPEC; mudanças de site
+   inteiro e experimentos medidos ficam numa SITEPEC em `specs/tasks/` com
+   bloco `measurement` quando houver efeito a acompanhar.
+3. **Separação de responsabilidades.** `targetQueries`, `searchIntent`,
+   `canonical` (ou `canonicalPattern`), `indexable`, `structuredDataTypes` e
+   `internalLinks` ficam na spec. `title` e `description` ficam no JSON de
+   conteúdo por idioma (ou no frontmatter de coleções). Regras de JSON-LD ficam
+   com `astrofy-structured-data`; métricas de desempenho pós-deploy ficam com
+   `astrofy-performance`; consultas ao D1 e DataForSEO ficam com `astrofy-data`.
+4. **Rastreamento x indexação.** Distinga diretivas de `robots.txt`
+   (rastreamento) de meta `robots` e header `X-Robots-Tag` (indexação). Nunca
+   remova `noindex` intencional de ambiente de staging nem use `noindex` para
+   esconder página rasa em produção quando ela deve ganhar conteúdo ou ser
+   fundida com 301.
+5. **Redirects limpos.** Página transferida recebe HTTP 301 para o destino
+   equivalente (preservando âncora quando fundida); remoção sem substituta
+   recebe HTTP 410; mudança temporária recebe HTTP 302. Zero cadeias e zero
+   ciclos.
+6. **Sem garantias externas.** Relate o que foi observado no HTML, nos headers,
+   nos arquivos e nas consultas datadas. Nunca prometa posição em buscador nem
+   citação por sistemas de IA.
 
-### Alteração de implementação existente
+## Passos
 
-Preserve overrides autorizados e URLs publicadas. Corrija duplicação no layout
-responsável em vez de acrescentar outra tag na página.
+### 1. Conferir o Studio e delimitar o escopo
 
-## Verificação
+Siga `../astrofy/references/studio.md`. Leia `astrofy.toml` (`site.url`,
+`site.defaultLocale`, `site.locales`), a SITEPEC ativa (ou abra uma pela
+`astrofy-tasks` com `workTypes` contendo `"site-seo"` quando for trabalho de
+site inteiro) e as specs das rotas afetadas.
 
-Duas tags canonical na mesma página devem ser detectadas. Um staging
-intencionalmente noindex não deve receber index por correção automática.
+### 2. Alinhar o bloco `seo` da página e a arquitetura de consultas
 
-Cada diagnóstico identifica rota e tag. Indexação e canônica correspondem à
-política do ambiente.
+Siga [references/seo-da-pagina.md](references/seo-da-pagina.md):
 
-```bash
-astrofy check --category seo
-```
+- Defina ou revise `seo.<idioma>` na PAGESPEC ou na LANDINGSPEC: consultas-alvo
+  (`primary` e `secondary`), `searchIntent`, `canonical` (ou `canonicalPattern`
+  em modelo de coleção), `indexable`, `structuredDataTypes` e `internalLinks`.
+- Verifique concorrência interna entre rotas que tentam responder à mesma
+  consulta e recomende revisão, fusão com 301 ou criação com justificativa.
+- Confira no HTML gerado que há uma única tag `canonical`, `title`,
+  `description` e diretivas de indexação coerentes com o ambiente.
 
-Consulte [APIs e regras deste domínio](references/technical.md) antes da
-implementação e [cenários de validação](examples/cases.md) ao conferir a saída.
+### 3. Executar tarefas de site inteiro, redirects e migração
+
+Quando o trabalho atingir o site todo, siga
+[references/seo-do-site-e-migracao.md](references/seo-do-site-e-migracao.md):
+
+- Confira `sitemap`, `robots.txt` e `_redirects` (incluindo fim de campanha de
+  LANDINGSPEC).
+- Em migrações ou reestruturações grandes, monte a tabela origem para destino,
+  teste os saltos após o deploy e registre o plano de reversão e a medição no
+  bloco `measurement` da SITEPEC.
+
+### 4. Revisar links internos, GEO e frentes especializadas
+
+Acione as referências conforme o pedido:
+
+- **Links internos e autoridade:**
+  [references/links-internos-e-autoridade.md](references/links-internos-e-autoridade.md).
+- **GEO, `llms.txt` e `llms-full.txt`:**
+  [references/geo-e-llms.md](references/geo-e-llms.md).
+- **Local, multilíngue (`hreflang`) e comércio/ofertas:**
+  [references/local-internacional-e-ecommerce.md](references/local-internacional-e-ecommerce.md).
+
+### 5. Validar e registrar
+
+- Valide cada PAGESPEC, LANDINGSPEC ou SITEPEC alterada com `astrofy check`
+  (com o Studio) ou com `../astrofy/scripts/validar-contrato.mjs` (sem ele).
+- Confira que `seo.<idioma>.structuredDataTypes` casa com o que
+  `astrofy-structured-data` gera para a rota ou coleção.
+- Quando houver `measurement` na SITEPEC, encaminhe a janela de acompanhamento
+  para `astrofy-tasks` e `astrofy-data`.
+
+## Saída
+
+O relato traz: a linha do Studio, a SITEPEC (se houver) e as specs alteradas,
+o resumo de `seo.<idioma>` por rota, alterações em sitemap/`robots.txt`/`_redirects`
+ou `llms*.txt`, links internos conferidos, resultado das validações de contrato
+e HTML, e o que ficou sem conferir (como inspeção de URL no Search Console ou
+headers de produção).

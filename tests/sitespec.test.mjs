@@ -16,7 +16,7 @@ summary: Botão primário abaixo do contraste minimo em tema claro.
 status: in_progress
 createdAt: 2026-10-12T14:00:00.000Z
 updatedAt: 2026-10-12T15:00:00.000Z
-primarySkill: astrofy-design-system
+primarySkill: astrofy-theme
 reviewSkills:
   - astrofy-accessibility
 relatedFiles:
@@ -35,7 +35,7 @@ O botão primário usa texto escuro sobre fundo claro demais.
 ## Checklist
 
 - [x] Medir o contraste atual \`#astrofy-accessibility\` {#a001}
-- [ ] Ajustar o token de cor do botão \`#astrofy-design-system\` {#a002}
+- [ ] Ajustar o token de cor do botão \`#astrofy-theme\` {#a002}
 - [ ] Sem skill própria {#a003}
 
 ## Notas
@@ -54,7 +54,7 @@ test('parseSitespec lê front matter, seções, ids e herda a skill principal em
   assert.deepEqual(spec.checklist.map(item => item.id), ['a001', 'a002', 'a003']);
   assert.deepEqual(spec.checklist.map(item => item.done), [true, false, false]);
   assert.equal(spec.checklist[0].skill, 'astrofy-accessibility');
-  assert.equal(spec.checklist[2].skill, 'astrofy-design-system');
+  assert.equal(spec.checklist[2].skill, 'astrofy-theme');
   assert.equal(spec.progress.done, 1);
   assert.equal(spec.progress.total, 3);
   assert.match(spec.notes, /relato direto/);
@@ -120,7 +120,7 @@ test('sitespecLine e sitespecDetail apresentam progresso, prioridade, ids e skil
   const spec = parseSitespec('0001-corrigir-contraste-botao', VALID);
   assert.equal(sitespecLine(spec), 'em andamento | alta | 0001-corrigir-contraste-botao | ███░░░░░ 1/3 | Corrigir contraste do botão primário');
   const detail = sitespecDetail({ ...spec, notes: 'Nota\x1b[2Jpreservada' });
-  for (const text of ['Progresso: ███░░░░░░░ 1/3 (33%)', 'Prioridade: alta', 'Estimativa: 30 min', 'Skill principal: astrofy-design-system', 'astrofy-accessibility', '[x] Medir o contraste atual', '[ ] Sem skill própria', '{#a003}']) {
+  for (const text of ['Progresso: ███░░░░░░░ 1/3 (33%)', 'Prioridade: alta', 'Estimativa: 30 min', 'Skill principal: astrofy-theme', 'astrofy-accessibility', '[x] Medir o contraste atual', '[ ] Sem skill própria', '{#a003}']) {
     assert.ok(detail.includes(text), text);
   }
   assert.ok(!detail.includes('\x1b'));

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/structured-data.schema.json",
+  "contractVersion": "1.0.0",
+  "collection": "eventos",
+  "route": "/eventos/[slug]/",
+  "nodes": [
+    {
+      "id": "evento",
+      "type": "Event",
+      "properties": {
+        "name": {
+          "source": "entry",
+          "field": "data.title"
+        },
+        "description": {
+          "source": "entry",
+          "field": "data.description"
+        },
+        "startDate": {
+          "source": "entry",
+          "field": "data.startDate"
+        },
+        "endDate": {
+          "source": "entry",
+          "field": "data.endDate"
+        },
+        "image": {
+          "source": "entry",
+          "field": "data.image"
+        },
+        "url": {
+          "source": "computed",
+          "value": "canonicalUrl"
+        },
+        "inLanguage": {
+          "source": "computed",
+          "value": "locale"
+        },
+        "organizer": {
+          "source": "site",
+          "field": "organization"
+        },
+        "location": {
+          "nodes": [
+            "local-online"
+          ]
+        },
+        "offers": {
+          "type": "Offer",
+          "properties": {
+            "url": {
+              "source": "entry",
+              "field": "data.registrationUrl"
+            },
+            "availability": {
+              "source": "fixed",
+              "value": "https://schema.org/InStock"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "local-online",
+      "type": "VirtualLocation",
+      "properties": {
+        "url": {
+          "source": "entry",
+          "field": "data.registrationUrl"
+        }
+      }
+    },
+    {
+      "id": "trilha",
+      "type": "BreadcrumbList",
+      "properties": {
+        "itemListElement": {
+          "source": "computed",
+          "value": "breadcrumb"
+        }
+      }
+    }
+  ],
+  "notes": "Todo item da coleção eventos gera Event, VirtualLocation e BreadcrumbList, cobrindo seo.<idioma>.structuredDataTypes da PAGESPEC /eventos/[slug]/."
+}

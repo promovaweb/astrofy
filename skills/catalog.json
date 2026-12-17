@@ -1,276 +1,111 @@
 {
   "schemaVersion": "1.0.0",
-  "version": "0.14.14",
+  "version": "0.15.0",
   "skills": [
     {
+      "name": "astrofy",
+      "title": "Astrofy",
+      "description": "Orquestradora do Astrofy 1.0 para sites Astro. Lê o pedido, confere se o Astrofy Studio está instalado, escolhe a skill da área (setup, tarefas, páginas, landings, conteúdo, copy, marca, design, tema, layout, widgets, coleções, SEO, dados estruturados, imagens, desempenho, acessibilidade, dados, qualidade, deploy) e encadeia as etapas até a entrega validada contra os contratos. Use quando a pessoa pedir qualquer trabalho num site Astro com Astrofy (astrofy.toml, specs/, PAGESPEC, LANDINGSPEC, SITEPEC, layout.json), citar Astrofy ou Astrofy Studio, ou pedir para começar um site Astro novo."
+    },
+    {
       "name": "astrofy-setup",
-      "title": "Iniciar projeto com Astrofy",
-      "description": "Inicia o trabalho em um projeto Astro, mapeia sua implementação e coordena as skills Astrofy para organizar, documentar e validar o projeto existente."
+      "title": "Astrofy setup",
+      "description": "Prepara um site Astro para o Astrofy 1.0. Cria um site novo pelo astrofy-starter-kit ou adota o Astrofy num site Astro que já existe, escreve o astrofy.toml validado pelo contrato com uma pergunta por vez, monta a estrutura de pastas (specs/, src/content/, DESIGN.md, brand/), cria o D1 e o R2 do site na conta Cloudflare do dono sem gravar segredo, define idiomas e rotas de base, e migra projetos do Astrofy 0.14 (.astrofy/, .sitespec/, VIEWSPEC.md). Use quando o site ainda não tem astrofy.toml, quando a pessoa pedir para começar, configurar ou migrar um site com Astrofy, ou para mudar idiomas, Cloudflare ou caminhos do astrofy.toml."
     },
     {
-      "name": "astrofy-page-planner",
-      "title": "Planejar página",
-      "description": "Conduz a definição modular de páginas para sites Astro, seleciona a entrevista adequada e registra conteúdo, áreas, mídia e ações antes da implementação."
+      "name": "astrofy-tasks",
+      "title": "Astrofy tasks",
+      "description": "Conduz a SITEPEC do Astrofy 1.0 de ponta a ponta em specs/tasks/<id>-<slug>.json. Cria a tarefa com id de quatro dígitos, escopo e checklist de ids estáveis, entrevista uma pergunta por vez só para o que faltar, respeita a fila única por site, trabalha na branch dedicada e no pull request do GitHub, marca a checklist item a item, acompanha o bloco measurement antes de fechar quando há efeito a medir, registra o resumo do portão de qualidade e encerra ou cancela a tarefa. Funciona com e sem o Astrofy Studio. Use para abrir, planejar, enfileirar, retomar, executar, medir ou encerrar qualquer tarefa num site Astro com Astrofy."
     },
     {
-      "name": "astrofy-implementation-planner",
-      "title": "Planejar implementação",
-      "description": "Converte uma especificação de página aprovada em tarefas técnicas retomáveis em .sitespec/, ligadas às skills, aos arquivos reais e às validações."
+      "name": "astrofy-pages",
+      "title": "Astrofy pages",
+      "description": "Cria e atualiza a PAGESPEC do Astrofy 1.0 em specs/pages/<rota>.json com entrevista uma pergunta por vez (três opções descritas, recomendada primeiro, resposta livre e gravação antes da próxima). Cobre página comum, home de portal e modelo de coleção com rota dinâmica, seções esperadas, intenção de design, SEO por idioma, modelos por condição de rota e migração de página .astro na primeira tarefa. Traz roteiros próprios para Home, Sobre, Contato, Preços, Produto, Vendas e Serviço. Não escreve conteúdo nem layout: entrega a spec validada e encaminha para astrofy-content e astrofy-layout. Use para planejar, reformular ou migrar qualquer página permanente num site Astro com Astrofy."
     },
     {
-      "name": "astrofy-plan-sales-page",
-      "title": "Definir página de vendas",
-      "description": "Entrevista a pessoa sobre oferta, preço, prova, objeções e conversão para definir landing pages de vendas sem inventar afirmações comerciais."
+      "name": "astrofy-landings",
+      "title": "Astrofy landings",
+      "description": "Cria e atualiza a LANDINGSPEC do Astrofy 1.0 em specs/landings/<rota>.json com entrevista uma pergunta por vez (três opções descritas, recomendada primeiro, resposta livre e gravação antes da próxima). Cobre oferta com fonte em copy/, tráfego com UTMs, uma conversão com evento e destino (formulário externo, clique externo, caixa de leads no D1), argumento (dor, promessa, prova, objeções), experimentos como antes e depois por período, sem A/B, fim de campanha com 301 ou 410, navegação focus ou full justificada e modelos por condição de rota. Não escreve copy nem layout: entrega a spec validada e encaminha para astrofy-copy, astrofy-content e astrofy-layout. Use para planejar, revisar, medir ou encerrar qualquer landing de campanha num site Astro com Astrofy."
     },
     {
-      "name": "astrofy-plan-product-page",
-      "title": "Definir página de produto",
-      "description": "Entrevista a pessoa sobre função, recursos, casos de uso, demonstração e contratação para definir páginas de SaaS, aplicativos, CLIs e ferramentas."
+      "name": "astrofy-content",
+      "title": "Astrofy content",
+      "description": "Escreve e mantém o conteúdo JSON do Astrofy 1.0 por idioma em src/content/pages/ e src/content/landings/ (title, description, textos, links e mídia de cada seção), a biblioteca compartilhada em src/content/shared/ (planos, preços, depoimentos, FAQ, CTA, autores, navegação, parceiros), o objeto de imagem com alt, a tradução a partir do idioma padrão, os status de publicação e a revisão editorial em modo auditoria ou edição. O conteúdo nunca leva nada visual: o layout liga a ele por caminho. Use para criar, migrar de .astro, traduzir, corrigir ou revisar o texto de qualquer página ou landing num site Astro com Astrofy."
     },
     {
-      "name": "astrofy-plan-service-page",
-      "title": "Definir página de serviço",
-      "description": "Entrevista a pessoa sobre escopo, entregas, processo, responsabilidades e contratação para definir páginas de serviços profissionais."
+      "name": "astrofy-copy",
+      "title": "Astrofy copy",
+      "description": "Escreve e reescreve a copy de páginas e landings do Astrofy 1.0 (title e description, título, subtítulo, seções, CTA e microcopy, mensagens de formulário, FAQ e provas) a partir do posicionamento e da oferta lidos da base de marca do site em brand/, da fonte da oferta em copy/ e do argumento da spec, na voz da marca, com escolha de ângulo, título e CTA uma pergunta por vez e uma passada anti-slop antes de entregar. Não grava o JSON: entrega a copy por chave para a astrofy-content gravar. Use quando a pessoa pedir para escrever, reescrever, posicionar, vender melhor ou tirar o tom genérico do texto de uma página ou landing num site Astro com Astrofy."
     },
     {
-      "name": "astrofy-plan-homepage",
-      "title": "Definir Home",
-      "description": "Entrevista a pessoa sobre papel do site, públicos, ofertas e destinos para definir uma Home que distribui o acesso sem duplicar páginas internas."
-    },
-    {
-      "name": "astrofy-plan-about-page",
-      "title": "Definir página Sobre",
-      "description": "Entrevista a pessoa sobre empresa, atuação, história, pessoas e fontes para definir páginas Sobre com afirmações institucionais verificáveis."
-    },
-    {
-      "name": "astrofy-plan-contact-page",
-      "title": "Definir página de contato",
-      "description": "Entrevista a pessoa sobre finalidade, campos, consentimento, envio e retorno para definir páginas de contato, orçamento e demonstração."
-    },
-    {
-      "name": "astrofy-plan-pricing-page",
-      "title": "Definir página de preços",
-      "description": "Entrevista a pessoa sobre planos, preços, limites, cobrança e ações para definir páginas comerciais comparáveis e alinhadas à fonte vigente."
-    },
-    {
-      "name": "astrofy-markdown",
-      "title": "Formatar Markdown",
-      "description": "Formata e valida Markdown em projetos Astro com markdownlint, preservando frontmatter, exemplos de código e a configuração existente do projeto."
-    },
-    {
-      "name": "astrofy-init",
-      "title": "Inicializar adoção",
-      "description": "Prepara a adoção do Astrofy em um projeto Astro existente, preservando arquivos personalizados e registrando o estado inicial."
-    },
-    {
-      "name": "astrofy-architecture",
-      "title": "Organizar arquitetura",
-      "description": "Organiza responsabilidades de rotas, layouts e componentes em sites Astro, documentando dependências e adaptações necessárias."
-    },
-    {
-      "name": "astrofy-config",
-      "title": "Separar configuração",
-      "description": "Agrupa configurações públicas por assunto em projetos Astro e atualiza consumidores sem duplicar valores ou expor credenciais."
-    },
-    {
-      "name": "astrofy-components",
-      "title": "Compor componentes",
-      "description": "Cria componentes Astro reutilizáveis com propriedades, slots e variantes limitadas, conservando os contratos dos consumidores."
-    },
-    {
-      "name": "astrofy-component-docs",
-      "title": "Documentar componentes",
-      "description": "Documenta a API e os usos reais dos componentes Astro em Markdown, mantendo propriedades e exemplos alinhados à implementação."
-    },
-    {
-      "name": "astrofy-react",
-      "title": "Configurar ilhas React",
-      "description": "Integra React apenas nas interações necessárias de um site Astro, escolhendo hidratação e verificando o comportamento no navegador."
-    },
-    {
-      "name": "astrofy-code-quality",
-      "title": "Revisar código",
-      "description": "Revisa tipos, imports e duplicações no código de projetos Astro, aplicando correções delimitadas e verificadas pelos testes do site."
-    },
-    {
-      "name": "astrofy-branding",
-      "title": "Registrar identidade",
-      "description": "Registra a identidade visual de um site a partir de marca fornecida, exportação real ou referência, identificando inferências e autoria."
-    },
-    {
-      "name": "astrofy-design-system",
-      "title": "Gerar design system",
-      "description": "Valida tokens hierárquicos e gera o CSS do design system em sites Astro, preservando aliases tipados e os modos claro e escuro."
-    },
-    {
-      "name": "astrofy-tailwind",
-      "title": "Integrar Tailwind",
-      "description": "Integra utilitários Tailwind ao design system de um projeto Astro, verificando versão, entrada CSS e classes emitidas pelo build."
-    },
-    {
-      "name": "astrofy-themes",
-      "title": "Implementar temas",
-      "description": "Implementa light, dark e system com preferência persistente em sites Astro, conferindo a primeira pintura e estados dos componentes."
-    },
-    {
-      "name": "astrofy-page-design",
-      "title": "Compor página",
-      "description": "Compõe páginas Astro a partir de conteúdo e identidade fornecidos, conferindo hierarquia, leitura e comportamento responsivo."
-    },
-    {
-      "name": "astrofy-sections",
-      "title": "Criar seções",
-      "description": "Cria seções reutilizáveis para páginas Astro com conteúdo explícito, composição por slots e comportamento responsivo documentado."
-    },
-    {
-      "name": "astrofy-header",
-      "title": "Compor cabeçalho",
-      "description": "Configura cabeçalhos Astro com marca, ações e comportamento sticky, verificando a relação com navegação, foco e conteúdo da página."
-    },
-    {
-      "name": "astrofy-footer",
-      "title": "Configurar rodapé",
-      "description": "Organiza rodapés Astro configuráveis com links e informações fornecidas, conferindo responsividade e destinos publicados."
-    },
-    {
-      "name": "astrofy-navigation",
-      "title": "Implementar navegação",
-      "description": "Implementa menus e submenus de sites Astro operáveis por teclado e toque, com foco, estado atual e destinos verificados."
-    },
-    {
-      "name": "astrofy-homepage",
-      "title": "Montar página inicial",
-      "description": "Monta páginas iniciais Astro com conteúdo fornecido e seções reutilizáveis, alinhando navegação, hierarquia e ação principal."
-    },
-    {
-      "name": "astrofy-landing-pages",
-      "title": "Montar landing page",
-      "description": "Monta landing pages Astro com oferta e ação fornecidas, compondo seções reutilizáveis e verificando destinos e estados do fluxo."
-    },
-    {
-      "name": "astrofy-blog",
-      "title": "Organizar blog",
-      "description": "Organiza o blog de um site Astro com coleções MDX e templates de leitura e arquivo, definindo taxonomias e regras de publicação."
-    },
-    {
-      "name": "astrofy-mdx",
-      "title": "Configurar conteúdo MDX",
-      "description": "Configura integração MDX e schemas de conteúdo em sites Astro, documentando componentes permitidos e a origem confiável dos arquivos."
-    },
-    {
-      "name": "astrofy-blog-post",
-      "title": "Compor post individual",
-      "description": "Compõe templates de post Astro com corpo MDX, autoria e metadados derivados da coleção, verificando leitura e mídia responsiva."
-    },
-    {
-      "name": "astrofy-blog-archives",
-      "title": "Paginar arquivos do blog",
-      "description": "Implementa arquivos paginados de blog Astro com ordenação determinística e taxonomias, verificando URLs e estados vazios."
-    },
-    {
-      "name": "astrofy-editorial-review",
-      "title": "Revisar texto visível",
-      "description": "Audita e revisa linguagem, voz e alegações em conteúdo visível de sites Astro, sem presumir autoria por estilo e preservando os fatos confirmados."
-    },
-    {
-      "name": "astrofy-seo",
-      "title": "Verificar SEO",
-      "description": "Verifica SEO no HTML renderizado de projetos Astro, relacionando metadados, canônicas e indexação às rotas e ao ambiente."
-    },
-    {
-      "name": "astrofy-open-graph",
-      "title": "Configurar Open Graph",
-      "description": "Configura metadados Open Graph em páginas Astro com URLs absolutas e fallback por tipo de conteúdo, conferindo as imagens publicadas."
-    },
-    {
-      "name": "astrofy-geo",
-      "title": "Revisar descoberta por IA",
-      "description": "Revisa clareza, autoria e acesso ao conteúdo de sites Astro para descoberta por IA, distinguindo orientações oficiais de hipóteses."
-    },
-    {
-      "name": "astrofy-internal-links",
-      "title": "Revisar ligações internas",
-      "description": "Analisa links internos em sites Astro e sugere destinos contextualizados, preservando a sintaxe MDX e evitando alterações repetidas."
-    },
-    {
-      "name": "astrofy-documentation",
-      "title": "Manter documentação",
-      "description": "Mantém arquitetura, mapa de arquivos e operação de projetos Astro em Markdown, conferindo comandos e componentes na implementação."
-    },
-    {
-      "name": "astrofy-checkup",
-      "title": "Executar check-up",
-      "description": "Executa verificações do Astrofy e organiza revisões manuais por escopo, mantendo checklist, relatórios e validade dos resultados."
-    },
-    {
-      "name": "astrofy-accessibility",
-      "title": "Revisar acessibilidade",
-      "description": "Revisa semântica, foco e operação por teclado em sites Astro, combinando verificações automáticas com revisão manual de estados."
-    },
-    {
-      "name": "astrofy-images",
-      "title": "Configurar imagens",
-      "description": "Configura imagens em sites Astro conforme origem e uso, verificando dimensões, responsividade e carregamento no layout publicado."
-    },
-    {
-      "name": "astrofy-routing",
-      "title": "Organizar rotas",
-      "description": "Organiza rotas e redirects em sites Astro, preservando URLs existentes e verificando colisões, parâmetros e comportamento de 404."
-    },
-    {
-      "name": "astrofy-structured-data",
-      "title": "Verificar JSON-LD",
-      "description": "Configura e valida JSON-LD em sites Astro, relacionando entidades e propriedades às informações presentes no conteúdo visível."
-    },
-    {
-      "name": "astrofy-i18n",
-      "title": "Configurar idiomas",
-      "description": "Configura idiomas e relações entre páginas em sites Astro, verificando rotas, fallback e metadados das traduções disponíveis."
-    },
-    {
-      "name": "astrofy-forms",
-      "title": "Integrar formulários",
-      "description": "Integra formulários em páginas Astro com validação e mensagens acessíveis, verificando o destino de envio em ambiente autorizado."
-    },
-    {
-      "name": "astrofy-testing",
-      "title": "Validar fluxos",
-      "description": "Organiza testes de contratos e fluxos de sites Astro conforme o impacto da mudança, registrando ambiente e limites da cobertura."
-    },
-    {
-      "name": "astrofy-build-deploy",
-      "title": "Preparar build e publicação",
-      "description": "Prepara build e operação de publicação em projetos Astro, respeitando o adaptador e o provedor existentes e validando o ambiente."
-    },
-    {
-      "name": "astrofy-cloudflare",
-      "title": "Configurar o Cloudflare",
-      "description": "Configura e valida o Cloudflare em projetos Astro, escolhendo o caminho aceito pelo cf e preservando o provedor de publicação existente."
-    },
-    {
-      "name": "astrofy-cloudflare-deploy",
-      "title": "Publicar no Cloudflare",
-      "description": "Define e valida os comandos de publicação e operação no Cloudflare, com modos, build prebuilt e credenciais, sem publicar sem autorização."
-    },
-    {
-      "name": "astrofy-security",
-      "title": "Revisar fronteiras de execução",
-      "description": "Revisa entradas, segredos e execução de HTML ou MDX em projetos Astro, aplicando correções delimitadas e documentando o alcance."
-    },
-    {
-      "name": "astrofy-sitespec-create",
-      "title": "Criar sitespec",
-      "description": "Cria tarefas de desenvolvimento do site em .sitespec/, derivando a checklist das skills de revisão e atribuindo id, dependência e estimativa do contrato."
-    },
-    {
-      "name": "astrofy-sitespec-implement",
-      "title": "Implementar sitespec",
-      "description": "Executa uma tarefa registrada em .sitespec/ com a skill principal indicada e atualiza o SITEPEC.md a cada item concluído, nota ou mudança de estado."
+      "name": "astrofy-brand",
+      "title": "Astrofy brand",
+      "description": "Cria e mantém a base de marca do site em brand/ (estratégia, público, voz, termos permitidos e proibidos, identidade visual, logo e fontes locais) e as bases factuais de oferta em copy/ (copy/ofertas/<slug>.md e copy/institucional.md) no Astrofy 1.0. Conduz entrevista uma pergunta por vez para o que não estiver nos arquivos existentes, registra origem e licença de cada ativo e alimenta astrofy-copy, astrofy-landings, astrofy-design e astrofy-theme. Use para criar, organizar, importar ou atualizar a marca, a voz, os termos ou as bases de oferta de um site Astro com Astrofy."
     },
     {
       "name": "astrofy-design",
-      "title": "Astrofy Design",
-      "description": "Cria, estuda, audita e redesenha interfaces Astro com composição, temas, tipografia e movimento integrados ao design system do projeto."
+      "title": "Astrofy design",
+      "description": "Mantém o guia de design DESIGN.md na raiz do site (regras verificáveis com ids citados pelas specs), preenche e valida o bloco design (só intenção, sem mapa de layout) na PAGESPEC e na LANDINGSPEC, conduz o roteiro de revisão do catálogo de widgets pela Container API do Astro e conduz a revisão item a item com capturas e aprovação exclusiva de pessoa, separando avisos discretos do que é grave e trava o merge. Use para criar ou atualizar DESIGN.md, definir a intenção de design de uma página ou landing, revisar componentes no catálogo ou auditar e aprovar entregas visuais num site Astro com Astrofy."
+    },
+    {
+      "name": "astrofy-theme",
+      "title": "Astrofy theme",
+      "description": "Cria, gera e mantém o tema Tailwind 4 (@theme e @theme inline) de um site Astro no Astrofy 1.0, com escalas 50 a 950 e papéis semânticos em OKLCH, presets prontos, geração pela marca a partir de brand/, importação de temas Tailwind ou shadcn, tokens citados em { token } pelo layout JSON, fontes locais (LGPD), contraste WCAG conferido e modo claro, escuro e system sem clarão na primeira pintura. Use para criar, ajustar, importar ou auditar o tema visual, cores, tipografia, raios, sombras, breakpoints ou modo escuro de um site Astro com Astrofy."
+    },
+    {
+      "name": "astrofy-layout",
+      "title": "Astrofy layout",
+      "description": "Monta e altera o <rota>.layout.json do Astrofy 1.0 de páginas, landings e modelos de coleção, no vocabulário do Elementor. Cobre containers (linha, coluna, flex, grid) com tipo de seção, widgets com props curtas e ligações ao conteúdo, estilo por aparelho com token do tema ou valor livre, templates globais por referência, cabeçalho, rodapé e modelos de página com condições de rota, widget Loop, Formulário com Turnstile e evento de conversão, aba Movimento com versão reduzida e pausa, vídeo só por incorporação, conversão de página .astro feita à mão e a conferência cruzada (ids, ligações, sectionType, registro). Use quando a pessoa pedir para montar, reorganizar ou ajustar o layout de uma página ou landing, mexer em seção, coluna, grade, espaçamento, responsivo, cabeçalho, rodapé, menu, formulário, Loop, vídeo ou animação num site Astro com Astrofy."
+    },
+    {
+      "name": "astrofy-widgets",
+      "title": "Astrofy widgets",
+      "description": "Transforma componentes .astro e ilhas React de um site Astro com Astrofy 1.0 em widgets do construtor, gravando o <Componente>.widget.json ao lado do componente (props nas abas Conteúdo e Estilo, capacidades, origem, hidratação e exemplos para o catálogo pela Container API), e cria os templates salvos em src/content/templates/ (bloco, cabeçalho, rodapé, modelo de página e cartão de Loop) com condições de rota e conteúdo de exemplo. Inclui o roteiro para registrar os componentes que o site já tem e a regra de que todo widget tem exemplo. Use quando a pessoa pedir para criar ou ajustar um componente, transformar um componente em widget, documentar props, criar uma ilha React, montar o catálogo de componentes, salvar um bloco, cabeçalho ou rodapé como template, ou quando a astrofy-layout encontrar widget ou template ausente."
+    },
+    {
+      "name": "astrofy-collections",
+      "title": "Astrofy collections",
+      "description": "Configura, modela e mantém coleções em Markdown ou MDX no Astrofy 1.0 (blog, docs, glossário, changelogs, eventos e coleções próprias). Cobre a Content Layer do Astro, seleção única de entradas publicáveis, arquivos paginados e taxonomias, o modelo de coleção na PAGESPEC com rota dinâmica e canonicalPattern, formatação Markdown, segurança de MDX e a ligação do frontmatter com o JSON-LD da coleção. Use ao criar ou ajustar coleções editoriais, arquivos de arquivo e paginação, modelos de item ou documentação de acervo num site Astro com Astrofy."
+    },
+    {
+      "name": "astrofy-seo",
+      "title": "Astrofy seo",
+      "description": "Conduz SEO de página e de site inteiro no Astrofy 1.0 sem SEOSPEC. Mantém o bloco seo por idioma na PAGESPEC e na LANDINGSPEC (consultas-alvo, intenção de busca, canonical ou canonicalPattern, indexable, structuredDataTypes e internalLinks), executa tarefas de site inteiro via SITEPEC (sitemap, robots.txt, _redirects, migração, lotes e medição pelo bloco measurement), e cobre GEO (HTML sem JS, llms.txt e llms-full.txt), links internos, autoridade, presença local, internacional (hreflang) e comércio ou ofertas. Use ao planejar, revisar, migrar ou corrigir SEO e descoberta por IA num site Astro com Astrofy."
+    },
+    {
+      "name": "astrofy-structured-data",
+      "title": "Astrofy structured data",
+      "description": "Cria, mantém e valida o JSON-LD do Astrofy 1.0 por regra de coleção em src/content/structured-data/<coleção>.json e pelo bloco structuredData no conteúdo de cada página. Liga todas as propriedades ao conteúdo, ao frontmatter, à biblioteca compartilhada, ao site ou a valores calculados sem copiar texto, confere cobertura dos tipos declarados em seo.<idioma>.structuredDataTypes e garante serialização segura em script application/ld+json com @id estáveis e correspondência factual. Use ao configurar, ajustar ou auditar dados estruturados num site Astro com Astrofy."
+    },
+    {
+      "name": "astrofy-images",
+      "title": "Astrofy images",
+      "description": "Cuida das imagens de um site Astro com Astrofy 1.0. Mantém o objeto de imagem do conteúdo com alt obrigatório e perfil de uso, os perfis de imagem do astrofy.toml (larguras, AVIF e WebP, qualidade, proporção e peso máximo), o envio da original ao R2, a otimização no build com srcset, sizes e loading, o manifesto .astrofy/images.json gerado pelo Studio, ícones, logos e favicons em public/, e a imagem Open Graph de cada página (geração pelo modelo da marca e conferência das tags). Use ao subir, trocar, otimizar ou migrar imagens, ao criar ou ajustar perfis e ao gerar ou conferir Open Graph e thumbnails."
+    },
+    {
+      "name": "astrofy-performance",
+      "title": "Astrofy performance",
+      "description": "Mede e corrige o desempenho de um site Astro com Astrofy 1.0 depois do deploy. Roda o PageSpeed Insights nas páginas alteradas, compara com a medição anterior e com o orçamento da página (LCP, CLS, INP e TBT), separa laboratório de dados de campo, monta o plano de correções para Astro (imagens, fontes, ilhas, scripts de terceiros, CSS e entrega) e registra o efeito no bloco measurement da SITEPEC. Desempenho não entra no portão de qualidade antes do merge. Use ao medir uma página publicada, investigar queda de Core Web Vitals, planejar correções de velocidade ou acompanhar o efeito de uma correção."
+    },
+    {
+      "name": "astrofy-accessibility",
+      "title": "Astrofy accessibility",
+      "description": "Confere e corrige a acessibilidade de um site Astro com Astrofy 1.0 pela WCAG 2.2 nível AA. Roda o axe no portão de qualidade com a separação do item 182 (imagem sem alt, controle sem nome e texto ilegível travam o merge; o resto vira aviso), mede o contraste dos tokens e dos valores livres do layout, confere foco, teclado, leitores de tela, formulários, mídia e a aba Movimento com versão reduzida e pausa. Use ao revisar acessibilidade, a11y, WCAG, contraste, foco, teclado, ARIA ou leitor de tela, ao preencher o axe do qualityGate da SITEPEC ou quando outra skill sinalizar uma conferência de acessibilidade."
+    },
+    {
+      "name": "astrofy-data",
+      "title": "Astrofy data",
+      "description": "Opera o banco Cloudflare D1 do site, chamadas brutas e métricas extraídas, integrações de dados (DataForSEO, Search Console e GA4 via Composio), capturas no R2 com índice no D1, catálogo de eventos e consentimento LGPD (src/content/events.json), caixa de leads com retenção, monitoramento de produção com alertas e a medição de efeito na SITEPEC (bloco measurement). Use ao configurar eventos e consentimento, planejar coletas, registrar medições antes e depois ou consultar e auditar dados operacionais de um site Astro com Astrofy."
+    },
+    {
+      "name": "astrofy-quality",
+      "title": "Astrofy quality",
+      "description": "Conduz o portão de qualidade antes do merge no Astrofy 1.0 (astro check, astrofy check ou validação de contratos sem Studio, build, links internos, axe e regressão visual), organiza testes gerados pelas specs e testes próprios (Vitest e Playwright), conduz revisão de código e de fronteiras de segurança, trata o desempenho medido depois do deploy pelo PageSpeed Insights e grava o resumo consolidado no bloco qualityGate da SITEPEC. Use antes de abrir ou aprovar PR, ao investigar falhas de teste, ao revisar código e segurança ou ao fechar o portão de qualidade de uma tarefa Astrofy."
+    },
+    {
+      "name": "astrofy-deploy",
+      "title": "Astrofy deploy",
+      "description": "Conduz configuração de hospedagem, build reproduzível e publicação de sites Astro no Astrofy 1.0. Cobre Cloudflare Workers ou Pages como padrão (via cf ou Wrangler) e adaptadores aceitos (Netlify, Vercel, VPS estática), publicação estrita da branch main com agendamento por publishAt, geração de _redirects a partir das specs, encerramento de campanhas de LANDINGSPEC (HTTP 301 ou 410), pull requests no GitHub e verificações pós-merge e pós-deploy. Use ao configurar hospedagem, preparar build, gerar redirects, encerrar landings ou publicar uma entrega aprovada."
     }
   ]
 }

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/pagespec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "page",
+  "route": "/precos/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "pageType": "standard",
+  "templates": {
+    "headerId": "header-site-principal",
+    "footerId": "footer-site-principal"
+  },
+  "expectedSections": [
+    {
+      "sectionType": "hero",
+      "required": true,
+      "purpose": "Apresentar os planos disponíveis, moeda e periodicidade sem esconder limites."
+    },
+    {
+      "sectionType": "pricing",
+      "required": true,
+      "purpose": "Comparar planos confirmados com valores, limites e ação de contratação."
+    },
+    {
+      "sectionType": "comparison",
+      "required": false,
+      "purpose": "Detalhar o que está incluído, limitado ou disponível como adicional em cada faixa."
+    },
+    {
+      "sectionType": "faq",
+      "required": true,
+      "purpose": "Responder dúvidas sobre cobrança, troca de plano e cancelamento."
+    },
+    {
+      "sectionType": "cta",
+      "required": true,
+      "purpose": "Encaminhar para a contratação ou para conversa comercial."
+    }
+  ],
+  "migration": {
+    "status": "native"
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/pages/precos.pt-BR.json"
+    },
+    "layout": "src/content/pages/precos.layout.json",
+    "sharedRefs": ["plano-inicial", "plano-equipe", "faq-precos"]
+  },
+  "design": {
+    "rules": ["layout.grid-12", "cta.primary-single"],
+    "mood": "Claro e objetivo, facilitando a comparação rápida entre faixas.",
+    "motion": {
+      "level": "subtle",
+      "reducedMotion": "static"
+    },
+    "references": [],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {
+          "query": "planos e preços exemplo",
+          "priority": "primary"
+        }
+      ],
+      "searchIntent": "commercial",
+      "canonical": "https://exemplo.com.br/precos/",
+      "indexable": true,
+      "structuredDataTypes": ["Product", "Offer", "FAQPage"],
+      "internalLinks": [
+        {
+          "route": "/contato/",
+          "direction": "outbound",
+          "anchorHint": "Falar com a equipe comercial"
+        },
+        {
+          "route": "/",
+          "direction": "inbound",
+          "anchorHint": "Ver planos e preços"
+        }
+      ]
+    }
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "history": {
+    "createdAt": "2026-12-17T09:00:00-03:00",
+    "updatedAt": "2026-12-17T09:00:00-03:00",
+    "lastTaskId": "0001"
+  }
+}

@@ -3,7 +3,7 @@
 Nem toda mudança no site é uma página nova. Um ajuste de componente ou uma
 correção de contraste, assim como uma pendência de SEO ou um link quebrado,
 dispensa a entrevista de página inteira para ser registrado e acompanhado.
-Use `astrofy-page-planner` (capítulo 2) quando o resultado
+Use `astrofy-pages` (capítulo 2) quando o resultado
 é uma página completa, com conteúdo a ser aprovado; use sitespec para
 qualquer outro trabalho de desenvolvimento do site, incluindo as
 próprias tarefas técnicas derivadas de uma página (capítulo 4 explica
@@ -23,7 +23,7 @@ o progresso real do site inteiro a partir de tarefas com a mesma estrutura.
 ## Criar uma tarefa
 
 Descreva a tarefa ao agente, em linguagem natural, do mesmo jeito que
-você descreveria uma página. `astrofy-sitespec-create` confere primeiro
+você descreveria uma página. `astrofy-tasks` confere primeiro
 se já existe uma tarefa equivalente: ela não cria duplicata para um
 trabalho que já está registrado sob outro texto. Em seguida, ela relaciona
 as skills do catálogo ligadas à tarefa e só pergunta o que sobrar sem
@@ -47,7 +47,7 @@ A tarefa criada fica em `status: draft`, com `primarySkill` (a skill que
 vai efetivamente executar a correção) e `reviewSkills` (as skills cujo
 conhecimento moldou os itens da checklist: por exemplo,
 `astrofy-accessibility` para um item de contraste, mesmo que a correção
-em si seja feita por `astrofy-design-system`).
+em si seja feita por `astrofy-theme`).
 
 ## Checklist e identidade do item
 
@@ -56,7 +56,7 @@ quatro caracteres. Ele pode marcar a skill responsável por aquele item
 específico, quando ela diverge da skill principal da tarefa:
 
 ```markdown
-- [ ] Ajustar o token de cor do botão `#astrofy-design-system` {#a3f2}
+- [ ] Ajustar o token de cor do botão `#astrofy-theme` {#a3f2}
 - [x] Medir o contraste atual `#astrofy-accessibility` {#a001}
 ```
 
@@ -103,7 +103,7 @@ alterar arquivos por engano.
 
 ## Executar a tarefa
 
-`astrofy-sitespec-implement` lê a tarefa, muda `status` para
+`astrofy-tasks` lê a tarefa, muda `status` para
 `in_progress` antes de editar os arquivos da implementação, executa cada item da
 checklist com a skill marcada nele (ou a skill principal, quando o item
 não tem uma marcação própria) e marca `[x]` pelo `{#id}` correspondente

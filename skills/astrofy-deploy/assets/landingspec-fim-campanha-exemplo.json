@@ -1,0 +1,128 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/landingspec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "landing",
+  "route": "/campanhas/aula-outubro/",
+  "defaultLocale": "pt-BR",
+  "locales": [
+    "pt-BR"
+  ],
+  "offer": {
+    "source": "copy/ofertas/aula-outubro.md",
+    "summary": "Aula ao vivo gratuita sobre automação de rotinas operacionais com demonstração prática e material de apoio.",
+    "pricing": {
+      "model": "free",
+      "condition": "Inscrição gratuita até o encerramento da campanha."
+    }
+  },
+  "traffic": {
+    "campaign": "aula_outubro_2026",
+    "sources": [
+      {
+        "id": "email-base",
+        "channel": "email",
+        "platform": "Newsletter",
+        "utm": {
+          "source": "newsletter",
+          "medium": "email",
+          "content": "convite-aula-outubro"
+        }
+      }
+    ]
+  },
+  "conversion": {
+    "action": "form-submit",
+    "label": "Garantir vaga na aula",
+    "eventName": "inscricao_aula_aberta",
+    "destination": {
+      "kind": "automation",
+      "service": "n8n",
+      "url": "https://hooks.exemplo.com/aula-outubro",
+      "thankYouRoute": "/campanhas/aula-outubro/obrigado/"
+    },
+    "leadInbox": {
+      "enabled": true,
+      "retentionDays": 180,
+      "forwardWebhook": true
+    }
+  },
+  "argument": {
+    "pain": "Equipes gastam horas semanais repetindo tarefas manuais entre planilhas, e-mails e sistemas internos.",
+    "promise": "Sair da aula com um fluxo prático funcionando e um roteiro simples para aplicar na operação.",
+    "proof": [
+      "Demonstração completa ao vivo do fluxo funcionando de ponta a ponta.",
+      "Checklist prático entregue aos inscritos após o encontro."
+    ],
+    "objections": [
+      {
+        "objection": "Não consigo participar no horário ao vivo.",
+        "answer": "Os inscritos recebem o link da gravação por e-mail após o encerramento."
+      }
+    ],
+    "notes": "Primeira dobra com promessa, data e formulário; em seguida prova prática, respostas às objeções e chamada final."
+  },
+  "experiments": [],
+  "lifecycle": {
+    "startsAt": "2026-10-01T00:00:00-03:00",
+    "endsAt": "2026-10-31T23:59:59-03:00",
+    "onEnd": {
+      "httpStatus": 301,
+      "targetRoute": "/aulas/",
+      "notes": "Ao fim da campanha, o build gera 301 em _redirects apontando para o catálogo permanente de aulas."
+    }
+  },
+  "navigation": {
+    "mode": "focus"
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/landings/campanhas/aula-outubro.pt-BR.json"
+    },
+    "layout": "src/content/landings/campanhas/aula-outubro.layout.json"
+  },
+  "design": {
+    "rules": [
+      "landing-hero.focus",
+      "form.lead-capture"
+    ],
+    "mood": "Direto e limpo, com destaque visual no formulário de inscrição acima da dobra.",
+    "motion": {
+      "level": "subtle",
+      "reducedMotion": "static"
+    },
+    "references": [],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {
+          "query": "aula automacao operacional",
+          "priority": "primary"
+        }
+      ],
+      "searchIntent": "transactional",
+      "canonical": "https://exemplo.com/campanhas/aula-outubro/",
+      "indexable": true,
+      "structuredDataTypes": [
+        "BreadcrumbList",
+        "Event"
+      ],
+      "internalLinks": [
+        {
+          "route": "/aulas/",
+          "direction": "outbound"
+        }
+      ]
+    }
+  },
+  "publication": {
+    "status": "approved",
+    "publishAt": "2026-10-01T08:00:00-03:00"
+  },
+  "history": {
+    "createdAt": "2026-09-25T10:00:00-03:00",
+    "updatedAt": "2026-09-28T16:00:00-03:00",
+    "lastTaskId": "0044"
+  }
+}

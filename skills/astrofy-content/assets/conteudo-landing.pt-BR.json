@@ -1,0 +1,46 @@
+{
+  "title": "Aula aberta: fechamento de caixa para loja pequena",
+  "description": "Aula ao vivo e gratuita de 90 minutos com o roteiro de fechamento diário e a planilha para usar no dia seguinte.",
+  "hero": {
+    "title": "Feche o caixa sem diferença no fim da semana",
+    "text": "Aula ao vivo de 90 minutos com o roteiro diário e a planilha de fechamento.",
+    "meta": [
+      {"icon": "calendar-days", "text": "20 de fevereiro, às 20h"},
+      {"icon": "clock", "text": "90 minutos"}
+    ],
+    "image": {
+      "key": "originals/aula-aberta/capa.jpg",
+      "alt": "Planilha de fechamento de caixa aberta num notebook sobre o balcão da loja",
+      "usage": "hero",
+      "width": 1600,
+      "height": 900,
+      "focus": {"x": 40, "y": 50},
+      "origin": {"source": "upload", "uploadedAt": "2027-01-20T10:00:00-03:00"}
+    }
+  },
+  "problem": {
+    "title": "A diferença aparece no sábado e ninguém sabe de onde veio",
+    "text": "Sangria sem registro, troco anotado no papel e venda no cartão lançada duas vezes somam uma diferença que só aparece no fim da semana."
+  },
+  "agenda": {
+    "title": "O que a aula mostra",
+    "items": [
+      "O roteiro de fechamento em cinco passos",
+      "Como conferir cartão, dinheiro e Pix contra o relatório do sistema",
+      "A planilha preenchida com os dados de uma loja de exemplo"
+    ]
+  },
+  "form": {
+    "title": "Inscreva-se na aula",
+    "fields": {
+      "name": {"label": "Nome", "required": "Informe o seu nome."},
+      "email": {"label": "Email", "invalid": "Informe um email válido, como nome@loja.com.br."},
+      "consent": {"label": "Aceito receber o link da aula e da gravação por email."}
+    },
+    "submit": "Quero participar",
+    "trust": "O email serve só para enviar o link da aula e da gravação.",
+    "pending": "Enviando a inscrição.",
+    "success": "Inscrição confirmada. O link chega no seu email até uma hora antes da aula.",
+    "error": "Não conseguimos registrar a inscrição. Seus dados continuam no formulário: tente de novo."
+  }
+}

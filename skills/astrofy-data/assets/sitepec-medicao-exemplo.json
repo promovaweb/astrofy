@@ -1,0 +1,80 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0042",
+  "slug": "medicao-conversao-landing-aula",
+  "title": "Revisão de oferta e medição da landing de aula aberta",
+  "summary": "Ajusta a dobra inicial e o formulário da landing /aula-aberta/ e acompanha a taxa de conversão por 14 dias após o deploy.",
+  "status": "measuring",
+  "priority": "medium",
+  "tags": [
+    "dados",
+    "landing",
+    "medicao"
+  ],
+  "createdAt": "2026-12-01T09:00:00-03:00",
+  "updatedAt": "2026-12-03T15:30:00-03:00",
+  "scope": {
+    "workTypes": [
+      "landing",
+      "content"
+    ],
+    "landingRoutes": [
+      "/aula-aberta/"
+    ],
+    "files": [
+      "specs/landings/aula-aberta.json",
+      "src/content/landings/aula-aberta.pt-BR.json",
+      "src/content/events.json"
+    ]
+  },
+  "git": {
+    "branch": "task/0042-medicao-conversao-landing-aula",
+    "baseBranch": "main",
+    "commitSha": "b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6",
+    "pullRequest": {
+      "provider": "github",
+      "number": 84,
+      "url": "https://github.com/agencia-exemplo/site-exemplo/pull/84",
+      "status": "merged",
+      "mergedAt": "2026-12-03T15:10:00-03:00"
+    }
+  },
+  "checklist": [
+    {
+      "id": "ev01",
+      "text": "Evento inscricao_aula_aberta validado em src/content/events.json com waitForConsent true",
+      "status": "done"
+    },
+    {
+      "id": "bs01",
+      "text": "Linha de base de 14 dias extraída do D1 do site antes do deploy",
+      "status": "done"
+    },
+    {
+      "id": "md01",
+      "text": "Consolidar resultado da janela de 14 dias e preencher measurement.result antes de fechar",
+      "status": "in-progress"
+    }
+  ],
+  "measurement": {
+    "status": "collecting",
+    "metric": {
+      "name": "conversion_rate",
+      "source": "ga4",
+      "unit": "percent"
+    },
+    "baseline": {
+      "start": "2026-11-18T00:00:00-03:00",
+      "end": "2026-12-01T23:59:59-03:00",
+      "value": 4.2
+    },
+    "window": {
+      "start": "2026-12-04T00:00:00-03:00",
+      "end": "2026-12-17T23:59:59-03:00",
+      "durationDays": 14
+    },
+    "expectedEffect": "Elevar a taxa de conversão de 4,2% para ao menos 5,5% reduzindo campos do formulário e trazendo a prova para a primeira dobra.",
+    "notes": "Série diária armazenada na tabela metrics do D1 do site; marca de deploy gravada em chart_annotations."
+  }
+}

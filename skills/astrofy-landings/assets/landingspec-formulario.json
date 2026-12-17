@@ -1,0 +1,113 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/landingspec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "landing",
+  "route": "/aula-aberta/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR"],
+  "offer": {
+    "source": "copy/eventos/aula-aberta.md",
+    "summary": "Aula aberta de 90 minutos, ao vivo, sobre organizar o fechamento de caixa de uma loja pequena.",
+    "pricing": {
+      "model": "free",
+      "condition": "Gravação enviada por email a quem se inscrever."
+    }
+  },
+  "traffic": {
+    "campaign": "aula_aberta_caixa",
+    "sources": [
+      {
+        "id": "newsletter",
+        "channel": "email",
+        "platform": "Serviço de email",
+        "utm": {"source": "newsletter", "medium": "email", "content": "convite"}
+      },
+      {
+        "id": "instagram-anuncio",
+        "channel": "ad",
+        "platform": "Instagram",
+        "utm": {"source": "instagram", "medium": "cpc", "content": "video-planilha"},
+        "notes": "O anúncio promete a planilha de fechamento: o topo da landing repete essa promessa."
+      }
+    ]
+  },
+  "conversion": {
+    "action": "form-submit",
+    "label": "Inscrever-se na aula aberta",
+    "eventName": "inscricao_aula_aberta",
+    "destination": {
+      "kind": "marketing-automation",
+      "service": "Serviço de email",
+      "url": "https://email.exemplo.com.br",
+      "thankYouRoute": "/aula-aberta/obrigado/"
+    },
+    "leadInbox": {
+      "enabled": true,
+      "retentionDays": 180
+    },
+    "notes": "Campos: nome, email e consentimento desmarcado. Estados: envio pendente, erro com os valores preservados e sucesso com o aviso de que o link chega por email."
+  },
+  "argument": {
+    "pain": "O caixa da loja fecha diferente do sistema toda semana e ninguém sabe onde está o erro.",
+    "promise": "Sair da aula com o roteiro de fechamento diário e a planilha pronta para usar no dia seguinte.",
+    "proof": [
+      "Demonstração ao vivo do fechamento com dados de uma loja de exemplo."
+    ],
+    "objections": [
+      {"objection": "Não consigo assistir no horário.", "answer": "A gravação vai por email a quem se inscrever."}
+    ],
+    "notes": "Público sabe do problema. Topo com promessa, data e formulário lado a lado; depois o problema, o roteiro da aula, a demonstração, a objeção e a ação repetida."
+  },
+  "experiments": [],
+  "lifecycle": {
+    "startsAt": "2027-02-01T00:00:00-03:00",
+    "endsAt": "2027-02-20T21:30:00-03:00",
+    "onEnd": {
+      "httpStatus": 301,
+      "targetRoute": "/cursos/caixa/",
+      "notes": "Depois da aula, o curso gravado é a página equivalente."
+    }
+  },
+  "navigation": {
+    "mode": "focus"
+  },
+  "templates": {
+    "headerId": "header-landing",
+    "footerId": "footer-legal"
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/landings/aula-aberta.pt-BR.json"
+    },
+    "layout": "src/content/landings/aula-aberta.layout.json"
+  },
+  "design": {
+    "rules": ["form.lead-capture"],
+    "mood": "Claro e direto, com o formulário como ação dominante.",
+    "motion": {"level": "subtle", "reducedMotion": "static"},
+    "references": [],
+    "approved": []
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "aula fechamento de caixa loja", "priority": "primary"}
+      ],
+      "searchIntent": "transactional",
+      "canonical": "https://exemplo.com.br/aula-aberta/",
+      "indexable": true,
+      "structuredDataTypes": ["Event"],
+      "internalLinks": [
+        {"route": "/cursos/caixa/", "direction": "outbound"}
+      ]
+    }
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "history": {
+    "createdAt": "2027-01-20T10:00:00-03:00",
+    "updatedAt": "2027-01-20T11:30:00-03:00",
+    "lastTaskId": "0012"
+  }
+}

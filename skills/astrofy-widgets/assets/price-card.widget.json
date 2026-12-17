@@ -1,0 +1,142 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/widget.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "price-card",
+  "version": "1.0.0",
+  "name": "Cartão de plano",
+  "description": "Cartão com nome, preço, periodicidade, lista do que está incluído e a ação de contratação de um plano da biblioteca compartilhada.",
+  "icon": "badge-dollar-sign",
+  "category": "marketing",
+  "origin": {
+    "source": "site"
+  },
+  "component": {
+    "path": "src/components/widgets/PriceCard.astro",
+    "runtime": "astro"
+  },
+  "capabilities": {
+    "acceptsChildren": false,
+    "loopCard": true,
+    "special": "none",
+    "interactiveIsland": false
+  },
+  "suggestedSectionType": "pricing",
+  "props": {
+    "content": {
+      "plan": {
+        "type": "object",
+        "label": "Plano",
+        "help": "Item da biblioteca compartilhada com name, price, period, features e action.",
+        "required": true
+      },
+      "badge": {
+        "type": "short-text",
+        "label": "Selo",
+        "help": "Texto curto do selo de destaque, como Mais escolhido.",
+        "required": false
+      }
+    },
+    "style": {
+      "tone": {
+        "type": "keyword",
+        "label": "Tom",
+        "help": "Cor de fundo do cartão pelos papéis do tema.",
+        "required": false,
+        "default": "default",
+        "options": ["default", "featured", "muted"]
+      },
+      "showFeatures": {
+        "type": "boolean",
+        "label": "Mostrar o que está incluído",
+        "required": false,
+        "default": true
+      },
+      "featureLimit": {
+        "type": "number",
+        "label": "Itens visíveis da lista",
+        "help": "Quantos itens aparecem antes do botão Ver tudo. Zero mostra todos.",
+        "required": false,
+        "default": 0,
+        "minimum": 0,
+        "maximum": 20,
+        "step": 1
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "padrao-desktop",
+      "name": "Plano comum no desktop",
+      "state": "default",
+      "device": "desktop",
+      "props": {
+        "tone": "default",
+        "showFeatures": true
+      },
+      "content": {
+        "plan": {
+          "name": "Inicial",
+          "price": "R$ 49",
+          "period": "por mês",
+          "features": ["1 site", "Suporte por email", "Relatório mensal"],
+          "action": { "label": "Assinar o Inicial", "href": "/assinar/inicial/" }
+        }
+      }
+    },
+    {
+      "id": "destaque-mobile",
+      "name": "Plano em destaque no celular",
+      "variant": "featured",
+      "state": "default",
+      "device": "mobile",
+      "props": {
+        "tone": "featured",
+        "featureLimit": 3
+      },
+      "content": {
+        "plan": {
+          "name": "Equipe",
+          "price": "R$ 149",
+          "period": "por mês",
+          "features": ["5 sites", "Suporte prioritário", "Relatório semanal", "Usuários ilimitados"],
+          "action": { "label": "Assinar o Equipe", "href": "/assinar/equipe/" }
+        },
+        "badge": "Mais escolhido"
+      }
+    },
+    {
+      "id": "foco-teclado",
+      "name": "Ação com foco de teclado",
+      "state": "focus",
+      "device": "desktop",
+      "content": {
+        "plan": {
+          "name": "Inicial",
+          "price": "R$ 49",
+          "period": "por mês",
+          "features": ["1 site"],
+          "action": { "label": "Assinar o Inicial", "href": "/assinar/inicial/" }
+        }
+      }
+    },
+    {
+      "id": "texto-longo",
+      "name": "Nome e itens longos",
+      "state": "default",
+      "device": "mobile",
+      "props": {
+        "showFeatures": true
+      },
+      "content": {
+        "plan": {
+          "name": "Plano corporativo com contrato anual e faturamento centralizado",
+          "price": "Sob consulta",
+          "period": "contrato anual",
+          "features": ["Quantidade de sites combinada em contrato, com revisão trimestral do volume"],
+          "action": { "label": "Falar com a equipe comercial", "href": "/contato/" }
+        }
+      }
+    }
+  ],
+  "notes": "Componente estático, sem JavaScript. O preço vem sempre do item compartilhado, que cita a fonte em `copy/ofertas/`."
+}

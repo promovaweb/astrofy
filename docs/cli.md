@@ -440,8 +440,8 @@ astrofy migrate --check
 
 ## astrofy skills list
 
-Lista as 51 skills distribuídas com o pacote, incluindo astrofy-setup como
-entrada inicial e astrofy-markdown para formatação com linter.
+Lista as 21 skills distribuídas com o pacote: a orquestradora astrofy, que lê
+o pedido e encadeia as etapas, e as 20 skills por área.
 
 Sem argumentos posicionais. Não exige um projeto Astro.
 
@@ -518,8 +518,8 @@ Escreve somente no projeto, conservando arquivos personalizados. Agente ou skill
 ```bash
 astrofy skills install --agent codex
 astrofy skills install --agent claude
-astrofy skills install --agent codex --skill astrofy-themes
-astrofy skills install --agent codex --skill astrofy-init,astrofy-config --dry-run
+astrofy skills install --agent codex --skill astrofy-theme
+astrofy skills install --agent codex --skill astrofy,astrofy-setup --dry-run
 astrofy skills install --agent claude --root apps/site --json
 ```
 
@@ -760,7 +760,7 @@ astrofy skills install --agent codex
 astrofy skills install --agent claude
 astrofy skills install --agent codex --dry-run
 astrofy skills install --agent claude --json
-astrofy skills install --agent codex --skill astrofy-init
+astrofy skills install --agent codex --skill astrofy-setup
 ```
 
 ## --skill
@@ -772,11 +772,11 @@ A opção é recusada em comandos aos quais não se aplica. Flags da execução 
 ### Exemplos
 
 ```bash
-astrofy skills install --agent codex --skill astrofy-init
-astrofy skills install --agent codex --skill astrofy-themes
-astrofy skills install --agent claude --skill astrofy-mdx
-astrofy skills install --agent codex --skill astrofy-init,astrofy-config
-astrofy skills install --agent claude --skill astrofy-checkup --dry-run
+astrofy skills install --agent codex --skill astrofy-setup
+astrofy skills install --agent codex --skill astrofy-theme
+astrofy skills install --agent claude --skill astrofy-collections
+astrofy skills install --agent codex --skill astrofy,astrofy-setup
+astrofy skills install --agent claude --skill astrofy-quality --dry-run
 ```
 
 ## --run

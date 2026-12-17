@@ -1,0 +1,97 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0002",
+  "slug": "seo-redirects-guias",
+  "title": "Consolidar guias antigos com redirects 301",
+  "summary": "Unificar seis páginas antigas de guias em dois guias principais com redirects 301 e medir o efeito nos cliques orgânicos por 15 dias.",
+  "status": "measuring",
+  "priority": "high",
+  "tags": ["seo", "redirects"],
+  "createdAt": "2026-12-01T10:00:00-03:00",
+  "updatedAt": "2026-12-05T14:30:00-03:00",
+  "scope": {
+    "workTypes": ["site-seo", "content"],
+    "pageRoutes": ["/guias/primeiros-passos/", "/guias/implantacao/"],
+    "files": [
+      "public/_redirects",
+      "specs/pages/guias/primeiros-passos.json",
+      "specs/pages/guias/implantacao.json"
+    ]
+  },
+  "git": {
+    "branch": "task/0002-seo-redirects-guias",
+    "baseBranch": "main",
+    "commitSha": "9f8e7d6c5b4a3210fedcba9876543210abcdef12",
+    "pullRequest": {
+      "provider": "github",
+      "number": 18,
+      "url": "https://github.com/exemplo/meu-site/pull/18",
+      "status": "merged",
+      "mergedAt": "2026-12-05T14:15:00-03:00"
+    }
+  },
+  "checklist": [
+    {
+      "id": "rd01",
+      "text": "Mapear as seis URLs antigas com 301 para as seções equivalentes dos dois guias",
+      "status": "done"
+    },
+    {
+      "id": "lk01",
+      "text": "Atualizar links internos nas páginas relacionadas",
+      "status": "done"
+    },
+    {
+      "id": "qg01",
+      "text": "Passar astro check, astrofy check e conferência de links internos sem erros",
+      "status": "done"
+    },
+    {
+      "id": "md01",
+      "text": "Consolidar cliques orgânicos do Search Console ao fim da janela de 15 dias",
+      "status": "in-progress"
+    }
+  ],
+  "measurement": {
+    "status": "collecting",
+    "metric": {
+      "name": "organic_clicks",
+      "source": "gsc",
+      "unit": "count"
+    },
+    "baseline": {
+      "start": "2026-11-20T00:00:00-03:00",
+      "end": "2026-12-04T23:59:59-03:00",
+      "value": 240
+    },
+    "window": {
+      "start": "2026-12-06T00:00:00-03:00",
+      "end": "2026-12-20T23:59:59-03:00",
+      "durationDays": 15
+    },
+    "expectedEffect": "Aumentar os cliques orgânicos nos dois guias consolidados em relação à soma das seis páginas antigas."
+  },
+  "qualityGate": {
+    "status": "passed",
+    "checkedAt": "2026-12-05T14:00:00-03:00",
+    "checks": {
+      "astro-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0
+      },
+      "astrofy-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0
+      },
+      "internal-links": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "Seis redirects 301 conferidos sem cadeias."
+      }
+    }
+  }
+}

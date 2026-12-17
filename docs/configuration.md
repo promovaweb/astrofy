@@ -9,10 +9,12 @@ do campo sem reproduzir seu valor.
 
 `astrofy setup` cria `.astrofy/setup-state.json` depois da adoção incremental.
 O arquivo registra a versão do workflow, hashes dos arquivos observados,
-`changedFiles`, o histórico recente em `runs` e as 51 etapas com `dependsOn`,
+`changedFiles`, o histórico recente em `runs` e as 21 etapas com `dependsOn`,
 `inputs`, `outputs`, `status` e `updatedAt`. Cada execução conserva início,
 fim, duração, retomada e arquivos alterados. O grafo canônico fica em
-`skills/astrofy-setup/references/workflow.json`.
+`skills/astrofy/references/workflow.json`, da orquestradora: a entrada é
+`astrofy`, as etapas `astrofy` e `astrofy-setup` saem concluídas e
+`astrofy-collections` fica `not_applicable` quando o site não tem MDX.
 O contrato fechado fica em `packages/schemas/setup-state.schema.json`; campo,
 status, hash ou data inválidos interrompem a retomada antes da escrita.
 

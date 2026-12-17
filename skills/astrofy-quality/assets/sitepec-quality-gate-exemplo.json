@@ -1,0 +1,103 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/sitepec.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "0043",
+  "slug": "revisao-pagina-precos-portao",
+  "title": "Atualização da página de preços com portão de qualidade",
+  "summary": "Atualiza os planos da biblioteca compartilhada, ajusta o layout responsivo de /precos/ e valida o portão completo antes do merge.",
+  "status": "review",
+  "priority": "high",
+  "tags": [
+    "qualidade",
+    "precos",
+    "portao"
+  ],
+  "createdAt": "2026-12-05T10:00:00-03:00",
+  "updatedAt": "2026-12-05T14:20:00-03:00",
+  "scope": {
+    "workTypes": [
+      "page",
+      "content",
+      "design"
+    ],
+    "pageRoutes": [
+      "/precos/"
+    ],
+    "files": [
+      "specs/pages/precos.json",
+      "src/content/pages/precos.pt-BR.json",
+      "src/content/pages/precos.layout.json",
+      "src/content/shared/plan/profissional.pt-BR.json"
+    ]
+  },
+  "git": {
+    "branch": "task/0043-revisao-pagina-precos-portao",
+    "baseBranch": "main",
+    "commitSha": "c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0",
+    "pullRequest": {
+      "provider": "github",
+      "number": 91,
+      "url": "https://github.com/agencia-exemplo/site-exemplo/pull/91",
+      "status": "open"
+    }
+  },
+  "checklist": [
+    {
+      "id": "pr01",
+      "text": "Planos atualizados em src/content/shared/plan/ e conferidos em /precos/",
+      "status": "done"
+    },
+    {
+      "id": "qg01",
+      "text": "Portão de qualidade pré-merge executado com zero erros graves",
+      "status": "done"
+    },
+    {
+      "id": "rv01",
+      "text": "Revisão humana item a item e aprovação do aviso leve de axe pendentes",
+      "status": "in-progress"
+    }
+  ],
+  "qualityGate": {
+    "status": "passed",
+    "checkedAt": "2026-12-05T14:15:00-03:00",
+    "checks": {
+      "astro-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "0 errors em componentes Astro e schemas de Content Collections."
+      },
+      "astrofy-check": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "Contratos, referências shared e eventos conferidos sem erros."
+      },
+      "build": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "Build estático limpo com geração de sitemap e _redirects."
+      },
+      "internal-links": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "Todos os links internos e âncoras de /precos/ resolvidos."
+      },
+      "axe": {
+        "status": "warn",
+        "errors": 0,
+        "warnings": 1,
+        "summary": "Zero violações críticas ou graves; 1 aviso moderado encaminhado para revisão."
+      },
+      "visual-regression": {
+        "status": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "summary": "Capturas comparadas em 1440 e 390 nos temas claro e escuro."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "entrypoint": "astrofy",
+  "finalizers": ["astrofy-quality", "astrofy-deploy"],
+  "steps": [
+    {"skill": "astrofy", "dependsOn": [], "inputs": ["pedido da pessoa", "astrofy.toml", "presença do Astrofy Studio"], "outputs": ["skill da área escolhida", "encadeamento até a entrega"]},
+    {"skill": "astrofy-setup", "dependsOn": ["astrofy"], "inputs": ["package.json", "astro.config.*", "lockfile"], "outputs": ["astrofy.toml", "specs/", "src/content/", "D1 e R2 do site"]},
+    {"skill": "astrofy-tasks", "dependsOn": ["astrofy-setup"], "inputs": ["pedido de tarefa", "astrofy.toml"], "outputs": ["specs/tasks/<id>-<slug>.json"]},
+    {"skill": "astrofy-brand", "dependsOn": ["astrofy-setup"], "inputs": ["arquivos de marca existentes", "entrevista"], "outputs": ["brand/", "copy/ofertas/<slug>.md", "copy/institucional.md"]},
+    {"skill": "astrofy-design", "dependsOn": ["astrofy-brand"], "inputs": ["brand/", "site existente"], "outputs": ["DESIGN.md", "bloco design da spec"]},
+    {"skill": "astrofy-theme", "dependsOn": ["astrofy-brand", "astrofy-design"], "inputs": ["brand/", "DESIGN.md"], "outputs": ["tema do Tailwind 4"]},
+    {"skill": "astrofy-pages", "dependsOn": ["astrofy-tasks"], "inputs": ["SITEPEC", "entrevista"], "outputs": ["specs/pages/<rota>.json"]},
+    {"skill": "astrofy-landings", "dependsOn": ["astrofy-tasks", "astrofy-brand"], "inputs": ["SITEPEC", "copy/ofertas/<slug>.md", "entrevista"], "outputs": ["specs/landings/<rota>.json"]},
+    {"skill": "astrofy-copy", "dependsOn": ["astrofy-brand", "astrofy-pages", "astrofy-landings"], "inputs": ["brand/", "copy/", "argumento da spec"], "outputs": ["copy por chave"]},
+    {"skill": "astrofy-content", "dependsOn": ["astrofy-pages", "astrofy-landings", "astrofy-copy"], "inputs": ["spec validada", "copy por chave"], "outputs": ["src/content/pages/", "src/content/landings/", "src/content/shared/"]},
+    {"skill": "astrofy-widgets", "dependsOn": ["astrofy-theme"], "inputs": ["componentes .astro", "ilhas React"], "outputs": ["<Componente>.widget.json", "src/content/templates/"]},
+    {"skill": "astrofy-layout", "dependsOn": ["astrofy-design", "astrofy-theme", "astrofy-content", "astrofy-widgets"], "inputs": ["spec validada", "conteúdo JSON", "registro de widgets"], "outputs": ["<rota>.layout.json"]},
+    {"skill": "astrofy-collections", "dependsOn": ["astrofy-pages"], "inputs": ["coleções em Markdown ou MDX", "modelo de coleção da PAGESPEC"], "outputs": ["src/content.config.ts", "arquivos e taxonomias"]},
+    {"skill": "astrofy-seo", "dependsOn": ["astrofy-pages", "astrofy-landings", "astrofy-content"], "inputs": ["bloco seo da spec", "HTML renderizado"], "outputs": ["bloco seo por idioma", "sitemap, robots.txt e _redirects"]},
+    {"skill": "astrofy-structured-data", "dependsOn": ["astrofy-seo", "astrofy-collections"], "inputs": ["structuredDataTypes", "conteúdo publicado"], "outputs": ["src/content/structured-data/<coleção>.json", "bloco structuredData"]},
+    {"skill": "astrofy-images", "dependsOn": ["astrofy-content"], "inputs": ["objeto de imagem", "perfis do astrofy.toml"], "outputs": ["imagens otimizadas com alt", "Open Graph por página"]},
+    {"skill": "astrofy-data", "dependsOn": ["astrofy-setup"], "inputs": ["astrofy.toml", "conversões das specs"], "outputs": ["src/content/events.json", "D1 do site com métricas e leads"]},
+    {"skill": "astrofy-accessibility", "dependsOn": ["astrofy-layout", "astrofy-theme"], "inputs": ["HTML renderizado", "tokens do tema"], "outputs": ["relatório do axe com grave e aviso"]},
+    {"skill": "astrofy-quality", "dependsOn": ["astrofy-layout", "astrofy-seo", "astrofy-structured-data", "astrofy-images", "astrofy-accessibility"], "inputs": ["escopo alterado", "build atual"], "outputs": ["qualityGate da SITEPEC"]},
+    {"skill": "astrofy-deploy", "dependsOn": ["astrofy-quality", "astrofy-data"], "inputs": ["branch main", "astrofy.toml"], "outputs": ["publicação conferida", "_redirects"]},
+    {"skill": "astrofy-performance", "dependsOn": ["astrofy-deploy"], "inputs": ["URL publicada", "orçamento da página"], "outputs": ["bloco measurement da SITEPEC"]}
+  ]
+}

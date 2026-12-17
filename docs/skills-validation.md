@@ -1,8 +1,9 @@
 # Validação dos procedimentos das skills
 
-As 54 skills usam arquivos do projeto, APIs identificadas, regras do catálogo
-e resultados observáveis para orientar a execução. A validação combina
-inspeção das instruções, instalação em agentes e execução de cenários locais.
+A orquestradora `astrofy` e as 20 skills por área usam os contratos de
+`contracts/`, arquivos do projeto e resultados observáveis para orientar a
+execução. A validação combina inspeção das instruções, conferência dos
+modelos pelo schema, instalação em agentes e execução de cenários locais.
 Nenhum teste garante funcionamento em todos os projetos ou substitui a revisão
 humana dos itens manuais.
 
@@ -14,7 +15,23 @@ Execute a partir da raiz do repositório Astrofy:
 npm test
 ```
 
-A suíte inclui `tests/skill-workflows.test.mjs`, que exercita:
+`tests/skill-library.test.mjs` confere a biblioteca:
+
+- **Catálogo:** `skills/catalog.json` traz as 21 skills, na mesma lista das
+  pastas de `skills/`, com título igual ao `h1` e descrição igual à do
+  frontmatter.
+- **Frontmatter:** YAML válido pelo parser estrito, `name` igual à pasta e
+  descrição com até 1024 caracteres.
+- **Links:** todo link local das skills resolve dentro do pacote da própria
+  skill, com âncoras existentes, para que a instalação individual funcione.
+- **Termos vetados:** nenhuma linha de `skills/` usa os termos vetados pelas
+  regras de escrita das skills nem travessão como pontuação.
+- **Modelos:** todo JSON e TOML de `assets/` passa no validador da
+  orquestradora (`skills/astrofy/scripts/validar-contrato.mjs`) contra
+  `contracts/schemas`; conteúdo de página sem schema próprio precisa ser JSON
+  válido.
+
+`tests/skill-workflows.test.mjs` e `tests/skills.test.mjs` exercitam:
 
 - **Adoção:** dry-run sem escrita, segunda execução sem recriação, preservação
   de página e nota local e recusa de configuração inválida sem substituição.
@@ -22,18 +39,15 @@ A suíte inclui `tests/skill-workflows.test.mjs`, que exercita:
   anterior preservado e geração determinística após corrigir a entrada.
 - **Check-up:** status sem escrita, regra manual sem aprovação automática e
   exportação Markdown com as flags aceitas pelo CLI.
-- **Instalação:** referências locais das 54 skills acessíveis nos diretórios
-  Codex e Claude, com reexecução sem reescrita de arquivos idênticos.
-  Os testes conferem também as âncoras Markdown e os IDs de regras e
-  categorias usados nos exemplos contra o catálogo instalado.
-- **Setup:** grafo completo e sem ciclos, estado retomável, preservação de
+- **Instalação:** as 21 skills instaladas nos diretórios Codex e Claude, com
+  links e âncoras resolvidos, IDs de regras e categorias citados conferidos
+  contra o catálogo, reexecução sem reescrita e recusa de sobrescrever
+  arquivo personalizado.
+- **Setup:** grafo de `skills/astrofy/references/workflow.json` completo e
+  sem ciclos, entrada na orquestradora, estado retomável, preservação de
   marcos e detecção de arquivos alterados.
-- **Markdown:** configuração herdada, correção, preservação de frontmatter,
-  URL, código e MDX, além de segunda execução sem mudança.
-- **Referências:** versão e data de conferência presentes nas 54 bases técnicas.
-- **Planejamento de páginas:** duas orquestradoras, sete tipos de página,
-  checkpoints da entrevista, contratos de saída e encaminhamento para skills
-  técnicas presentes nas instruções distribuídas.
+- **Roteamento:** `skills/astrofy/references/roteamento.md` cita todas as
+  skills de área e `astrofy-pages` traz os sete roteiros por tipo de página.
 
 Esses testes executam os comandos e contratos descritos pelas skills; eles
 não simulam uma avaliação independente do raciocínio de outro agente.
@@ -80,7 +94,7 @@ de formulário, endpoint SSR com autorização por cookie, Content Layer e MDX,
 paginação determinística, pares i18n e o ciclo de navegação do `ClientRouter`.
 
 Essa execução amplia a comprovação para a combinação instalada, sem afirmar
-cobertura de todas as APIs Astro 7 ou de todos os procedimentos das 54 skills.
+cobertura de todas as APIs Astro 7 ou de todos os procedimentos das skills.
 A fixture permanente permite repetir a mesma combinação sem reconstruir um
 projeto temporário manualmente.
 
@@ -111,21 +125,19 @@ Esses erros ficam fora desta alteração.
 
 ## Conferência das instruções
 
-Na raiz do Hub, execute:
+Na raiz do repositório Astrofy, além do `npm test`:
 
 ```bash
-npm run validar:skills-prohibited
-npx --no-install markdownlint --config .markdownlint.json 'astrofy/skills/**/*.md' astrofy/docs/skills.md astrofy/docs/skills-validation.md
+npm run skills:matrix:check
+npx markdownlint-cli2 "skills/**/*.md" "docs/**/*.md"
 ```
 
-O primeiro comando aplica as proibições de redação das skills. O segundo
-confere Markdown. O `quick_validate.py` da skill `skill-creator` confere
-frontmatter e nomes de cada pasta. Essas verificações estruturais não
+O primeiro comando confere se a [matriz](skill-matrix.md) acompanha o
+workflow. O segundo confere Markdown. Essas verificações estruturais não
 comprovam que uma implementação de site funciona.
 
-Para ampliar a cobertura, reproduza o caso específico de `examples/cases.md`
-em uma cópia de teste, aplique a skill, compare o resultado esperado e
-registre ambiente, arquivos e interação. Formulários, provedores de deploy,
-conteúdo editorial e acessibilidade completa exigem verificações próprias
-do projeto consumidor. Uma referência consultada fornece orientação técnica,
-não aprovação automática do site.
+Para ampliar a cobertura, use os modelos de `assets/` da skill numa cópia de
+teste, aplique a skill, valide os arquivos gravados com o validador da
+orquestradora e registre ambiente, arquivos e interação. Formulários,
+provedores de deploy, conteúdo editorial e acessibilidade completa exigem
+verificações próprias do projeto consumidor.

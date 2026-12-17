@@ -1,7 +1,7 @@
 /** Exercita adoção, geração e revisão nas mesmas condições descritas pelas skills. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp, mkdir, readFile, writeFile, rm, access} from 'node:fs/promises';
+import {mkdtemp, mkdir, readFile, readdir, writeFile, rm, access} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import GithubSlugger from 'github-slugger';
@@ -42,15 +42,16 @@ test('setup registra o workflow completo e retoma a partir dos arquivos alterado
   const root=await project(t);
   const exec=(...args)=>run([...args,'--root',root,'--json']);
   const preview=await exec('setup','--dry-run');
-  assert.equal(preview.report.data.steps.length,54);
+  assert.equal(preview.report.data.steps.length,21);
   await assert.rejects(access(path.join(root,'.astrofy/setup-state.json')));
   await assert.rejects(access(path.join(root,'.astrofy/cache/file-hashes.json')));
   const first=await exec('setup');
   assert.equal(first.code,0);
-  assert.equal(first.report.data.steps.length,54);
-  assert.equal(first.report.data.steps[0].skill,'astrofy-setup');
+  assert.equal(first.report.data.steps.length,21);
+  assert.equal(first.report.data.steps[0].skill,'astrofy');
+  assert.equal(first.report.data.steps.find(step=>step.skill==='astrofy').status,'completed');
   assert.equal(first.report.data.steps.find(step=>step.skill==='astrofy-setup').status,'completed');
-  assert.equal(first.report.data.steps.find(step=>step.skill==='astrofy-init').status,'completed');
+  assert.equal(first.report.data.steps.find(step=>step.skill==='astrofy-collections').status,'not_applicable');
   assert.equal(first.report.data.changedFiles.length,0);
   const cacheFile=path.join(root,'.astrofy/cache/file-hashes.json');
   const cache=JSON.parse(await readFile(cacheFile,'utf8'));
@@ -58,13 +59,13 @@ test('setup registra o workflow completo e retoma a partir dos arquivos alterado
   assert.equal(typeof cache['src/pages/index.astro'].mtimeMs,'number');
   const state=path.join(root,'.astrofy/setup-state.json');
   const created=JSON.parse(await readFile(state,'utf8'));
-  created.steps.find(step=>step.skill==='astrofy-architecture').status='completed';
-  created.steps.find(step=>step.skill==='astrofy-architecture').updatedAt='2026-09-17T12:00:00.000Z';
+  created.steps.find(step=>step.skill==='astrofy-brand').status='completed';
+  created.steps.find(step=>step.skill==='astrofy-brand').updatedAt='2026-09-17T12:00:00.000Z';
   await writeFile(state,JSON.stringify(created));
   await writeFile(path.join(root,'src/pages/index.astro'),'<h1>Alterado</h1>');
   const resumed=await exec('setup');
   assert.deepEqual(resumed.report.data.changedFiles,['src/pages/index.astro']);
-  assert.equal(resumed.report.data.steps.find(step=>step.skill==='astrofy-architecture').status,'completed');
+  assert.equal(resumed.report.data.steps.find(step=>step.skill==='astrofy-brand').status,'completed');
   const updatedCache=JSON.parse(await readFile(cacheFile,'utf8'));
   assert.equal(updatedCache['src/pages/index.astro'].hash,resumed.report.data.files['src/pages/index.astro']);
   assert.notEqual(updatedCache['src/pages/index.astro'].hash,cache['src/pages/index.astro'].hash);
@@ -80,17 +81,8 @@ test('workflow cobre o catálogo uma vez, possui entrada, finalizadores e não c
   const workflow=await readWorkflow();
   const catalog=(await skillCatalog()).map(skill=>skill.name).sort();
   assert.deepEqual(workflow.steps.map(step=>step.skill).sort(),catalog);
-  assert.equal(workflow.entrypoint,'astrofy-setup');
-  assert.deepEqual(workflow.finalizers,['astrofy-markdown','astrofy-checkup']);
-});
-
-test('referências técnicas registram versão e data da conferência',async()=>{
-  for(const skill of await skillCatalog()){
-    for(const relative of ['references/technical.md']){
-      const text=await readFile(new URL(`../skills/${skill.name}/${relative}`,import.meta.url),'utf8');
-      assert.match(text,/Astro 7\.3\.3 em \d{2}\/\d{2}\/\d{4}/,`${skill.name}: base técnica sem versão e data`);
-    }
-  }
+  assert.equal(workflow.entrypoint,'astrofy');
+  assert.deepEqual(workflow.finalizers,['astrofy-quality','astrofy-deploy']);
 });
 
 test('fluxo de tokens detecta ciclo, conserva CSS e recupera geração determinística',async t=>{
@@ -154,14 +146,15 @@ test('sem comando abre o equivalente a status e review registra fora da TUI',asy
   assert.equal(updated.status,'passed');assert.equal(updated.evidence[0].reviewer,'Equipe de conteúdo');
 });
 
-test('as 54 skills instaladas resolvem todas as referências locais nos dois agentes',async t=>{
+test('as 21 skills instaladas resolvem todas as referências locais nos dois agentes',async t=>{
   const root=await project(t);
   for(const agent of ['codex','claude']) {
     await installSkills(root,agent);
     const directory=path.join(root,agent==='codex'?'.agents/skills':'.claude/skills');
     for(const skill of await skillCatalog()) {
-      const required=['SKILL.md','references/technical.md','examples/cases.md'];
-      if(skill.name==='astrofy-setup')required.push('references/workflow.json');
+      const required=(await readdir(path.join(directory,skill.name),{recursive:true})).filter(relative=>relative.endsWith('.md'));
+      assert.ok(required.includes('SKILL.md'),`${skill.name}: SKILL.md ausente`);
+      if(skill.name==='astrofy')await access(path.join(directory,'astrofy/references/workflow.json'));
       for(const relative of required) {
         const file=path.join(directory,skill.name,relative);
         const text=await readFile(file,'utf8');

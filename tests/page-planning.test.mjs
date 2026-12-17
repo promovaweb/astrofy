@@ -19,18 +19,19 @@ const specification={
 
 test('especificação aceita o percurso completo e a tarefa de plano usa o contrato de sitespec',()=>{
   validate('page-spec',specification);
-  const task={schemaVersion:'1.0.0',id:'0001',slug:'produto-exemplo-route',title:'Criar a rota do produto',summary:'Tarefa "route" do plano de implementação da página produto-exemplo.',status:'draft',createdAt:'2026-09-18T12:10:00.000Z',updatedAt:'2026-09-18T12:10:00.000Z',primarySkill:'astrofy-routing',reviewSkills:[],relatedFiles:['src/pages/produtos/exemplo.astro'],dependsOn:[],page:'produto-exemplo',task:'route',source:'Gerado por astrofy plan a partir de .astrofy/pages/produto-exemplo/page-spec.json.'};
+  const task={schemaVersion:'1.0.0',id:'0001',slug:'produto-exemplo-route',title:'Criar a rota do produto',summary:'Tarefa "route" do plano de implementação da página produto-exemplo.',status:'draft',createdAt:'2026-09-18T12:10:00.000Z',updatedAt:'2026-09-18T12:10:00.000Z',primarySkill:'astrofy-pages',reviewSkills:[],relatedFiles:['src/pages/produtos/exemplo.astro'],dependsOn:[],page:'produto-exemplo',task:'route',source:'Gerado por astrofy plan a partir de .astrofy/pages/produto-exemplo/page-spec.json.'};
   validate('sitespec',task);
   assert.throws(()=>validate('page-spec',{...specification,status:'done'}),/page-spec/);
   assert.throws(()=>validate('sitespec',{...task,primarySkill:'routing'}),/sitespec/);
   assert.throws(()=>validate('sitespec',{...task,task:'route',page:undefined}),/sitespec/);
 });
 
-test('orquestradora documenta todas as especialistas registradas no catálogo',async()=>{
-  const catalog=new Set((await skillCatalog()).map(skill=>skill.name));
-  const technical=await readFile(new URL('../skills/astrofy-page-planner/references/technical.md',import.meta.url),'utf8');
-  const specialists=['astrofy-plan-sales-page','astrofy-plan-product-page','astrofy-plan-service-page','astrofy-plan-homepage','astrofy-plan-about-page','astrofy-plan-contact-page','astrofy-plan-pricing-page'];
-  for(const name of specialists){assert.ok(catalog.has(name));assert.match(technical,new RegExp('`'+name+'`'));}
+test('orquestradora roteia todas as skills de área e astrofy-pages traz os sete roteiros',async()=>{
+  const catalog=(await skillCatalog()).map(skill=>skill.name).filter(name=>name!=='astrofy');
+  const routing=await readFile(new URL('../skills/astrofy/references/roteamento.md',import.meta.url),'utf8');
+  for(const name of catalog)assert.match(routing,new RegExp('`'+name+'`'),`roteamento sem ${name}`);
+  const pages=await readFile(new URL('../skills/astrofy-pages/SKILL.md',import.meta.url),'utf8');
+  for(const type of ['home','sobre','contato','precos','produto','vendas','servico'])assert.ok(pages.includes(`(references/tipo-${type}.md)`),`roteiro ausente: ${type}`);
 });
 
 test('versão do CLI acompanha manifesto e arquivo canônico',async()=>{

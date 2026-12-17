@@ -7,14 +7,14 @@ import { AstrofyError, type ChecklistItem } from './types.js';
 
 export interface LocalReference { label:string; root:string; path:string }
 const distribution=fileURLToPath(new URL('../../skills/',import.meta.url));
-/** Inclui relatórios citados e instruções instaladas; a biblioteca distribuída serve de fallback. */
+/** Inclui relatórios citados e o SKILL.md instalado da skill dona; a biblioteca distribuída serve de fallback. */
 export async function localReferences(root:string,item:ChecklistItem):Promise<LocalReference[]> {
   const references:LocalReference[]=[];
   for(const report of new Set(item.evidence.map(entry=>entry.report))){
     if(report&&await exists(await safePath(root,report)))references.push({label:report,root,path:report});
   }
-  if(!/^astrofy-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.skill))throw new AstrofyError('Nome de skill inválido para referência local.');
-  for(const suffix of ['SKILL.md','references/technical.md']){
+  if(!/^astrofy(?:-[a-z0-9]+)*$/.test(item.skill))throw new AstrofyError('Nome de skill inválido para referência local.');
+  for(const suffix of ['SKILL.md']){
     let found=false;
     for(const base of ['.agents/skills','.claude/skills']){
       const file=`${base}/${item.skill}/${suffix}`;

@@ -22,8 +22,8 @@
         "additionalProperties": false,
         "required": ["skill", "dependsOn", "inputs", "outputs", "status", "updatedAt"],
         "properties": {
-          "skill": {"type": "string", "pattern": "^astrofy-[a-z0-9-]+$"},
-          "dependsOn": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^astrofy-[a-z0-9-]+$"}},
+          "skill": {"type": "string", "pattern": "^astrofy(?:-[a-z0-9-]+)?$"},
+          "dependsOn": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^astrofy(?:-[a-z0-9-]+)?$"}},
           "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}},
           "outputs": {"type": "array", "items": {"type": "string", "minLength": 1}},
           "status": {"enum": ["completed", "pending", "not_applicable"]},

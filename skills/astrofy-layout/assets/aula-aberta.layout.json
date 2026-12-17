@@ -1,0 +1,489 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/layout.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "landing",
+  "route": "/aula-aberta/",
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "hero",
+      "name": "Abertura com formulário",
+      "sectionType": "hero",
+      "layout": {
+        "kind": "grid",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "columns": 2,
+          "gap": {
+            "token": "--spacing-16"
+          },
+          "align": "start"
+        },
+        "mobile": {
+          "columns": 1,
+          "gap": {
+            "token": "--spacing-10"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "padding": {
+            "top": {
+              "token": "--spacing-20"
+            },
+            "bottom": {
+              "token": "--spacing-20"
+            }
+          }
+        },
+        "mobile": {
+          "padding": {
+            "top": {
+              "token": "--spacing-10"
+            },
+            "bottom": {
+              "token": "--spacing-12"
+            }
+          }
+        }
+      },
+      "children": [
+        {
+          "nodeType": "container",
+          "id": "hero-texto",
+          "layout": {
+            "kind": "column",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-6"
+              }
+            }
+          },
+          "motion": {
+            "entrance": {
+              "effect": "fade-up",
+              "durationMs": 500,
+              "staggerMs": 80
+            },
+            "reducedMotion": "static"
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "hero-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 1,
+                "size": "xl"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "hero.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "hero-lead",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "props": {
+                "size": "lg"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "hero.text"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "hero-dados",
+              "widget": {
+                "id": "icon-list",
+                "version": "1.0.0"
+              },
+              "props": {
+                "inline": true
+              },
+              "bindings": {
+                "items": {
+                  "source": "content",
+                  "path": "hero.meta"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "hero-imagem",
+              "widget": {
+                "id": "image",
+                "version": "1.0.0"
+              },
+              "props": {
+                "ratio": "16-9",
+                "rounded": "xl",
+                "loading": "eager",
+                "priority": "high"
+              },
+              "bindings": {
+                "src": {
+                  "source": "content",
+                  "path": "hero.image"
+                },
+                "alt": {
+                  "source": "content",
+                  "path": "hero.image.alt"
+                }
+              },
+              "hiddenOn": [
+                "mobile"
+              ]
+            }
+          ]
+        },
+        {
+          "nodeType": "container",
+          "id": "inscricao",
+          "name": "Cartão do formulário",
+          "htmlId": "inscricao",
+          "layout": {
+            "kind": "column",
+            "htmlTag": "div",
+            "desktop": {
+              "gap": {
+                "token": "--spacing-4"
+              }
+            }
+          },
+          "style": {
+            "desktop": {
+              "background": {
+                "token": "--color-card"
+              },
+              "borderRadius": {
+                "token": "--radius-2xl"
+              },
+              "boxShadow": {
+                "token": "--shadow-lg"
+              },
+              "padding": {
+                "top": {
+                  "token": "--spacing-8"
+                },
+                "right": {
+                  "token": "--spacing-8"
+                },
+                "bottom": {
+                  "token": "--spacing-8"
+                },
+                "left": {
+                  "token": "--spacing-8"
+                }
+              }
+            },
+            "mobile": {
+              "padding": {
+                "top": {
+                  "token": "--spacing-6"
+                },
+                "right": {
+                  "token": "--spacing-4"
+                },
+                "bottom": {
+                  "token": "--spacing-6"
+                },
+                "left": {
+                  "token": "--spacing-4"
+                }
+              }
+            }
+          },
+          "motion": {
+            "entrance": {
+              "effect": "fade-left",
+              "durationMs": 500,
+              "delayMs": 150
+            },
+            "reducedMotion": "static"
+          },
+          "children": [
+            {
+              "nodeType": "widget",
+              "id": "inscricao-titulo",
+              "widget": {
+                "id": "heading",
+                "version": "1.0.0"
+              },
+              "props": {
+                "level": 2,
+                "size": "md"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "form.title"
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "inscricao-formulario",
+              "widget": {
+                "id": "form",
+                "version": "1.0.0"
+              },
+              "props": {
+                "layout": "stacked"
+              },
+              "form": {
+                "conversion": {
+                  "eventName": "inscricao_aula_aberta"
+                },
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "required": true,
+                    "label": {
+                      "source": "content",
+                      "path": "form.fields.name.label"
+                    },
+                    "validation": {
+                      "minLength": 2,
+                      "maxLength": 120,
+                      "message": {
+                        "source": "content",
+                        "path": "form.fields.name.required"
+                      }
+                    }
+                  },
+                  {
+                    "name": "email",
+                    "type": "email",
+                    "required": true,
+                    "label": {
+                      "source": "content",
+                      "path": "form.fields.email.label"
+                    },
+                    "validation": {
+                      "message": {
+                        "source": "content",
+                        "path": "form.fields.email.invalid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "consent",
+                    "type": "consent",
+                    "required": true,
+                    "label": {
+                      "source": "content",
+                      "path": "form.fields.consent.label"
+                    }
+                  },
+                  {
+                    "name": "origem",
+                    "type": "hidden",
+                    "required": false,
+                    "value": "aula-aberta"
+                  }
+                ],
+                "submitLabel": {
+                  "source": "content",
+                  "path": "form.submit"
+                },
+                "messages": {
+                  "success": {
+                    "source": "content",
+                    "path": "form.success"
+                  },
+                  "error": {
+                    "source": "content",
+                    "path": "form.error"
+                  }
+                },
+                "spam": {
+                  "turnstile": {
+                    "siteKeyRef": "TURNSTILE_SITE_KEY",
+                    "secretKeyRef": "TURNSTILE_SECRET_KEY",
+                    "appearance": "managed"
+                  },
+                  "honeypot": {
+                    "fieldName": "website"
+                  }
+                }
+              }
+            },
+            {
+              "nodeType": "widget",
+              "id": "inscricao-confianca",
+              "widget": {
+                "id": "text",
+                "version": "1.0.0"
+              },
+              "props": {
+                "size": "sm",
+                "icon": "shield-check"
+              },
+              "bindings": {
+                "text": {
+                  "source": "content",
+                  "path": "form.trust"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "problema",
+      "sectionType": "problem",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-4"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "maxWidth": {
+            "value": "48rem"
+          },
+          "padding": {
+            "top": {
+              "token": "--spacing-16"
+            },
+            "bottom": {
+              "token": "--spacing-16"
+            }
+          }
+        }
+      },
+      "motion": {
+        "entrance": {
+          "effect": "fade-up",
+          "durationMs": 500
+        },
+        "reducedMotion": "static"
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "problema-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 2
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "problem.title"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "problema-texto",
+          "widget": {
+            "id": "text",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "problem.text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nodeType": "container",
+      "id": "programa",
+      "sectionType": "agenda",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "section",
+        "desktop": {
+          "gap": {
+            "token": "--spacing-6"
+          }
+        }
+      },
+      "style": {
+        "desktop": {
+          "maxWidth": {
+            "value": "48rem"
+          },
+          "padding": {
+            "bottom": {
+              "token": "--spacing-20"
+            }
+          }
+        }
+      },
+      "motion": {
+        "entrance": {
+          "effect": "fade-up",
+          "durationMs": 500,
+          "staggerMs": 100
+        },
+        "reducedMotion": "static"
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "programa-titulo",
+          "widget": {
+            "id": "heading",
+            "version": "1.0.0"
+          },
+          "props": {
+            "level": 2
+          },
+          "bindings": {
+            "text": {
+              "source": "content",
+              "path": "agenda.title"
+            }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "programa-lista",
+          "widget": {
+            "id": "check-list",
+            "version": "1.0.0"
+          },
+          "bindings": {
+            "items": {
+              "source": "content",
+              "path": "agenda.items"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Modelo da skill astrofy-layout para a LANDINGSPEC de exemplo `/aula-aberta/`, com o conteúdo de exemplo da skill astrofy-content. Cabeçalho e rodapé vêm dos templates `header-landing` e `footer-legal` citados na spec (navegação `focus`)."
+}

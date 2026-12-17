@@ -10,7 +10,7 @@
     "agent": { "enum": ["codex", "claude"] },
     "files": {
       "type": "object",
-      "propertyNames": { "pattern": "^\\.(?:agents|claude)/skills/astrofy-[a-z0-9-]+/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+$" },
+      "propertyNames": { "pattern": "^\\.(?:agents|claude)/skills/astrofy(?:-[a-z0-9-]+)?/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+$" },
       "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
     }
   }

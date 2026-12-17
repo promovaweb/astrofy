@@ -115,9 +115,9 @@ const TASK_ORDER=['route','content','check'];
 /** Três tarefas fixas por página: rota, conteúdo e validação, nessa ordem de dependência. */
 function taskTemplates(route:string,contentSkill:string):TaskTemplate[] {
   return [
-    {taskId:'route',title:`Criar a rota ${route}`,primarySkill:'astrofy-routing',dependsOn:[],files:[route],steps:['Criar a rota com o layout atual.']},
+    {taskId:'route',title:`Criar a rota ${route}`,primarySkill:'astrofy-pages',dependsOn:[],files:[route],steps:['Criar a rota com o layout atual.']},
     {taskId:'content',title:'Aplicar conteúdo e seções',primarySkill:contentSkill,dependsOn:['route'],files:[route],steps:['Implementar as seções na ordem aprovada.']},
-    {taskId:'check',title:'Validar a página',primarySkill:'astrofy-checkup',dependsOn:['content'],files:[],steps:['Executar npm run check.','Executar astrofy check --browser.']},
+    {taskId:'check',title:'Validar a página',primarySkill:'astrofy-quality',dependsOn:['content'],files:[],steps:['Executar npm run check.','Executar astrofy check --browser.']},
   ];
 }
 /** Lê nomes de diretório para reservar ids sem colidir, antes de qualquer escrita. */
@@ -142,7 +142,7 @@ export async function planPage(root:string,slug:string,dryRun=false) {
   const execute=async()=>{
     const relative=`${pageFile(slug)}/page-spec.json`,text=await readFile(await safePath(root,relative),'utf8');
     const spec:any=JSON.parse(text);validate<any>('page-spec',spec);if(spec.status!=='ready')throw new AstrofyError('A especificação precisa estar pronta antes do plano.');
-    const contentSkillByType:Record<PageType,string>={sales:'astrofy-landing-pages',product:'astrofy-page-design',service:'astrofy-page-design',homepage:'astrofy-homepage',about:'astrofy-page-design',contact:'astrofy-forms',pricing:'astrofy-landing-pages'};
+    const contentSkillByType:Record<PageType,string>={sales:'astrofy-landings',product:'astrofy-content',service:'astrofy-content',homepage:'astrofy-content',about:'astrofy-content',contact:'astrofy-content',pricing:'astrofy-content'};
     const templates=taskTemplates(routeFile(spec.route),contentSkillByType[spec.type as PageType]);
     const {items:existingAll}=await listSitespecs(root);
     const existingByTask=new Map(existingAll.filter(item=>item.frontmatter.page===slug).map(item=>[item.frontmatter.task,item]));

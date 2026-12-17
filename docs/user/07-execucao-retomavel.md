@@ -134,4 +134,4 @@ agir, não para agir primeiro e descobrir o estado depois:
 | --- | --- |
 | Natureza | Procedimental |
 | Escopo | Estados, execução e retomada das tarefas técnicas |
-| Autoridade | Contrato de sitespec e `astrofy-implementation-planner` |
+| Autoridade | Contrato de sitespec e `astrofy-tasks` |

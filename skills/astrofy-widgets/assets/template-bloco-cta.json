@@ -1,0 +1,106 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/template.schema.json",
+  "contractVersion": "1.0.0",
+  "id": "template-bloco-cta",
+  "version": "1.0.0",
+  "name": "Chamada final com uma ação",
+  "description": "Bloco de fechamento com título, texto curto e um botão. Global: editar o bloco muda todas as páginas que o referenciam.",
+  "category": "cta",
+  "origin": {
+    "source": "site"
+  },
+  "thumbnail": {
+    "path": "src/content/templates/thumbs/template-bloco-cta.png",
+    "alt": "Faixa centralizada com título, uma linha de texto e um botão"
+  },
+  "kind": "block",
+  "global": true,
+  "tree": [
+    {
+      "nodeType": "container",
+      "id": "cta-raiz",
+      "name": "Faixa da chamada",
+      "layout": {
+        "kind": "column",
+        "contentWidth": "boxed",
+        "htmlTag": "div",
+        "desktop": {
+          "align": "center",
+          "gap": { "token": "--spacing-6" }
+        }
+      },
+      "style": {
+        "desktop": {
+          "background": { "token": "--color-primary-950" },
+          "color": { "token": "--color-primary-50" },
+          "borderRadius": { "token": "--radius-2xl" },
+          "padding": {
+            "top": { "token": "--spacing-16" },
+            "right": { "token": "--spacing-8" },
+            "bottom": { "token": "--spacing-16" },
+            "left": { "token": "--spacing-8" }
+          },
+          "textAlign": "center"
+        },
+        "mobile": {
+          "borderRadius": { "value": "0" },
+          "padding": {
+            "top": { "token": "--spacing-12" },
+            "bottom": { "token": "--spacing-12" }
+          }
+        }
+      },
+      "motion": {
+        "entrance": { "effect": "fade-up", "durationMs": 500 },
+        "reducedMotion": "static"
+      },
+      "children": [
+        {
+          "nodeType": "widget",
+          "id": "cta-titulo",
+          "widget": { "id": "heading", "version": "1.0.0" },
+          "props": { "level": 2, "size": "xl" },
+          "bindings": {
+            "text": { "source": "content", "path": "title" }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "cta-texto",
+          "widget": { "id": "text", "version": "1.0.0" },
+          "props": { "size": "lg", "align": "center" },
+          "bindings": {
+            "text": { "source": "content", "path": "text" }
+          }
+        },
+        {
+          "nodeType": "widget",
+          "id": "cta-botao",
+          "widget": { "id": "button", "version": "1.0.0" },
+          "props": { "variant": "primary", "size": "lg" },
+          "bindings": {
+            "label": { "source": "content", "path": "action.label" },
+            "href": { "source": "content", "path": "action.href" }
+          },
+          "motion": {
+            "hover": { "effect": "lift", "durationMs": 150 },
+            "reducedMotion": "reduced"
+          }
+        }
+      ]
+    }
+  ],
+  "sampleContent": {
+    "placeholder": true,
+    "locale": "pt-BR",
+    "data": {
+      "title": "Título da chamada final",
+      "text": "Uma frase sobre o que a pessoa ganha ao clicar.",
+      "action": {
+        "label": "Texto do botão",
+        "href": "/destino/"
+      }
+    }
+  },
+  "notes": "As ligações `content` deste bloco se resolvem sob o `contentBase` da instância na página (por exemplo `cta`, lendo `cta.title`)."
+}

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-17
+
+- Troca as 55 skills do 0.14 pelo mapa da fase 2 do Astrofy Studio 1.0: a orquestradora `astrofy` e 20 skills por área (setup, tasks, pages, landings, content, copy, brand, design, theme, layout, widgets, collections, seo, structured-data, images, performance, accessibility, data, quality e deploy), escritas sobre os contratos de `contracts/` e válidas com e sem o Studio.
+- Acrescenta os scripts portáteis das skills: `validar-contrato.mjs` (orquestradora), `conferir-layout.mjs` (conferência cruzada de layout, widgets e templates), `medir-pagespeed.mjs` e `axe-paginas.mjs`.
+- Regrava o catálogo, os links em `.agents/skills/` e `.claude/skills/`, o `skills install`, a matriz e a documentação; `docs/skills.md` traz a tabela de correspondência entre as skills do 0.14 e as do 0.15. O teste `skill-library` confere frontmatter, links, termos vetados e modelos de cada skill.
+
 ## [0.14.14] - 2026-12-17
 
 - Corrige o teste do SQL dos D1 no Windows, que comparava o arquivo versionado sem normalizar as quebras de linha CRLF do checkout e impediu a release da 0.14.13.

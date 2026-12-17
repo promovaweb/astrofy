@@ -39,9 +39,9 @@
 ## O que é
 
 O Astrofy reúne skills, um CLI e um painel no terminal para trabalhar em sites
-Astro existentes. Você descreve o trabalho ao agente. Ele escolhe a skill
-especialista, faz as perguntas de conteúdo e apresenta o plano antes de alterar
-o código.
+Astro existentes. Você descreve o trabalho ao agente. A orquestradora `astrofy`
+escolhe entre as 20 skills por área, faz as perguntas de conteúdo e apresenta o
+plano antes de alterar o código.
 
 O pacote não cria um site do zero e não inclui template. Ele opera sobre um
 projeto Astro que já existe, mesmo que ainda esteja no início.
@@ -88,14 +88,19 @@ suas próprias palavras:
 > projeto, conversar comigo sobre o conteúdo e apresentar um plano antes de
 > implementar.
 
-O agente encaminha o pedido conforme o escopo:
+A orquestradora `astrofy` lê o pedido, confere se o Astrofy Studio está
+instalado e encaminha conforme o escopo:
 
-- **Projeto inteiro:** `astrofy-setup` mapeia a implementação, prepara os
-  contratos ausentes e coordena as demais skills.
-- **Página nova:** `astrofy-page-planner` conduz a entrevista e registra a
-  especificação em `.astrofy/pages/<slug>/`.
-- **Ajuste pontual:** `astrofy-sitespec-create` registra a tarefa em
-  `.sitespec/` e `astrofy-sitespec-implement` executa a checklist.
+- **Projeto inteiro:** `astrofy-setup` adota o Astrofy no site, escreve o
+  `astrofy.toml` e monta a estrutura de pastas.
+- **Página nova:** `astrofy-tasks` abre a tarefa, `astrofy-pages` conduz a
+  entrevista e grava a PAGESPEC, e `astrofy-content` e `astrofy-layout`
+  escrevem o conteúdo e o layout.
+- **Ajuste pontual:** `astrofy-tasks` registra a tarefa e acompanha a
+  checklist até a entrega.
+
+O mapa das 21 skills e a correspondência com as skills do 0.14 estão na
+[referência das skills](https://github.com/promovaweb/astrofy/blob/main/docs/skills.md).
 
 Pelo terminal, a mesma adoção pode ser conferida antes de gravar:
 
@@ -158,16 +163,16 @@ com `astrofy browser install` e remova com `astrofy browser remove`.
 
 ### Trabalhar no design
 
-A skill `astrofy-design` acrescenta composição visual, estudo de referências,
-auditoria e redesign, com as referências e as paletas incluídas localmente.
+A skill `astrofy-design` mantém o guia `DESIGN.md`, a intenção de design de
+cada página e a revisão item a item com capturas. Os valores ficam no tema,
+com a `astrofy-theme`, e a estrutura no layout, com a `astrofy-layout`.
 
 ```bash
-astrofy skills install --agent codex --skill astrofy-design
+astrofy skills install --agent codex --skill astrofy,astrofy-design,astrofy-theme
 ```
 
-Depois peça ao agente `astrofy-design build`, `astrofy-design study`,
-`astrofy-design audit` ou `astrofy-design redesign`. Esses nomes são modos da
-skill e não comandos do CLI.
+Depois peça ao agente, por exemplo, para criar o `DESIGN.md` do site ou revisar
+uma página no celular e no modo escuro.
 
 ## Uso com agentes
 
@@ -183,7 +188,7 @@ escreve fora do site aberto.
 - `--root` aponta um site específico quando o diretório atual não é a raiz.
 
 ```bash
-astrofy skills install --agent claude --skill astrofy-seo,astrofy-geo --root apps/site
+astrofy skills install --agent claude --skill astrofy,astrofy-seo,astrofy-structured-data --root apps/site
 astrofy skills list --json
 ```
 

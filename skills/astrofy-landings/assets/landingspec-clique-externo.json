@@ -1,0 +1,136 @@
+{
+  "$schema": "https://astrofy.promovaweb.com/contracts/1.0/landingspec.schema.json",
+  "contractVersion": "1.0.0",
+  "kind": "landing",
+  "route": "/campanhas/curso-caixa/",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR", "en"],
+  "offer": {
+    "source": "copy/ofertas/curso-caixa.md",
+    "extraSources": ["copy/ofertas/garantia.md#prazo"],
+    "summary": "Curso gravado com oito módulos e planilha de fechamento de caixa, com preço de lançamento.",
+    "sharedRef": "preco-curso-caixa",
+    "pricing": {
+      "model": "paid",
+      "amount": 297,
+      "currency": "BRL",
+      "billingPeriod": "once",
+      "validUntil": "2027-03-31T23:59:59-03:00"
+    }
+  },
+  "traffic": {
+    "campaign": "lancamento_curso_caixa",
+    "sources": [
+      {
+        "id": "parceiro-contabil",
+        "channel": "partner",
+        "platform": "Escritório parceiro",
+        "utm": {"source": "parceiro-contabil", "medium": "referral"}
+      },
+      {
+        "id": "busca",
+        "channel": "ad",
+        "platform": "Anúncio de busca",
+        "utm": {"source": "busca", "medium": "cpc", "term": "curso-fechamento-de-caixa"}
+      }
+    ]
+  },
+  "conversion": {
+    "action": "outbound-click",
+    "label": "Ir para o pagamento do curso",
+    "eventName": "clique_checkout_curso",
+    "destination": {
+      "kind": "other",
+      "service": "Checkout",
+      "url": "https://pagamento.exemplo.com.br/curso-caixa"
+    },
+    "notes": "A compra concluída acontece no checkout; o site mede o clique. A conferência de vendas por campanha fica no relatório do checkout."
+  },
+  "argument": {
+    "pain": "O dono da loja passa a noite conferindo o caixa e ainda fecha com diferença.",
+    "promise": "Fechar o caixa em quinze minutos com um roteiro que qualquer pessoa da equipe segue.",
+    "proof": [
+      "Planilha usada pela própria equipe desde 2024.",
+      "Aula de amostra liberada na página."
+    ],
+    "objections": [
+      {"objection": "E se não servir para a minha loja?", "answer": "A garantia devolve o valor em 15 dias, pelo email de boas-vindas."}
+    ],
+    "notes": "Público conhece soluções. Topo com resultado e preço de lançamento; depois a diferença frente a contratar alguém, a aula de amostra, a garantia e a ação."
+  },
+  "experiments": [
+    {
+      "id": "preco-no-topo",
+      "hypothesis": "Mostrar o preço no topo reduz a saída de quem chega pela busca procurando valor.",
+      "change": "O preço passou do fim da página para o topo, ao lado do botão.",
+      "changedAt": "2027-03-10T10:00:00-03:00",
+      "before": {"start": "2027-02-24T00:00:00-03:00", "end": "2027-03-09T23:59:59-03:00"},
+      "after": {"start": "2027-03-10T10:00:00-03:00", "end": "2027-03-23T23:59:59-03:00"},
+      "status": "measured",
+      "taskId": "0021",
+      "result": {
+        "effect": "neutral",
+        "summary": "Exemplo: a taxa de clique passou de 2,0% para 2,1% com tráfego parecido; a diferença fica dentro da variação semanal."
+      }
+    }
+  ],
+  "lifecycle": {
+    "startsAt": "2027-02-24T00:00:00-03:00",
+    "endsAt": "2027-03-31T23:59:59-03:00",
+    "onEnd": {
+      "httpStatus": 410,
+      "notes": "O curso sai de venda depois do lançamento e não há página equivalente."
+    }
+  },
+  "navigation": {
+    "mode": "full",
+    "notes": "O parceiro exige que a página mostre o menu do site para quem quiser conhecer a empresa antes de comprar."
+  },
+  "content": {
+    "files": {
+      "pt-BR": "src/content/landings/campanhas/curso-caixa.pt-BR.json",
+      "en": "src/content/landings/campanhas/curso-caixa.en.json"
+    },
+    "layout": "src/content/landings/campanhas/curso-caixa.layout.json",
+    "sharedRefs": ["preco-curso-caixa"]
+  },
+  "design": {
+    "rules": [],
+    "mood": "Comercial e confiante, com o preço e o botão sempre visíveis no celular.",
+    "motion": {"level": "subtle", "reducedMotion": "reduced"},
+    "references": [],
+    "approved": [
+      {"scope": "content", "approvedAt": "2027-02-22T15:00:00-03:00", "approvedBy": "Responsável pelo conteúdo", "locale": "pt-BR", "taskId": "0019"}
+    ]
+  },
+  "seo": {
+    "pt-BR": {
+      "targetQueries": [
+        {"query": "curso fechamento de caixa", "priority": "primary"}
+      ],
+      "searchIntent": "transactional",
+      "canonical": "https://exemplo.com.br/campanhas/curso-caixa/",
+      "indexable": true,
+      "structuredDataTypes": ["Course"],
+      "internalLinks": []
+    },
+    "en": {
+      "targetQueries": [],
+      "searchIntent": "transactional",
+      "canonical": "https://exemplo.com.br/en/campanhas/curso-caixa/",
+      "indexable": false,
+      "structuredDataTypes": [],
+      "internalLinks": [],
+      "notes": "Versão em inglês só para o parceiro internacional, fora da busca."
+    }
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2027-02-24T09:00:00-03:00"
+  },
+  "history": {
+    "createdAt": "2027-02-10T10:00:00-03:00",
+    "updatedAt": "2027-03-24T09:00:00-03:00",
+    "lastTaskId": "0021"
+  }
+}
