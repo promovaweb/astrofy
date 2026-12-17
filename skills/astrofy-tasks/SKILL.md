@@ -80,6 +80,8 @@ Siga [references/fila-e-git.md](references/fila-e-git.md):
 - Com outra tarefa em `in-progress`, salve a nova como `queued` com `queue`.
 - Sem tarefa ativa e sem dependência pendente, crie a branch dedicada
   (`task/<id>-<slug>`), preencha `git` e mude `status` para `in-progress`.
+- Repositório ainda sem commits (a `main` não existe): siga
+  [references/fila-e-git.md](references/fila-e-git.md#repositório-sem-commits).
 
 ### 4. Executar item a item
 

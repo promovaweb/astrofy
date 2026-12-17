@@ -31,7 +31,9 @@ projeto. Sem `node_modules`, a versão instalada fica como "não conferida";
 não instale dependências só para completar a tabela.
 
 Rode as verificações que o projeto já tem (`npx astro check` e os scripts
-de teste do `package.json`) e registre o resultado. Falha anterior à adoção
+de teste do `package.json`) e registre o resultado. Sem `node_modules`,
+não rode nem instale: registre `não rodou: dependências não instaladas`
+e siga a adoção. Falha anterior à adoção
 fica registrada como anterior, não é corrigida aqui.
 
 ## 3. Conferir a versão do Astro

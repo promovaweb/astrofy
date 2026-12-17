@@ -57,6 +57,24 @@ Com a rota e os idiomas confirmados, crie o arquivo inicial
 `defaultLocale`, `locales`, `pageType`, `content` (caminhos derivados da
 rota), `migration`, `publication: { "status": "draft" }` e `history`.
 
+#### Arquivo em construção
+
+O schema `pagespec` exige também `design`, `seo`, `templates` e
+`expectedSections`, que só chegam com as respostas. Até o fim da entrevista
+o arquivo é um rascunho em construção e **não passa no schema**. Isso é
+esperado. Não preencha esses blocos com valores provisórios só para
+validar: valor que ninguém escolheu vira resposta inventada.
+
+Durante a entrevista:
+
+1. Depois de cada gravação, rode o validador. Os únicos erros aceitos são
+   `must have required property` dos blocos ainda não respondidos
+   (`design`, `seo`, `templates`, `expectedSections`). Qualquer outro erro
+   (campo a mais, `enum`, `pattern`, tipo) é corrigido na hora.
+2. Não encaminhe a spec, não marque o item da SITEPEC e não rode as
+   conferências cruzadas enquanto o validador acusar falta de bloco.
+3. A validação que conta é a da revisão final, com o arquivo inteiro.
+
 ### 2. Arquitetura de seções (`expectedSections`)
 
 Apresente três composições materialmente diferentes para o tipo de página
@@ -70,7 +88,12 @@ de cada seção. Grave as seções aprovadas em `expectedSections`, marcando
 Se o site tiver mais de um cabeçalho, rodapé ou modelo de página, confirme
 `headerId`, `footerId` e `pageTemplateId` (quando aplicável). Se houver um
 único cabeçalho e rodapé padrão no site, assuma-os e apenas confirme no
-resumo final.
+resumo final. Se o site ainda não tem nenhum modelo salvo, siga
+[tipos-e-migracao.md](tipos-e-migracao.md#site-sem-modelos-salvos): ids
+reservados dos modelos iniciais e encaminhamento para a `astrofy-widgets`.
+
+A `SKILL.md` da `astrofy-pages` segue esta mesma ordem: seções primeiro,
+modelos depois.
 
 ### 4. Intenção de design (`design`)
 
@@ -99,7 +122,10 @@ Para cada idioma em `locales`:
 - `structuredDataTypes`: tipos do schema.org que o conteúdo visível vai
   sustentar (como `FAQPage`, `BreadcrumbList`, `Product`, `Service`,
   `Organization`, `BlogPosting`);
-- `internalLinks`: rotas `outbound` e `inbound` esperadas.
+- `internalLinks`: rotas `outbound` e `inbound` esperadas. Só entram rotas
+  que já existem em `src/pages/` ou têm spec em `specs/`. Destino que ainda
+  não existe (uma página de contato a criar, por exemplo) fica em `notes`
+  como pendência, sem rota inventada no `internalLinks`.
 
 ### 6. Conteúdo compartilhado e publicação
 
@@ -128,3 +154,20 @@ Antes de encerrar a skill:
    portátil.
 3. Aguarde a confirmação da pessoa antes de encaminhar para
    `astrofy-content` (ou `astrofy-copy`) e `astrofy-layout`.
+
+## Sem pessoa para responder
+
+Em modo de ensaio ou execução automática, ninguém responde às perguntas.
+Mesmo assim, a entrevista segue uma pergunta por vez:
+
+1. Escolha a opção recomendada e grave no campo dela, atualizando
+   `history.updatedAt`, antes de passar à próxima pergunta.
+2. Acrescente às `notes` da raiz uma linha por escolha:
+   `Sem confirmação de pessoa: <pergunta> -> <opção recomendada>`.
+3. Quando o roteiro não traz opção recomendada, monte as três a partir do
+   que o projeto mostra e registre isso na mesma linha.
+4. Na revisão final, o resumo vai para o relato em vez de esperar a
+   confirmação. O item da PAGESPEC na SITEPEC pode ficar `done`, mas o
+   encaminhamento para `astrofy-content`, `astrofy-copy` e `astrofy-layout`
+   fica só registrado na checklist, sem executar, e a página continua com
+   `publication.status: "draft"`.

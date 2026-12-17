@@ -55,6 +55,27 @@ A PAGESPEC registra o resultado para esta rota pelo id de cada modelo:
 - Confirme os ids em `src/content/templates/` ou nas PAGESPECs existentes do
   site para não inventar nomes paralelos.
 
+### Site sem modelos salvos
+
+`headerId` e `footerId` são obrigatórios mesmo quando
+`src/content/templates/` está vazio e nenhuma PAGESPEC cita modelos. Nesse
+caso:
+
+1. Grave os ids dos modelos iniciais da `astrofy-widgets`
+   (`header-site-principal` e `footer-site-principal`, de
+   `assets/template-cabecalho.json` e `assets/template-rodape.json` daquela
+   skill). Não crie nomes próprios.
+2. Escreva em `templates.notes`: `Modelos reservados; ainda não existem em
+   src/content/templates/. Criar pela astrofy-widgets.`
+3. Inclua na SITEPEC ativa um item para a `astrofy-widgets` criar os dois
+   modelos antes do layout (por exemplo, `wg01`), e registre no relato que
+   a existência dos modelos ficou sem conferir.
+4. Não omita `pageTemplateId` por falta de modelo: ele é opcional e só
+   entra quando a rota usa um modelo de página compartilhado.
+
+Sem pessoa para responder, essa é a opção recomendada; não faça pergunta
+sobre modelos que ainda não existem.
+
 ## 4. Migração de página `.astro` na primeira tarefa
 
 Num site Astro que adotou o Astrofy 1.0, as páginas existentes em

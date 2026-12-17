@@ -4,6 +4,11 @@
 
 contractVersion = "1.0.0"
 
+# Campos da raiz (contractVersion e notes) ficam aqui, antes da primeira
+# seção entre colchetes. Em TOML, um campo escrito depois de [limits]
+# pertence a [limits] e o schema o recusa.
+# notes = "Pendências do setup, em Markdown."
+
 [site]
 id = "meu-site"
 name = "Meu Site"
@@ -11,7 +16,8 @@ domain = "meu-site.com.br"
 url = "https://meu-site.com.br"
 defaultLocale = "pt-BR"
 locales = ["pt-BR"]
-trailingSlash = "always"
+# Igual ao trailingSlash do astro.config.*. Ausente lá, o Astro usa "ignore".
+trailingSlash = "ignore"
 
 [paths]
 specs = "specs"

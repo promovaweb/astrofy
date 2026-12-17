@@ -47,8 +47,14 @@ Depois da resposta:
 
 Com a rota e os idiomas confirmados, crie a spec com o que já é certo e
 deixe os blocos obrigatórios para a entrevista. Até o fim da entrevista o
-arquivo pode não passar no schema: valide por bloco e só encaminhe quando
-passar inteiro.
+arquivo é um rascunho em construção e não passa no schema, o que é
+esperado. Não preencha blocos com valores provisórios só para validar.
+
+Depois de cada gravação, rode o validador. Os únicos erros aceitos são
+`must have required property` dos blocos ainda não respondidos (`offer`,
+`traffic`, `conversion`, `argument`, `lifecycle`, `design` e `seo`).
+Qualquer outro erro (campo a mais, `enum`, `pattern`, tipo)
+é corrigido na hora. Só encaminhe a spec quando ela passar inteira.
 
 ```json
 {

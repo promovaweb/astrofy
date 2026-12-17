@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-17
+
+- Corrige o teste `skill-library` no Windows: a leitura do frontmatter normaliza as quebras CRLF do checkout, que impediram a release da 0.15.0 (a tag v0.15.0 ficou sem release).
+- Aplica as correções do ensaio das skills em Claude Code, Codex, agy e OpenCode: site recém-instalado deixa de ser lido como projeto 0.14, setup mínimo quando o pedido é só planejar, rascunho de spec validado no fim da entrevista, ids reservados de cabeçalho e rodapé num site sem modelos, branch da tarefa num repositório sem commits, `notes` e `trailingSlash` no `astrofy.toml`, ids `{#id}` no `DESIGN.md`, validação com pasta temporária em `.astrofy/cache/`, linha do Studio para qualquer CLI anterior ao 1.0 e gravação da opção recomendada quando não há pessoa para responder.
+
 ## [0.15.0] - 2026-12-17
 
 - Troca as 55 skills do 0.14 pelo mapa da fase 2 do Astrofy Studio 1.0: a orquestradora `astrofy` e 20 skills por área (setup, tasks, pages, landings, content, copy, brand, design, theme, layout, widgets, collections, seo, structured-data, images, performance, accessibility, data, quality e deploy), escritas sobre os contratos de `contracts/` e válidas com e sem o Studio.

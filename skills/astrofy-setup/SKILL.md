@@ -49,8 +49,14 @@ Modelos em `assets/`: [astrofy.toml](assets/astrofy.toml) e
 ### 1. Reconhecer o projeto
 
 - Sem `package.json` com `astro`: site novo.
-- Com Astro e sem `astrofy.toml`: projeto existente. Se houver
-  `.astrofy/config/`, `.sitespec/` ou `VIEWSPEC.md`, é um projeto do 0.14.
+- Com Astro e sem `astrofy.toml`: projeto existente. É um projeto do 0.14
+  só se houver trabalho no formato antigo: `.sitespec/`, `VIEWSPEC.md`,
+  `viewspec/`, `designfy.json`, `.astrofy/pages/` ou
+  `.astrofy/setup-state.json`. A pasta `.astrofy/config/` sozinha é
+  gravada pelo `astrofy init` e pelo `skills install` da linha 0.15: o site
+  é adotado, não migrado, e `project.json` e `paths.json` servem de fonte
+  para `[site]` e `[paths]`
+  ([migracao-014.md](references/migracao-014.md#como-reconhecer-o-014)).
 - Com `astrofy.toml`: o pedido é ajuste de configuração; vá direto ao
   bloco pedido em [references/astrofy-toml.md](references/astrofy-toml.md).
 
@@ -78,7 +84,9 @@ sem apagar nada que já exista.
 Crie ou ligue o D1 e o R2 do site, aplique o SQL do D1 e registre os nomes
 públicos, pelo roteiro de [references/cloudflare.md](references/cloudflare.md).
 Se a pessoa ainda não tem acesso à conta, deixe os nomes escolhidos no
-`astrofy.toml` e registre a pendência.
+`astrofy.toml` e registre a pendência. Quando o pedido é só planejar, esta
+etapa fica sempre para depois, pelo setup mínimo da orquestradora
+(`../astrofy/SKILL.md`, passo 2.1).
 
 ### 6. Idiomas e rotas
 
@@ -93,7 +101,9 @@ Valide o `astrofy.toml` (`astrofy check` ou o validador portátil da skill
 
 ## Saída
 
-A linha do Studio, o tipo de projeto (novo, existente ou migrado do 0.14),
+A linha do Studio, o tipo de projeto (novo, adotado ou migrado do 0.14;
+site com só `.astrofy/config/` conta como adotado), se o setup foi mínimo
+(pedido só de planejamento) ou completo,
 o `astrofy.toml` validado, as pastas criadas, os nomes do D1 e do R2 (e se
 foram criados ou só reservados), os idiomas, as pendências com a pessoa e,
 na migração, a lista do que foi convertido e do que ficou para a primeira

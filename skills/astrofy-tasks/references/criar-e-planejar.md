@@ -5,8 +5,10 @@ SITEPEC executável em `specs/tasks/<id>-<slug>.json`.
 
 ## 1. Ler o estado antes de criar
 
-1. Leia `astrofy.toml` para confirmar o caminho de tarefas (`paths.tasks`,
-   padrão `specs/tasks`).
+1. Leia `astrofy.toml` para confirmar o caminho das specs (`paths.specs`,
+   padrão `specs`). As tarefas ficam sempre em `<paths.specs>/tasks/`: o
+   contrato `astrofy-toml` não tem `paths.tasks`, e o bloco `[paths]`
+   recusa campo desconhecido.
 2. Liste todos os arquivos `specs/tasks/*.json`:
    - Confira se já existe tarefa aberta (`draft`, `queued`, `in-progress`,
      `review` ou `measuring`) com o mesmo objetivo ou para a mesma rota. Se
@@ -57,7 +59,18 @@ Ou descreva outra resposta.
 ```
 
 Grave a resposta no JSON da SITEPEC (no campo próprio ou em `notes`) antes
-de passar para a pergunta seguinte.
+de passar para a pergunta seguinte. Sem pessoa para responder, grave a opção
+recomendada e acrescente a `notes` a linha
+`Sem confirmação de pessoa: <pergunta> -> <opção recomendada>`.
+
+Diferente da PAGESPEC e da LANDINGSPEC, a SITEPEC nasce completa: todos os
+campos obrigatórios do schema (`contractVersion`, `id`, `slug`, `title`,
+`summary`, `status`, `createdAt`, `updatedAt`, `scope` e `checklist`) são
+conhecidos na criação. Parta de
+[../assets/sitepec-padrao.json](../assets/sitepec-padrao.json) e valide
+desde a primeira gravação; uma resposta posterior só ajusta campos já
+existentes. Se ainda faltar o escopo, a tarefa nasce em `draft` com a
+checklist mínima que o pedido já define.
 
 ## 4. Decompor a checklist
 

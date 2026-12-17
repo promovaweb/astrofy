@@ -17,6 +17,13 @@ e o `astrofy check` confere.
 4. **Boas práticas do Astrofy** quando as fontes acima não respondem. Entra
    como `@agente`.
 
+Se o site ainda não tem arquivo de tema nem `brand/identidade.md`, não crie
+arquivos vazios só para o cabeçalho do guia: escreva `Tema: pendente
+(astrofy-theme)` e `Marca: pendente (astrofy-brand)` e siga.
+
+O `DESIGN.md` inicial da `astrofy-setup` já usa este formato de id
+(`{#cor-01}`, `{#mov-01}`). Ao completar o guia, preserve esses ids.
+
 ## Entrevista curta (quando faltar direção)
 
 Pergunte **uma coisa por vez**, com três opções descritas (a recomendada

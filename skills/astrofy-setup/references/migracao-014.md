@@ -7,16 +7,31 @@ nela.
 
 ## Como reconhecer o 0.14
 
+O sinal do 0.14 é trabalho feito no formato antigo. Basta um destes
+arquivos, sem `astrofy.toml`, para o roteiro desta página valer:
+
 | Arquivo do 0.14 | O que é |
 | --- | --- |
-| `.astrofy/config/*.json` | contratos de projeto, caminhos, recursos, políticas |
-| `.astrofy/setup-state.json` | estado da coordenação do setup antigo |
-| `.astrofy/pages/<slug>/interview.json` e `page-spec.json` | entrevista e conteúdo aprovado de uma página |
-| `.astrofy/docs/` | documentação gerada pelas skills antigas |
 | `.sitespec/<id>-<slug>/SITEPEC.md` | tarefa com front matter YAML |
 | `VIEWSPEC.md` na raiz | guia de design do Designfy |
 | `viewspec/<id>-<slug>/VIEWSPEC.md` | especificação de uma tela |
 | `designfy.json` | configuração do Designfy |
+| `.astrofy/pages/<slug>/interview.json` e `page-spec.json` | entrevista e conteúdo aprovado de uma página |
+| `.astrofy/setup-state.json` | estado da coordenação do setup antigo |
+
+A pasta `.astrofy/config/` sozinha **não** indica o 0.14. O `astrofy init`
+e o `astrofy skills install` da linha 0.15 também a gravam
+(`project.json`, `paths.json`, `installed-<agente>.json` e afins), com
+`schemaVersion` `1.0.0`. Um site com `.astrofy/config/` e nenhum arquivo da
+tabela é um site recém-preparado: siga
+[projeto-existente.md](projeto-existente.md) (adoção), aproveitando
+`project.json` e `paths.json` como fonte para `[site]` e `[paths]`, e não
+registre migração no relato.
+
+| Arquivo de apoio | O que é | Uso na adoção ou na migração |
+| --- | --- | --- |
+| `.astrofy/config/*.json` | projeto, caminhos, recursos, políticas e manifestos de skills instaladas | fonte para `[site]` e `[paths]`; os manifestos `installed-*.json` ficam como estão |
+| `.astrofy/docs/` | documentação gerada pelas skills antigas | só leitura |
 
 ## Com o Studio
 
@@ -38,7 +53,7 @@ ficam até a pessoa aprovar o resultado.
 
 ### 1. Ler o projeto antigo
 
-Se o CLI comunitário 0.14 estiver instalado, `astrofy sitespec list --json`
+Se o CLI comunitário (0.x) estiver instalado, `astrofy sitespec list --json`
 devolve as tarefas já validadas pelo contrato antigo, com id, estado e
 dependências. Sem ele, leia o front matter de cada `SITEPEC.md`.
 
@@ -93,8 +108,9 @@ fica só em JSON, e isso entra no relato.
 ### 4. Guia de design: `VIEWSPEC.md` para `DESIGN.md`
 
 Copie as regras do `VIEWSPEC.md` para o `DESIGN.md`, uma regra por linha,
-cada uma com um id entre colchetes (`[tema.tokens]`). Preserve os ids que o
-guia antigo já tinha, convertidos para minúsculas com hífens ou pontos.
+cada uma com a origem e o id no formato `{#id}` do guia
+(`... @agente {#cor-01}`), o mesmo da `astrofy-design`. Preserve os ids que
+o guia antigo já tinha, convertidos para minúsculas com hífens ou pontos.
 Mantenha as seções de aprendizados. A `astrofy-design` revisa o guia depois.
 
 ### 5. Páginas: só na primeira tarefa
@@ -121,5 +137,6 @@ Siga [estrutura.md](estrutura.md), [cloudflare.md](cloudflare.md) e
 2. Mostre à pessoa a tabela de conversão (tarefas, estados, regras do
    guia) e a lista de páginas a migrar.
 3. Com a aprovação dela, os arquivos antigos (`.sitespec/`,
-   `VIEWSPEC.md`, `viewspec/`, `.astrofy/config/`, `.astrofy/pages/`,
-   `designfy.json`) podem sair numa tarefa própria. Até lá, ficam.
+   `VIEWSPEC.md`, `viewspec/`, `.astrofy/pages/`, `designfy.json`) podem
+   sair numa tarefa própria. Até lá, ficam. `.astrofy/config/` fica sempre:
+   o instalador de skills grava ali os manifestos `installed-*.json`.

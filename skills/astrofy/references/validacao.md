@@ -11,15 +11,21 @@ Os JSON Schemas do 1.0 ficam no repositório público do Astrofy, em
 do site, sem trazer o resto do repositório:
 
 ```bash
-tmp="$(mktemp -d)"
+tmp=".astrofy/cache/contratos-clone"
+mkdir -p .astrofy/cache
+rm -rf "$tmp"
 git clone --depth 1 --filter=blob:none --sparse https://github.com/promovaweb/astrofy.git "$tmp/astrofy"
 git -C "$tmp/astrofy" sparse-checkout set contracts
-mkdir -p .astrofy
 rm -rf .astrofy/contracts
 cp -R "$tmp/astrofy/contracts" .astrofy/contracts
 git -C "$tmp/astrofy" rev-parse HEAD > .astrofy/contracts/ORIGEM
 rm -rf "$tmp"
 ```
+
+A pasta temporária fica dentro do site, em `.astrofy/cache/`, que o
+`.astrofy/.gitignore` gravado pelo `astrofy init` já ignora. Assim nada é
+escrito fora da raiz do site. Sem esse `.gitignore`, acrescente
+`.astrofy/cache/` às linhas do passo 3.
 
 `ORIGEM` guarda o commit copiado, para saber depois de qual versão vieram
 os schemas. Para fixar uma versão, troque o clone por
@@ -48,6 +54,7 @@ npm install --prefix .astrofy/tools ajv@8 ajv-formats@3 smol-toml@1
 ```text
 .astrofy/contracts/
 .astrofy/tools/
+.astrofy/cache/
 ```
 
 O resto de `.astrofy/` (como o manifesto de imagens) continua no Git.

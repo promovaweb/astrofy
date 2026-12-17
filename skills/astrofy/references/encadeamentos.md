@@ -21,6 +21,18 @@ cada skill marca na checklist os itens que concluiu.
 3. As páginas existentes ganham PAGESPEC e conteúdo em JSON só quando uma
    tarefa mexer nelas pela primeira vez.
 
+## Planejar uma página ou landing (sem implementar)
+
+1. `astrofy-setup`, só se faltar `astrofy.toml`: setup mínimo do passo 2.1
+   da [SKILL.md](../SKILL.md) (toml, pastas e `DESIGN.md` inicial; D1, R2 e
+   integrações ficam para depois).
+2. `astrofy-tasks`: SITEPEC com a rota e a checklist inteira da página.
+3. `astrofy-pages` ou `astrofy-landings`: spec pela entrevista, validada no
+   fim.
+4. Para aí. O item da spec fica `done` na checklist e os demais itens
+   (conteúdo, layout, SEO, qualidade) ficam `pending` para a tarefa de
+   implementação.
+
 ## Página nova
 
 1. `astrofy-tasks`: SITEPEC com `workTypes: ["page"]` e a rota.

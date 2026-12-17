@@ -1,6 +1,8 @@
 # Relato da entrega
 
-Studio: `[presente, versão 1.x.y]`, `[ausente]` ou `[ausente (encontrado o CLI comunitário 0.14.x)]`
+Studio: `[presente, versão 1.x.y]`, `[ausente]` ou `[ausente (encontrado o CLI comunitário <versão>)]`
+
+[Qualquer versão anterior ao 1.0, como `0.10.2` ou `0.14.14`, entra com o número lido no `astrofy --version` e conta como Studio ausente.]
 
 ## Tarefa
 

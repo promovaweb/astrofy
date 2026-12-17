@@ -25,8 +25,19 @@ async function files(directory) {
   return result;
 }
 
-/** Lê o frontmatter YAML com o parser estrito, como os agentes leem. */
-function frontmatter(text) {
+/** Lê um arquivo de texto com fim de linha LF: o checkout do Windows troca LF por CRLF. */
+async function readText(file) {
+  return normalizeNewlines(await readFile(file,'utf8'));
+}
+
+/** Troca CRLF e CR soltos por LF. */
+function normalizeNewlines(text) {
+  return text.replace(/\r\n?/g,'\n');
+}
+
+/** Lê o frontmatter YAML com o parser estrito, como os agentes leem; aceita CRLF. */
+function frontmatter(source) {
+  const text=normalizeNewlines(source);
   assert.match(text,/^---\n[\s\S]*?\n---\n/,'SKILL.md sem frontmatter');
   return matter(text,{cache:false}).data;
 }
@@ -38,9 +49,17 @@ test('catálogo traz a orquestradora e as 20 skills de área, iguais às pastas'
   assert.deepEqual(folders,[...EXPECTED].sort());
 });
 
+test('frontmatter com fim de linha CRLF, como no checkout do Windows, é lido igual',async()=>{
+  const lf=await readFile(path.join(library,'astrofy','SKILL.md'),'utf8');
+  const crlf=lf.replace(/\r?\n/g,'\r\n');
+  assert.ok(crlf.startsWith('---\r\n'));
+  assert.deepEqual(frontmatter(crlf),frontmatter(lf));
+  assert.equal(frontmatter(crlf).name,'astrofy');
+});
+
 test('frontmatter é YAML válido e a descrição do catálogo vem dele',async()=>{
   for(const skill of await skillCatalog()) {
-    const text=await readFile(path.join(library,skill.name,'SKILL.md'),'utf8');
+    const text=await readText(path.join(library,skill.name,'SKILL.md'));
     const data=frontmatter(text);
     assert.equal(data.name,skill.name,`${skill.name}: name diferente da pasta`);
     assert.equal(typeof data.description,'string');
@@ -54,7 +73,7 @@ test('links locais das skills resolvem dentro do pacote da própria skill, com �
   for(const skill of await skillCatalog()) {
     const base=path.join(library,skill.name);
     for(const file of (await files(base)).filter(name=>name.endsWith('.md'))) {
-      const text=(await readFile(file,'utf8')).replace(/```[\s\S]*?```/g,'');
+      const text=(await readText(file)).replace(/```[\s\S]*?```/g,'');
       for(const match of text.matchAll(/\]\(([^)\s]+)\)/g)) {
         const [target,anchor]=match[1].split('#');
         if(/^[a-z]+:/i.test(match[1]))continue;
@@ -62,7 +81,7 @@ test('links locais das skills resolvem dentro do pacote da própria skill, com �
         assert.ok(resolved.startsWith(base+path.sep),`${path.relative(root,file)}: link fora do pacote ${match[1]}`);
         await access(resolved).catch(()=>assert.fail(`${path.relative(root,file)}: link quebrado ${match[1]}`));
         if(anchor&&resolved.endsWith('.md')) {
-          const slugger=new GithubSlugger(),linked=await readFile(resolved,'utf8');
+          const slugger=new GithubSlugger(),linked=await readText(resolved);
           const headings=[...linked.matchAll(/^#{1,6} (.+)$/gm)].map(heading=>slugger.slug(heading[1]));
           assert.ok(headings.includes(decodeURIComponent(anchor)),`${path.relative(root,file)}: seção ausente ${anchor}`);
         }
@@ -74,7 +93,7 @@ test('links locais das skills resolvem dentro do pacote da própria skill, com �
 test('texto das skills não usa termos vetados nem travessão como pontuação',async()=>{
   const vetoed=/risco|decis[aã]o|decis[oõ]es|evid[eê]ncia|crit[eé]rio|invent[aá]rio|atrito|bloquei| — /i;
   for(const file of await files(library)) {
-    const lines=(await readFile(file,'utf8')).split('\n');
+    const lines=(await readText(file)).split('\n');
     lines.forEach((line,index)=>assert.ok(!vetoed.test(line),`${path.relative(root,file)}:${index+1}: ${line.trim()}`));
   }
 });
@@ -95,7 +114,7 @@ test('modelos de assets/ passam no validador da orquestradora',async()=>{
   const byContract=new Map();
   for(const file of models) {
     const contract=contractOf(path.basename(file));
-    if(!contract){JSON.parse(await readFile(file,'utf8'));continue;}
+    if(!contract){JSON.parse(await readText(file));continue;}
     byContract.set(contract,[...(byContract.get(contract)??[]),file]);
   }
   for(const [contract,list] of byContract) {

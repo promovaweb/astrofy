@@ -9,6 +9,10 @@ Skill de entrada do Astrofy 1.0. Ela não faz o trabalho de área: entende o
 pedido, confere o ambiente, escolhe a skill certa e garante que tudo o que
 for gravado no site passe pelos contratos de `contracts/schemas/`.
 
+"Astrofy 1.0" nestas skills é o formato dos contratos (`contractVersion`
+`1.0.0`). O pacote que instala as skills pode estar numa versão anterior,
+como a 0.15: o número do pacote não muda o formato dos arquivos gravados.
+
 ## Leitura prévia
 
 Leia só o que a etapa pede:
@@ -47,7 +51,12 @@ Validador portátil em [scripts/validar-contrato.mjs](scripts/validar-contrato.m
 6. **Uma pergunta por vez.** Quando faltar informação que o projeto não
    responde, pergunte uma coisa por vez, com três opções descritas (a
    recomendada primeiro) e espaço para resposta livre. Grave a resposta no
-   arquivo antes da próxima pergunta.
+   arquivo antes da próxima pergunta. Sem pessoa para responder (modo de
+   ensaio, execução automática ou agendada), grave a opção recomendada no
+   mesmo campo, uma pergunta por vez, e registre nas `notes` do arquivo
+   `Sem confirmação de pessoa: <pergunta> -> <opção recomendada>`. Essas
+   escolhas valem só para o planejamento: a tarefa não passa de `review`
+   e nada é publicado até uma pessoa confirmar.
 7. **Skill ausente não é inventada.** Se a skill da área não estiver
    instalada, diga isso à pessoa, siga só o que o contrato da área define e
    registre na entrega o que ficou sem a orientação da skill.
@@ -65,16 +74,41 @@ linhas, repetida no relato final:
 
 - `Studio: presente, versão 1.x.y`;
 - `Studio: ausente`;
-- `Studio: ausente (encontrado o CLI comunitário 0.14.x)`.
+- `Studio: ausente (encontrado o CLI comunitário <versão>)`, para qualquer
+  versão anterior ao 1.0 (`0.10.2`, `0.14.14`, `0.15.0` e afins).
 
 ### 2. Ler o projeto
 
 Procure `astrofy.toml` na raiz do site (em monorepo, no pacote que tem
 `astro` nas dependências). Sem ele, o primeiro passo é a `astrofy-setup`.
 Com ele, leia `site`, `paths` e os idiomas, e confira as pastas de
-[references/arquitetura.md](references/arquitetura.md). Encontrou
-`.astrofy/config/`, `.sitespec/` ou `VIEWSPEC.md` sem `astrofy.toml`: é um
-projeto do Astrofy 0.14, e a `astrofy-setup` conduz a migração.
+[references/arquitetura.md](references/arquitetura.md).
+
+Sem `astrofy.toml`, diferencie adoção de migração:
+
+- **Migração do 0.14:** existe trabalho no formato antigo (`.sitespec/`,
+  `VIEWSPEC.md`, `viewspec/`, `designfy.json`, `.astrofy/pages/` ou
+  `.astrofy/setup-state.json`). A `astrofy-setup` conduz a migração.
+- **Adoção:** nada disso existe. A pasta `.astrofy/config/` sozinha não
+  conta como 0.14: o `astrofy init` e o `astrofy skills install` da linha
+  0.15 também a gravam. A `astrofy-setup` adota o Astrofy no site e lê
+  `project.json` e `paths.json` como fonte para `[site]` e `[paths]`.
+
+### 2.1 Setup mínimo quando o pedido é só planejar
+
+Se falta `astrofy.toml` e o pedido é planejar (abrir SITEPEC, PAGESPEC ou
+LANDINGSPEC, sem implementar), a `astrofy-setup` faz só o mínimo antes da
+spec e deixa o resto registrado como pendência:
+
+| Antes da spec (obrigatório) | Depois, na tarefa de implementação ou no setup completo |
+| --- | --- |
+| `astrofy.toml` válido: `[site]` com domínio, idiomas e `trailingSlash`, e `[paths]` | criação do D1 e do R2 e aplicação do SQL do D1 |
+| `[cloudflare]` com os nomes do D1 e do R2 reservados (o schema exige) e `[cloudflare.hosting]` inferido ou perguntado | `d1DatabaseId`, `r2PublicUrl` e acesso à conta Cloudflare |
+| pastas `specs/` e `src/content/` de [references/arquitetura.md](references/arquitetura.md) | integrações, `[features]`, automações |
+| `DESIGN.md` inicial (o bloco `design` da spec cita ids dele) | guia completo pela `astrofy-design`, tema e marca |
+
+Diga à pessoa, em uma linha, que o setup foi mínimo e o que ficou para
+depois. Pedido de implementação segue o setup completo.
 
 ### 3. Classificar o pedido
 

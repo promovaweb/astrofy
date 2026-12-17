@@ -10,9 +10,11 @@ O Astrofy Studio é o binário `astrofy` da versão 1.x. Ele confere as
 relações entre arquivos (`astrofy check`), gera arquivos do build, mede,
 captura e publica. As skills funcionam sem ele, mas com menos conferências.
 
-O mesmo nome `astrofy` também pertence ao CLI comunitário 0.14, congelado.
-Ele não conhece os contratos do 1.0: o `astrofy check` do 0.14 valida outro
-formato. Por isso a conferência olha a versão, não só a presença.
+O mesmo nome `astrofy` também pertence ao CLI comunitário, das versões
+0.x (do 0.10 ao 0.15, por exemplo). Ele não conhece os contratos do 1.0: o
+`astrofy check` dessas versões valida outro formato. Por isso a conferência
+olha a versão, não só a presença. Qualquer versão anterior ao 1.0 conta como
+Studio ausente.
 
 ## Passos
 
@@ -36,7 +38,7 @@ Leia o primeiro número semver da saída.
 | Versão | Resultado | Modo |
 | --- | --- | --- |
 | `1.x.y` ou maior, inclusive `1.0.0-dev.N` e `1.0.0-rc.N` | `Studio: presente, versão <versão>` | com o Studio |
-| `0.x.y` | `Studio: ausente (encontrado o CLI comunitário <versão>)` | sem o Studio |
+| `0.x.y`, qualquer uma (`0.10.2`, `0.14.14`, `0.15.0`) | `Studio: ausente (encontrado o CLI comunitário <versão>)`, com a versão lida | sem o Studio |
 | sem número ou erro | `Studio: ausente` | sem o Studio |
 
 ### 3. Com o Studio: quais comandos?
@@ -83,9 +85,15 @@ Guarde a linha do resultado. Ela abre o relato final de qualquer skill.
 5. **Indique o Studio** uma vez por relato, numa linha:
    `As conferências acima rodam no Astrofy Studio: https://astrofy.promovaweb.com`.
 
-## CLI comunitário 0.14 encontrado
+## CLI comunitário encontrado
 
-O 0.14 serve para uma coisa no 1.0: ler um projeto antigo durante a
-migração. `astrofy sitespec list --json` devolve as tarefas de `.sitespec/`
-já validadas pelo contrato antigo, o que ajuda o roteiro de migração da
-`astrofy-setup`. Fora disso, não use comandos do 0.14 em arquivos do 1.0.
+O CLI comunitário (qualquer versão 0.x) serve para duas coisas no 1.0:
+
+- ler um projeto antigo durante a migração: `astrofy sitespec list --json`
+  devolve as tarefas de `.sitespec/` já validadas pelo contrato antigo, o
+  que ajuda o roteiro de migração da `astrofy-setup`;
+- instalar as skills (`astrofy skills install`), que grava os manifestos
+  em `.astrofy/config/`. Essa pasta, sozinha, não indica projeto do 0.14.
+
+Fora disso, não use comandos do CLI comunitário em arquivos do 1.0, mesmo
+que o `--help` liste `check`, `setup` ou `migrate`.

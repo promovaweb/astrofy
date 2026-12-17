@@ -16,19 +16,28 @@ schema; troque os valores pelo que o site usa.
 
 `contractVersion` é sempre `"1.0.0"` na linha 1.0.
 
+### Campos da raiz antes das seções
+
+`contractVersion` e `notes` são campos da raiz. Em TOML, todo campo escrito
+depois de um cabeçalho de seção (`[site]`, `[limits]`) pertence àquela
+seção. Por isso eles ficam no topo do arquivo, antes da primeira seção. Um
+`notes` no fim do arquivo vira `limits.notes` e o schema recusa
+(`/limits: must NOT have additional properties`). Para texto longo, use
+string de várias linhas (`notes = """ ... """`).
+
 ## Bloco a bloco
 
 ### `[site]`
 
 | Campo | Obrigatório | Como preencher |
 | --- | --- | --- |
-| `id` | sim | kebab-case estável; inferir do nome do repositório |
+| `id` | sim | kebab-case estável; inferir nesta ordem: `projectId` de `.astrofy/config/project.json`, nome do repositório no remoto do Git, nome da pasta do site; o `name` do `package.json` só por último |
 | `name` | sim | nome público; inferir do `<title>` da home ou do `package.json` |
-| `domain` | sim | domínio sem protocolo; inferir de `site` no `astro.config.*` |
+| `domain` | sim | domínio sem protocolo; inferir de `site` no `astro.config.*`. Domínio provisório (`.test`, `.local`, `localhost`, `example.com`, `exemplo.*`) pode ser gravado para o arquivo validar, com a pendência em `notes` e no relato; pergunte o domínio definitivo antes do deploy |
 | `url` | sim | `https://` + domínio; precisa usar o `domain` |
 | `defaultLocale` | sim | código curto (`pt-BR`, `en`); precisa constar em `locales` |
 | `locales` | sim | lista sem repetição, ao menos um idioma |
-| `trailingSlash` | não | `always`, `never` ou `ignore`; igual ao `astro.config.*` |
+| `trailingSlash` | não | `always`, `never` ou `ignore`; igual ao `astro.config.*`, e `ignore` quando o `astro.config.*` não declara (padrão do Astro) |
 | `kit` | não | nome da pasta do kit em `kits/` do starter, em kebab-case |
 
 ### `[paths]`
@@ -88,7 +97,10 @@ o que o site já usa e só precisa de identificador público.
 - `[features]`: recursos ativáveis (`search`, `newsletter`,
   `floatingWhatsapp`, `consentBanner`, `timedNotices`, `statusPage`,
   `structuredFaq`, `localBusinessMap`, `testimonials`, `gallery`), todos
-  booleanos.
+  booleanos. Recursos de um `features.json` antigo sem campo aqui (como
+  `blog`, `react`, `i18n` e `forms`) não viram campo novo: entram em
+  `notes`. Blog vira coleção (`astrofy-collections`), idiomas vão para
+  `[site]` e formulários são widgets do layout.
 - `[agents.routes.<tipo>]`: agente (`claude`, `codex`, `agy`, `opencode`),
   `model` e `effort` por tipo de tarefa (`design`, `content`, `code`,
   `seo`, `analysis`, `translation`, `speed`, `brand`, `copy`,

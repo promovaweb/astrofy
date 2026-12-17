@@ -84,16 +84,21 @@ Siga [references/tipos-e-migracao.md](references/tipos-e-migracao.md):
 Siga [references/entrevista.md](references/entrevista.md) combinado ao
 roteiro do tipo escolhido. Assim que confirmar a rota, crie o arquivo
 `specs/pages/<rota>.json` e grave cada resposta recebida antes de formular a
-pergunta seguinte.
+pergunta seguinte. Até o fim da entrevista o arquivo não passa no schema,
+porque faltam os blocos ainda não respondidos; a regra está em
+[references/entrevista.md](references/entrevista.md#arquivo-em-construção).
+Sem pessoa para responder, grave a opção recomendada e a marca de que não
+houve confirmação, como diz a regra 6 da orquestradora `astrofy`.
 
 Cubra, na ordem, só o que o projeto não respondeu:
 
 1. Finalidade, público e ação principal (registrados nos `purpose` de
    `expectedSections` e em `notes`).
-2. Modelos por condição de rota (`templates`: `headerId`, `footerId` e
-   `pageTemplateId` opcional).
-3. Arquitetura de `expectedSections` (três composições diferentes,
+2. Arquitetura de `expectedSections` (três composições diferentes,
    recomendada primeiro).
+3. Modelos por condição de rota (`templates`: `headerId`, `footerId` e
+   `pageTemplateId` opcional). Site sem nenhum modelo salvo: siga
+   [references/tipos-e-migracao.md](references/tipos-e-migracao.md#site-sem-modelos-salvos).
 4. Intenção de design (`design`: `rules` do `DESIGN.md`, `mood`, `motion` e
    `references`).
 5. SEO por idioma (`seo.<idioma>`: `targetQueries`, `searchIntent`,

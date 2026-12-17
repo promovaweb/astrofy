@@ -49,6 +49,32 @@ Toda tarefa em `in-progress` ou `review` exige o bloco `git` com `branch`.
    }
    ```
 
+### Repositório sem commits
+
+Num repositório recém-criado (`git rev-parse --verify HEAD` falha e o
+`git status` diz `No commits yet`), a `main` ainda não existe e não há de
+onde ramificar. Nesse caso:
+
+1. Não faça o commit inicial por conta própria: commit só com autorização
+   da pessoa (seção 3).
+2. Com autorização para o commit inicial, faça-o na branch base (`main`),
+   só com os arquivos de base que a pessoa aprovar, e depois crie a branch
+   da tarefa normalmente.
+3. Sem essa autorização (ou sem pessoa para responder), crie a branch da
+   tarefa como branch órfã do repositório vazio, sem commit:
+
+   ```bash
+   git checkout --orphan task/<id>-<slug>
+   ```
+
+   Preencha `git.branch` e `git.baseBranch: "main"`, mude `status` para
+   `in-progress` e registre em `notes`: `Repositório sem commits; a main
+   nasce com o primeiro commit autorizado.` Na abertura do PR, o primeiro
+   commit vai para a `main` e a branch da tarefa é refeita a partir dela.
+4. Se nem a branch órfã puder ser criada (pasta sem Git, por exemplo), a
+   tarefa fica em `draft`, com o motivo em `notes`. Não grave `in-progress`
+   sem o bloco `git`.
+
 ## 3. Salvar no disco x commit na revisão
 
 - Durante a execução, as alterações em specs, conteúdo, layout e código são
