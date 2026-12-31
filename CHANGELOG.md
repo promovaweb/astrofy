@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.15.3] - 2026-12-31
+
+### Corrigido
+
+- O pacote volta a levar só o ebook da versão atual. A 0.15.2 levava também o da
+  0.15.1, passava do limite de tamanho e ficou sem GitHub Release.
+
 ## [0.15.2] - 2026-12-31
 
 ### Alterado
