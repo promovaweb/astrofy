@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "0.15.1",
-  "edition": "v0.15.1",
-  "generated_at": "2026-12-17T14:32:08Z",
-  "source_sha256": "67dd3158c3fe6b14b887ec4f4102796765611efee228e5643d83abfa78c66b20",
+  "version": "0.15.2",
+  "edition": "v0.15.2",
+  "generated_at": "2026-12-31T20:26:43Z",
+  "source_sha256": "de6d3526874013603e5e2ce9f64e227f2f23cae2e2d78b1e2a3d0417ab7b6ece",
   "sources": [
     ".ebook/assets/logo.svg",
     ".ebook/build-ebook.mjs",
@@ -32,12 +32,12 @@
   ],
   "artifacts": {
     "pdf": {
-      "file": "Astrofy-Guia-do-Usuario-v0.15.1.pdf",
-      "sha256": "56212aca43900446ed84a4cd1a703d751a5d5b046335687007a9fb3ac668081d"
+      "file": "Astrofy-Guia-do-Usuario-v0.15.2.pdf",
+      "sha256": "f94ce1b25f965e477b5b0d460a61649fdd15697489712b2464ae5749818075fc"
     },
     "epub": {
-      "file": "Astrofy-Guia-do-Usuario-v0.15.1.epub",
-      "sha256": "42ff5f50bfae0e4b21c8fce801265f3b544bd35c26d23a9a0b21c439cf812f78"
+      "file": "Astrofy-Guia-do-Usuario-v0.15.2.epub",
+      "sha256": "571e052b46334c8b80fe3b9e44be8547bb57769a29302dae66dee6b1b0f20b6b"
     }
   }
 }

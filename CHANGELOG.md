@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-31
+
+### Alterado
+
+- O README ganha a seção "Apoio", com as empresas que apoiam a Promovaweb:
+  StayCloud e Orkesio.
+
 ## [0.15.1] - 2026-12-17
 
 - Corrige o teste `skill-library` no Windows: a leitura do frontmatter normaliza as quebras CRLF do checkout, que impediram a release da 0.15.0 (a tag v0.15.0 ficou sem release).
