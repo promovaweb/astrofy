@@ -256,11 +256,23 @@ instaladas no projeto.
   [CHANGELOG](https://github.com/promovaweb/astrofy/blob/main/CHANGELOG.md) e
   as [releases](https://github.com/promovaweb/astrofy/releases).
 
+<!-- colaboracao:inicio -->
+## Colabore
+
+Não recebemos pull requests neste repositório. Se você encontrou um erro, teve uma ideia ou quer propor uma melhoria, copie a frase abaixo e cole no seu agente de IA para abrir uma issue:
+
+```text
+Leia https://raw.githubusercontent.com/promovaweb/astrofy/main/CONTRIBUTING.md e abra para mim uma issue no repositório promovaweb/astrofy. O que eu quero contar: <escreva aqui o erro, a ideia ou a melhoria, do seu jeito>
+```
+
+Prefere escrever direto pelo navegador? [Abra uma issue no GitHub](https://github.com/promovaweb/astrofy/issues/new/choose).
+<!-- colaboracao:fim -->
+
 ## Contribuir
 
 Leia o [CONTRIBUTING.md](https://github.com/promovaweb/astrofy/blob/main/CONTRIBUTING.md)
 para preparar o ambiente, entender a organização do código, rodar as
-validações e enviar um pull request.
+validações e registrar sua colaboração por issue.
 
 ## Promovaweb
 
